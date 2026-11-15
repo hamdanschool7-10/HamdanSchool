@@ -323,6 +323,12 @@
   .sv-branch-btn .st.ok{ background:#e8f4ef; color:#0e5c4b; }
   .sv-branch-btn.open{ background:var(--gold); color:#fff; }
   .sv-branch > div:not(.hidden){ margin-top:12px; }
+  .rp-wrap{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:8px; }
+  .rp-wrap img{ display:block; width:100%; height:auto; border-radius:6px; }
+  .rp-title{ text-align:center; font-weight:700; color:var(--gold-deep); margin:0 0 8px; font-size:14px; }
+  .rp-actions{ display:flex; gap:8px; margin-top:10px; }
+  .rp-actions a{ flex:1; text-align:center; text-decoration:none; }
+  .rp-lock{ background:var(--gold-soft); color:var(--gold-deep); border-radius:var(--radius); padding:14px; text-align:center; font-weight:600; line-height:1.9; }
   .sv-closed{ background:var(--danger-bg); color:var(--danger); border-radius:var(--radius); padding:14px; text-align:center; font-weight:600; }
   @media (max-width:380px){ .sv-opts span{ font-size:10.5px; min-height:44px; } }
   body.res-only .res-only-hide{ display:none !important; }
@@ -1256,7 +1262,7 @@
     <!-- استبانات تطوير الأداء (ولي الأمر + الطالب) — تظهر فقط في رابط الاستبانات ?mode=istibana ، ولا تظهر في البوابة الأساسية -->
     <div class="section-block mode-only" id="surveysSection">
       <div class="section-header"><h3>استبانات تطوير الأداء</h3></div>
-      <p class="sv-intro" style="text-align:center">استبانتان قصيرتان: الأولى لولي الأمر والثانية للطالب. اختر الاستبانة ثم اضغط «إرسال» في آخرها.</p>
+      <p class="sv-intro" style="text-align:center">استبانتان قصيرتان: الأولى لولي الأمر والثانية للطالب. اختر الاستبانة ثم اضغط «إرسال» في آخرها، وبعد إرسالهما يمكنكم الاطلاع على تقرير العبارات الوصفية للطالب.</p>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="parentSurveyShowBtn" onclick="toggleSurvey('parent')"></button>
         <div id="parentSurveyBody" class="hidden"></div>
@@ -1264,6 +1270,10 @@
       <div class="sv-branch">
         <button class="sv-branch-btn" id="studentSurveyShowBtn" onclick="toggleSurvey('student')"></button>
         <div id="studentSurveyBody" class="hidden"></div>
+      </div>
+      <div class="sv-branch">
+        <button class="sv-branch-btn" id="reportShowBtn" onclick="toggleReport()"></button>
+        <div id="reportBody" class="hidden"></div>
       </div>
     </div>
 
@@ -2300,6 +2310,52 @@
     if(willShow) document.getElementById(type + 'SurveyShowBtn').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  /* ---------- تقرير العبارات الوصفية: يُفتح بعد إرسال الاستبانتين ---------- */
+  let reportCache = null;
+  const reportUnlocked = () => isAdminSession || !!(surveyStatus.parent && surveyStatus.student);
+  function updateReportBtn(){
+    const btn = document.getElementById('reportShowBtn');
+    const box = document.getElementById('reportBody');
+    if(!btn) return;
+    const open = !box.classList.contains('hidden');
+    btn.classList.toggle('open', open);
+    btn.innerHTML = '<span>٣) تقرير العبارات الوصفية للطالب</span>' +
+      (reportUnlocked() ? '<span class="st ok">' + (open ? 'إخفاء' : 'عرض التقرير') + '</span>' : '<span class="st">🔒 بعد الاستبانتين</span>');
+  }
+  async function toggleReport(){
+    const box = document.getElementById('reportBody');
+    const willShow = box.classList.contains('hidden');
+    box.classList.toggle('hidden', !willShow);
+    updateReportBtn();
+    if(!willShow) return;
+    document.getElementById('reportShowBtn').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if(!reportUnlocked()){
+      box.innerHTML = '<div class="rp-lock">🔒 يظهر تقرير العبارات الوصفية بعد إرسال <b>استبانة ولي الأمر</b> و<b>استبانة الطالب</b>.<br>' +
+        (surveyStatus.parent ? '✅' : '⬜') + ' استبانة ولي الأمر &nbsp;&nbsp; ' + (surveyStatus.student ? '✅' : '⬜') + ' استبانة الطالب</div>';
+      return;
+    }
+    if(reportCache){ showReport(reportCache); return; }
+    box.innerHTML = '<p class="sv-intro" style="text-align:center">⏳ جارٍ تحميل التقرير…</p>';
+    let data;
+    try{ data = await callApi(Object.assign({ action: 'getReport' }, studentAuth())); }
+    catch(err){ box.innerHTML = '<div class="sv-closed">تعذّر الاتصال بالخادم. حاول مرة أخرى.</div>'; return; }
+    if(!data.ok){ box.innerHTML = '<div class="rp-lock">' + escapeHtml(data.error || 'التقرير غير متاح حاليًا.') + '</div>'; return; }
+    reportCache = data;
+    showReport(data);
+  }
+  function showReport(data){
+    const box = document.getElementById('reportBody');
+    const src = 'data:' + (data.mime || 'image/jpeg') + ';base64,' + data.data;
+    if(/pdf/i.test(data.mime || '')){
+      box.innerHTML = '<div class="rp-wrap"><p class="rp-title">' + escapeHtml(data.title || '') + '</p>' +
+        '<div class="rp-actions"><a class="submit-btn" href="' + src + '" download="تقرير_العبارات_الوصفية.pdf">⬇ تحميل التقرير (PDF)</a></div></div>';
+      return;
+    }
+    box.innerHTML = '<div class="rp-wrap"><p class="rp-title">' + escapeHtml(data.title || '') + '</p>' +
+      '<img src="' + src + '" alt="تقرير العبارات الوصفية">' +
+      '<div class="rp-actions"><a class="btn-outline schedule-btn" href="' + src + '" download="تقرير_العبارات_الوصفية.jpg">⬇ حفظ التقرير</a></div></div>';
+  }
+
   /** يُستدعى من showDashboard: يجهّز قسمي الاستبانة حسب حالة الطالب */
   function setupSurveys(payload){
     surveyStatus = payload.surveys || {};
@@ -2310,6 +2366,9 @@
       box.innerHTML = '';
       updateSurveyBtn(type);
     });
+    reportCache = null;
+    const rb = document.getElementById('reportBody'); rb.classList.add('hidden'); rb.innerHTML = '';
+    updateReportBtn();
   }
 
   async function submitSurvey(type){
@@ -2358,6 +2417,7 @@
     }
     surveyStatus[type] = true;
     clearSurveyDraft(type);
+    updateReportBtn();
     renderSurvey(type);
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     updateSurveyBtn(type);

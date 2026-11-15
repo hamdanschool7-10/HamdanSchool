@@ -323,6 +323,8 @@
   .sv-branch-btn .st.ok{ background:#e8f4ef; color:#0e5c4b; }
   .sv-branch-btn.open{ background:var(--gold); color:#fff; }
   .sv-branch > div:not(.hidden){ margin-top:12px; }
+  .section-number.sv-num{ display:none; }
+  body.mode-sv .sv-num, body.mode-sv .mode-target .section-number{ display:flex !important; }
   .rp-wrap{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:8px; }
   .rp-wrap img{ display:block; width:100%; height:auto; border-radius:6px; }
   .rp-title{ text-align:center; font-weight:700; color:var(--gold-deep); margin:0 0 8px; font-size:14px; }
@@ -1135,7 +1137,7 @@
 
     <!-- بيانات الطالب المختصرة: تظهر فقط في الروابط الخاصة (?mode=...) -->
     <div class="section-block res-only-show" id="modeStudentCard">
-      <div class="section-header"><h3>بيانات الطالب</h3></div>
+      <div class="section-header"><span class="section-number sv-num">1</span><h3>بيانات الطالب</h3></div>
       <div class="info-card">
         <div class="info-row"><div class="label">اسم الطالب</div><div class="value" id="rName">—</div></div>
         <div class="info-row"><div class="label">الصف</div><div class="value" id="rGrade">—</div></div>
@@ -1261,8 +1263,8 @@
 
     <!-- استبانات تطوير الأداء (ولي الأمر + الطالب) — تظهر فقط في رابط الاستبانات ?mode=istibana ، ولا تظهر في البوابة الأساسية -->
     <div class="section-block mode-only" id="surveysSection">
-      <div class="section-header"><h3>استبانات تطوير الأداء</h3></div>
-      <p class="sv-intro" style="text-align:center">استبانتان قصيرتان: الأولى لولي الأمر والثانية للطالب. اختر الاستبانة ثم اضغط «إرسال» في آخرها، وبعد إرسالهما يمكنكم الاطلاع على تقرير العبارات الوصفية للطالب.</p>
+      <div class="section-header"><span class="section-number">2</span><h3>استبانات تطوير الأداء</h3></div>
+      <p class="sv-intro" style="text-align:center">قم بتعبئتهما وإرسالهما، ثم يمكنكم الاطلاع على تقرير العبارات الوصفية.</p>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="parentSurveyShowBtn" onclick="toggleSurvey('parent')"></button>
         <div id="parentSurveyBody" class="hidden"></div>
@@ -1271,6 +1273,7 @@
         <button class="sv-branch-btn" id="studentSurveyShowBtn" onclick="toggleSurvey('student')"></button>
         <div id="studentSurveyBody" class="hidden"></div>
       </div>
+      <div class="section-header" style="margin-top:28px"><span class="section-number">3</span><h3>تقرير العبارات الوصفية للطالب</h3></div>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="reportShowBtn" onclick="toggleReport()"></button>
         <div id="reportBody" class="hidden"></div>
@@ -1504,14 +1507,15 @@
   const PAGE_MODES = {
     sakan:    { target: 'resSection', title: 'تعديل الحي السكني',
                 sub: 'أدخل الرقم المدني وتاريخ ميلاد الطالب لعرض الحي السكني المسجل وطلب تعديله' },
-    istibana: { target: 'surveysSection', title: 'استبانات تطوير الأداء',
-                sub: 'أدخل الرقم المدني وتاريخ ميلاد الطالب لتعبئة استبانة ولي الأمر واستبانة الطالب' },
+    istibana: { target: 'surveysSection', title: 'الاستبانات والعبارات الوصفية',
+                sub: 'أدخل الرقم المدني وتاريخ ميلاد الطالب لتعبئة استبانة ولي الأمر واستبانة الطالب والاطلاع على تقرير العبارات الوصفية' },
   };
   PAGE_MODES.talib = PAGE_MODES.istibana; // الرابط القديم يفتح نفس الصفحة
   const PAGE_MODE = PAGE_MODES[new URLSearchParams(location.search).get('mode')] || null;
   const RES_ONLY_MODE = !!PAGE_MODE; // (الاسم قديم: يعني "رابط خاص بقسم واحد")
   if (PAGE_MODE) {
     document.body.classList.add('res-only');
+    if (PAGE_MODE.target === 'surveysSection') document.body.classList.add('mode-sv');
     document.title = PAGE_MODE.title + ' — مدرسة الشيخ حمدان بن خميس اليوسفي';
     document.getElementById(PAGE_MODE.target).classList.add('mode-target');
     document.getElementById('modeLoginTitle').textContent = PAGE_MODE.title;
@@ -2319,7 +2323,7 @@
     if(!btn) return;
     const open = !box.classList.contains('hidden');
     btn.classList.toggle('open', open);
-    btn.innerHTML = '<span>٣) تقرير العبارات الوصفية للطالب</span>' +
+    btn.innerHTML = '<span>📄 تقرير العبارات الوصفية</span>' +
       (reportUnlocked() ? '<span class="st ok">' + (open ? 'إخفاء' : 'عرض التقرير') + '</span>' : '<span class="st">🔒 بعد الاستبانتين</span>');
   }
   async function toggleReport(){

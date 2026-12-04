@@ -1261,9 +1261,9 @@
       <div id="newsList" class="hidden"></div>
     </div>
 
-    <!-- استبانات تطوير الأداء (ولي الأمر + الطالب) — تظهر فقط في رابط الاستبانات ?mode=istibana ، ولا تظهر في البوابة الأساسية -->
-    <div class="section-block mode-only" id="surveysSection">
-      <div class="section-header"><span class="section-number">2</span><h3>استبانات تطوير الأداء</h3></div>
+    <!-- استبانات تطوير الأداء (ولي الأمر + الطالب) + تقرير العبارات الوصفية — في البوابة الأساسية (قسما ٦ و٧) وفي رابط الاستبانات ?mode=istibana (قسما ٢ و٣) -->
+    <div class="section-block" id="surveysSection">
+      <div class="section-header"><span class="section-number" id="svSecNum">6</span><h3>استبانات تطوير الأداء</h3></div>
       <p class="sv-intro" style="text-align:center">قم بتعبئتهما وإرسالهما، ثم يمكنكم الاطلاع على تقرير العبارات الوصفية.</p>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="parentSurveyShowBtn" onclick="toggleSurvey('parent')"></button>
@@ -1273,7 +1273,7 @@
         <button class="sv-branch-btn" id="studentSurveyShowBtn" onclick="toggleSurvey('student')"></button>
         <div id="studentSurveyBody" class="hidden"></div>
       </div>
-      <div class="section-header" style="margin-top:28px"><span class="section-number">3</span><h3>تقرير العبارات الوصفية للطالب</h3></div>
+      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">7</span><h3>تقرير العبارات الوصفية للطالب</h3></div>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="reportShowBtn" onclick="toggleReport()"></button>
         <div id="reportBody" class="hidden"></div>
@@ -1282,7 +1282,7 @@
 
     <!-- 6) Tuition fees — hidden entirely unless the student has a fee record -->
     <div class="section-block hidden" id="feesSection">
-      <div class="section-header"><span class="section-number">6</span><h3>الرسوم الدراسية</h3></div>
+      <div class="section-header"><span class="section-number">8</span><h3>الرسوم الدراسية</h3></div>
       <div class="info-card">
         <div class="info-row"><div class="label">مبلغ الرسوم المستحق</div><div class="value" id="feesAmount">—</div></div>
         <div class="info-row"><div class="label">حالة السداد</div><div class="value" id="feesStatus">—</div></div>
@@ -2363,7 +2363,10 @@
   /** يُستدعى من showDashboard: يجهّز قسمي الاستبانة حسب حالة الطالب */
   function setupSurveys(payload){
     surveyStatus = payload.surveys || {};
-    if(!(PAGE_MODE && PAGE_MODE.target === 'surveysSection')) return; // البوابة الأساسية: بدون استبانات
+    // ترقيم القسمين: ٦ و٧ في البوابة الأساسية، و٢ و٣ في رابط الاستبانات
+    const svMode = !!(PAGE_MODE && PAGE_MODE.target === 'surveysSection');
+    document.getElementById('svSecNum').textContent = svMode ? '2' : '6';
+    document.getElementById('rpSecNum').textContent = svMode ? '3' : '7';
     ['parent', 'student'].forEach(type => {
       const box = document.getElementById(SURVEY_DEFS[type].body);
       box.classList.add('hidden');

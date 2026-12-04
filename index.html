@@ -11,13 +11,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hamdanschool7-10.github.io/HamdanSchool/">
 <meta property="og:title" content="بوابة أولياء الأمور — مدرسة الشيخ حمدان بن خميس اليوسفي">
-<meta property="og:description" content="سجّل الدخول لعرض بيانات الطالب، البيانات السكنية، الجدول المدرسي، المستجدات، سجل الغياب، وتقارير النتائج">
+<meta property="og:description" content="سجّل الدخول لعرض بيانات الطالب، البيانات السكنية، الجدول المدرسي، سجل الغياب، وتقارير النتائج">
 <meta property="og:image" content="https://hamdanschool7-10.github.io/HamdanSchool/school-logo-preview.jpg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="بوابة أولياء الأمور — مدرسة الشيخ حمدان بن خميس اليوسفي">
-<meta name="twitter:description" content="سجّل الدخول لعرض بيانات الطالب، البيانات السكنية، الجدول المدرسي، المستجدات، سجل الغياب، وتقارير النتائج">
+<meta name="twitter:description" content="سجّل الدخول لعرض بيانات الطالب، البيانات السكنية، الجدول المدرسي، سجل الغياب، وتقارير النتائج">
 <meta name="twitter:image" content="https://hamdanschool7-10.github.io/HamdanSchool/school-logo-preview.jpg">
 <title>بوابة أولياء الأمور — مدرسة الشيخ حمدان بن خميس اليوسفي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1254,16 +1254,9 @@
       </div>
     </div>
 
-    <!-- 5) News / updates -->
-    <div class="section-block">
-      <div class="section-header"><span class="section-number">5</span><h3>المستجدات</h3></div>
-      <button class="btn-outline schedule-btn" id="newsShowBtn" onclick="toggleNewsList()">عرض</button>
-      <div id="newsList" class="hidden"></div>
-    </div>
-
     <!-- استبانات تطوير الأداء (ولي الأمر + الطالب) + تقرير العبارات الوصفية — في البوابة الأساسية (قسما ٦ و٧) وفي رابط الاستبانات ?mode=istibana (قسما ٢ و٣) -->
     <div class="section-block" id="surveysSection">
-      <div class="section-header"><span class="section-number" id="svSecNum">6</span><h3>استبانات تطوير الأداء</h3></div>
+      <div class="section-header"><span class="section-number" id="svSecNum">5</span><h3>استبانات تطوير الأداء</h3></div>
       <p class="sv-intro" style="text-align:center">قم بتعبئتهما وإرسالهما، ثم يمكنكم الاطلاع على تقرير العبارات الوصفية.</p>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="parentSurveyShowBtn" onclick="toggleSurvey('parent')"></button>
@@ -1273,7 +1266,7 @@
         <button class="sv-branch-btn" id="studentSurveyShowBtn" onclick="toggleSurvey('student')"></button>
         <div id="studentSurveyBody" class="hidden"></div>
       </div>
-      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">7</span><h3>تقرير العبارات الوصفية للطالب</h3></div>
+      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">6</span><h3>تقارير النتائج</h3></div>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="reportShowBtn" onclick="toggleReport()"></button>
         <div id="reportBody" class="hidden"></div>
@@ -1282,7 +1275,7 @@
 
     <!-- 6) Tuition fees — hidden entirely unless the student has a fee record -->
     <div class="section-block hidden" id="feesSection">
-      <div class="section-header"><span class="section-number">8</span><h3>الرسوم الدراسية</h3></div>
+      <div class="section-header"><span class="section-number">7</span><h3>الرسوم الدراسية</h3></div>
       <div class="info-card">
         <div class="info-row"><div class="label">مبلغ الرسوم المستحق</div><div class="value" id="feesAmount">—</div></div>
         <div class="info-row"><div class="label">حالة السداد</div><div class="value" id="feesStatus">—</div></div>
@@ -2365,8 +2358,8 @@
     surveyStatus = payload.surveys || {};
     // ترقيم القسمين: ٦ و٧ في البوابة الأساسية، و٢ و٣ في رابط الاستبانات
     const svMode = !!(PAGE_MODE && PAGE_MODE.target === 'surveysSection');
-    document.getElementById('svSecNum').textContent = svMode ? '2' : '6';
-    document.getElementById('rpSecNum').textContent = svMode ? '3' : '7';
+    document.getElementById('svSecNum').textContent = svMode ? '2' : '5';
+    document.getElementById('rpSecNum').textContent = svMode ? '3' : '6';
     ['parent', 'student'].forEach(type => {
       const box = document.getElementById(SURVEY_DEFS[type].body);
       box.classList.add('hidden');
@@ -2470,8 +2463,6 @@
     document.querySelectorAll('#sysList details').forEach(d => d.removeAttribute('open'));
     renderNoor();
     renderMonzara(student.guardianCivilId);
-    document.getElementById('newsList').classList.add('hidden');
-    document.getElementById('newsShowBtn').textContent = 'عرض';
     document.getElementById('mapBox').classList.add('hidden');
     document.getElementById('mapShowBtn').textContent = '🗺️ عرض الخريطة';
     document.getElementById('mapImg').removeAttribute('src');
@@ -2479,7 +2470,6 @@
     resetResidentialFlow(payload.residentialExists);
     currentPortalUsername = student.portalUsername || '';
     renderPortalStatus(payload.portalStatus);
-    renderNews(payload.news);
     setupSurveys(payload);
     if(payload.scheduleUrl !== undefined){
       currentScheduleUrl = payload.scheduleUrl || '';

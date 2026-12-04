@@ -520,6 +520,34 @@
   .teacher-menu-icon{ font-size:22px; }
   .teacher-menu-label{ font-family:var(--sans); font-weight:700; font-size:15.5px; color:var(--ink); }
 
+  /* ===== مركز الرسائل ===== */
+  .msg-textarea{ width:100%; min-height:130px; padding:12px 14px; border:1.5px solid var(--line); border-radius:var(--radius);
+    background:var(--field-bg); font-family:var(--sans); font-size:15px; color:var(--ink); line-height:1.8; resize:vertical; box-sizing:border-box; }
+  .msg-textarea:focus{ outline:none; border-color:var(--gold); }
+  .msg-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .msg-chip{ border:1px solid var(--line); background:var(--paper-raised); color:var(--gold-deep); border-radius:999px;
+    padding:5px 12px; font-family:var(--sans); font-size:13px; font-weight:700; cursor:pointer; }
+  .msg-chip:hover{ background:var(--gold-soft); }
+  .msg-summary{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    font-family:var(--sans); font-size:14px; color:var(--ink-soft); margin:6px 0 12px; }
+  .msg-summary b{ color:var(--ink); }
+  .msg-progress{ height:6px; background:var(--field-bg); border-radius:999px; overflow:hidden; margin-bottom:14px; }
+  .msg-progress span{ display:block; height:100%; width:0; background:var(--gold); transition:width .25s; }
+  .msg-list{ display:flex; flex-direction:column; gap:8px; }
+  .msg-row{ display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--paper-raised); }
+  .msg-row.sent{ opacity:.55; }
+  .msg-row.invalid{ border-style:dashed; }
+  .msg-row-main{ flex:1; min-width:0; }
+  .msg-row-name{ font-family:var(--sans); font-weight:700; font-size:14.5px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .msg-row-sub{ font-family:var(--sans); font-size:12.5px; color:var(--ink-soft); }
+  .msg-send{ flex-shrink:0; border:none; border-radius:8px; padding:8px 14px; background:#1f8f4e; color:#fff;
+    font-family:var(--sans); font-weight:700; font-size:13.5px; cursor:pointer; }
+  .msg-send:hover{ filter:brightness(1.08); }
+  .msg-send.done{ background:var(--ink-soft); }
+  .msg-send:disabled{ background:transparent; color:var(--danger); cursor:default; padding:8px 4px; }
+  .msg-preview{ white-space:pre-wrap; font-family:var(--sans); font-size:14px; line-height:1.8; background:var(--paper-raised);
+    border:1px dashed var(--line); border-radius:10px; padding:12px; color:var(--ink); }
+
   .remember-me-row{
     display:flex; align-items:center; gap:8px; margin:2px 0 14px;
     font-family:var(--sans); font-size:13.5px; color:var(--ink-soft); cursor:pointer;
@@ -1045,6 +1073,10 @@
         <span class="teacher-menu-icon">👤</span>
         <span class="teacher-menu-label">عرض بيانات طالب</span>
       </button>
+      <button class="teacher-menu-item hidden" id="teacherMenuMessages" onclick="showMessagesCenter()">
+        <span class="teacher-menu-icon">💬</span>
+        <span class="teacher-menu-label">مركز الرسائل (واتساب)</span>
+      </button>
     </div>
 
     <a class="back-link" onclick="teacherLogout()">‹ تسجيل الخروج</a>
@@ -1083,6 +1115,82 @@
     </div>
 
     <a class="back-link" onclick="adminLogout()">‹ رجوع للخلف</a>
+  </div>
+
+  <!-- MESSAGES CENTER VIEW — مركز الرسائل (واتساب، إرسال يدوي) -->
+  <div id="messagesView" class="hidden">
+    <div class="logo-row" id="messagesLogoRow"></div>
+    <div class="title-block">
+      <p class="school-name">مدرسة الشيخ حمدان بن خميس اليوسفي</p>
+      <p class="school-sub">(٧-١٠) صباحي</p>
+    </div>
+    <div class="title-divider"><span></span></div>
+    <p class="form-intro-title">مركز الرسائل</p>
+
+    <p class="notice-box" style="display:block;">تأكد أن واتساب المفتوح على هذا الجهاز هو رقم المدرسة <b dir="ltr">77464282</b>. كل زر «إرسال» يفتح واتساب برسالة جاهزة لولي الأمر، ثم تضغط «إرسال» داخل واتساب بنفسك.</p>
+
+    <!-- الخطوة ١: المستلمون والرسالة -->
+    <div class="card" id="msgComposeCard">
+      <div class="field">
+        <label>المستلمون</label>
+        <select id="msgScope" onchange="msgScopeChanged()">
+          <option value="section">شعبة واحدة</option>
+          <option value="grade">صف كامل</option>
+          <option value="all">كل المدرسة</option>
+        </select>
+      </div>
+      <div class="field" id="msgGradeField">
+        <label>الصف</label>
+        <select id="msgGrade" onchange="msgGradeChanged()"><option value="">اختر الصف</option></select>
+      </div>
+      <div class="field" id="msgSectionField">
+        <label>الشعبة</label>
+        <select id="msgSection" disabled><option value="">اختر الشعبة</option></select>
+      </div>
+
+      <div class="field">
+        <label>قالب جاهز (اختياري)</label>
+        <select id="msgTemplate" onchange="msgTemplateChanged()">
+          <option value="">— اكتب رسالتك بنفسك —</option>
+          <option value="absence">إشعار غياب</option>
+          <option value="meeting">دعوة لاجتماع أولياء الأمور</option>
+          <option value="general">تعميم عام</option>
+          <option value="portal">دعوة للدخول إلى البوابة</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>نص الرسالة</label>
+        <textarea class="msg-textarea" id="msgText" placeholder="اكتب الرسالة هنا..."></textarea>
+        <div class="hint">اضغط على أي خانة لإضافتها، وستُستبدل تلقائيًا ببيانات كل طالب:</div>
+        <div class="msg-chips">
+          <button type="button" class="msg-chip" onclick="msgInsert('{اسم_الطالب}')">اسم الطالب</button>
+          <button type="button" class="msg-chip" onclick="msgInsert('{اسم_ولي_الأمر}')">اسم ولي الأمر</button>
+          <button type="button" class="msg-chip" onclick="msgInsert('{الصف}')">الصف</button>
+          <button type="button" class="msg-chip" onclick="msgInsert('{الشعبة}')">الشعبة</button>
+        </div>
+      </div>
+
+      <div class="error-box" id="msgErrorBox"></div>
+      <button class="submit-btn" id="msgPrepareBtn" onclick="msgPrepare()">تجهيز الرسائل</button>
+    </div>
+
+    <!-- الخطوة ٢: قائمة الإرسال -->
+    <div class="card hidden" id="msgSendCard">
+      <div class="field">
+        <label>معاينة (أول طالب)</label>
+        <div class="msg-preview" id="msgPreview"></div>
+      </div>
+      <div class="msg-summary">
+        <span>أُرسلت <b id="msgSentCount">0</b> من <b id="msgTotalCount">0</b></span>
+        <span id="msgInvalidNote"></span>
+      </div>
+      <div class="msg-progress"><span id="msgProgressBar"></span></div>
+      <button class="submit-btn" id="msgNextBtn" onclick="msgSendNext()" style="margin-bottom:14px;">إرسال التالي ↗</button>
+      <div class="msg-list" id="msgList"></div>
+      <a class="back-link" onclick="msgEdit()" style="display:block;margin-top:16px;">‹ تعديل الرسالة أو المستلمين</a>
+    </div>
+
+    <a class="back-link" onclick="closeMessagesCenter()">‹ رجوع للخلف</a>
   </div>
 
   <!-- DASHBOARD VIEW -->
@@ -2172,6 +2280,8 @@
     teacherCivilId = civilId;
     teacherPassword = password;
     teacherIsAdmin = !!data.isAdmin;
+    teacherCanMessage = !!data.canMessage;
+    document.getElementById('teacherMenuMessages').classList.toggle('hidden', !teacherCanMessage);
     adminClasses = data.classes || []; adminClassStudentsCache = {};
 
     document.getElementById('teacherNameLabel').textContent = data.teacherName || '';
@@ -2192,6 +2302,205 @@
     teacherIsAdmin = false;
     isAdminSession = false;
     adminClasses = []; adminClassStudentsCache = {};
+    teacherCanMessage = false;
+    document.getElementById('teacherMenuMessages').classList.add('hidden');
+  }
+
+
+  /* ======================== مركز الرسائل (واتساب — إرسال يدوي) ========================
+   * يظهر فقط لمن سمح له الخادم (canMessage). الخادم يعطي قائمة أولياء الأمور فقط،
+   * والإرسال نفسه يتم من واتساب المدرسة على الجهاز: كل زر يفتح wa.me برسالة جاهزة.
+   * كل رسالة تُفتح تُسجَّل في ورقة «سجل الرسائل» حتى لا تتكرر أو تُنسى.
+   */
+  let teacherCanMessage = false;
+  let msgRecipients = [];   // [{schoolId, name, grade, section, guardian, phone, wa, sent}]
+  let msgBody = '';
+
+  const MSG_TEMPLATES = {
+    absence: 'السلام عليكم ورحمة الله وبركاته\nولي أمر الطالب/ {اسم_الطالب} المحترم\nنحيطكم علمًا بغياب ابنكم اليوم عن المدرسة، نرجو التواصل مع إدارة المدرسة لإيضاح سبب الغياب.\nمع خالص التحية\nإدارة مدرسة الشيخ حمدان بن خميس اليوسفي',
+    meeting: 'السلام عليكم ورحمة الله وبركاته\nولي أمر الطالب/ {اسم_الطالب} ({الصف} / {الشعبة}) المحترم\nيسرّ إدارة المدرسة دعوتكم لحضور اجتماع أولياء الأمور يوم ........ الساعة ........ في المدرسة.\nحضوركم يسعدنا\nإدارة مدرسة الشيخ حمدان بن خميس اليوسفي',
+    general: 'السلام عليكم ورحمة الله وبركاته\nولي أمر الطالب/ {اسم_الطالب} المحترم\n........\nمع خالص التحية\nإدارة مدرسة الشيخ حمدان بن خميس اليوسفي',
+    portal: 'السلام عليكم ورحمة الله وبركاته\nولي أمر الطالب/ {اسم_الطالب} المحترم\nندعوكم لمتابعة بيانات ابنكم عبر بوابة أولياء الأمور:\nhttps://hamdanschool7-10.github.io/HamdanSchool/\nمع خالص التحية\nإدارة مدرسة الشيخ حمدان بن خميس اليوسفي',
+  };
+
+  function showMessagesCenter(){
+    if(!teacherCanMessage) return;
+    document.getElementById('teacherPickerView').classList.add('hidden');
+    document.getElementById('messagesView').classList.remove('hidden');
+    document.getElementById('messagesLogoRow').innerHTML =
+      document.getElementById('loginView').querySelector('.logo-row').innerHTML;
+    document.getElementById('msgErrorBox').style.display = 'none';
+    fillMsgGrades();
+    msgScopeChanged();
+    window.scrollTo(0, 0);
+  }
+
+  function closeMessagesCenter(){
+    document.getElementById('messagesView').classList.add('hidden');
+    document.getElementById('teacherPickerView').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function fillMsgGrades(){
+    const GRADE_ORDER = ['السابع', 'الثامن', 'التاسع', 'العاشر'];
+    const rank = g => { const i = GRADE_ORDER.indexOf(g); return i === -1 ? 99 : i; };
+    const grades = [...new Set(adminClasses.map(c => String(c.grade)))]
+      .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, 'ar', { numeric: true }));
+    const sel = document.getElementById('msgGrade');
+    const prev = sel.value;
+    sel.innerHTML = '<option value="">اختر الصف</option>' +
+      grades.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+    if(prev && grades.includes(prev)) sel.value = prev;
+    msgGradeChanged();
+  }
+
+  function msgScopeChanged(){
+    const scope = document.getElementById('msgScope').value;
+    document.getElementById('msgGradeField').style.display = scope === 'all' ? 'none' : '';
+    document.getElementById('msgSectionField').style.display = scope === 'section' ? '' : 'none';
+  }
+
+  function msgGradeChanged(){
+    const grade = document.getElementById('msgGrade').value;
+    const sel = document.getElementById('msgSection');
+    const prev = sel.value;
+    if(!grade){
+      sel.innerHTML = '<option value="">اختر الشعبة</option>';
+      sel.disabled = true;
+      return;
+    }
+    const sections = [...new Set(adminClasses.filter(c => String(c.grade) === grade).map(c => String(c.section)))]
+      .sort((a, b) => a.localeCompare(b, 'ar', { numeric: true }));
+    sel.innerHTML = '<option value="">اختر الشعبة</option>' +
+      sections.map(x => `<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join('');
+    if(prev && sections.includes(prev)) sel.value = prev;
+    sel.disabled = false;
+  }
+
+  function msgTemplateChanged(){
+    const key = document.getElementById('msgTemplate').value;
+    if(!key) return;
+    const ta = document.getElementById('msgText');
+    if(ta.value.trim() && !confirm('سيتم استبدال النص الحالي بالقالب. متابعة؟')){
+      document.getElementById('msgTemplate').value = '';
+      return;
+    }
+    ta.value = MSG_TEMPLATES[key];
+  }
+
+  function msgInsert(token){
+    const ta = document.getElementById('msgText');
+    const start = ta.selectionStart ?? ta.value.length;
+    const end = ta.selectionEnd ?? ta.value.length;
+    ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+    ta.focus();
+    ta.selectionStart = ta.selectionEnd = start + token.length;
+  }
+
+  function msgFill(text, r){
+    return text
+      .replace(/\{اسم_الطالب\}/g, r.name || '')
+      .replace(/\{اسم_ولي_الأمر\}/g, r.guardian || '')
+      .replace(/\{الصف\}/g, r.grade || '')
+      .replace(/\{الشعبة\}/g, r.section || '');
+  }
+
+  function msgShowError(text){
+    const box = document.getElementById('msgErrorBox');
+    box.textContent = text;
+    box.style.display = 'block';
+  }
+
+  async function msgPrepare(){
+    document.getElementById('msgErrorBox').style.display = 'none';
+    const scope = document.getElementById('msgScope').value;
+    const grade = document.getElementById('msgGrade').value;
+    const section = document.getElementById('msgSection').value;
+    const text = document.getElementById('msgText').value.trim();
+    if(scope !== 'all' && !grade) return msgShowError('اختر الصف.');
+    if(scope === 'section' && !section) return msgShowError('اختر الشعبة.');
+    if(!text) return msgShowError('اكتب نص الرسالة أولًا.');
+    if(text.includes('........')) return msgShowError('في الرسالة نقاط فارغة (........) — أكمل البيانات الناقصة قبل التجهيز.');
+
+    const btn = document.getElementById('msgPrepareBtn');
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = 'جاري تجهيز القائمة...';
+    let data;
+    try{
+      data = await callApi({ action: 'msgRecipients', civilId: teacherCivilId, password: teacherPassword, scope, grade, section }, 3, 30000);
+    }catch(err){
+      btn.disabled = false; btn.textContent = label;
+      return msgShowError('تعذّر الاتصال بالخادم. حاول مرة أخرى.');
+    }
+    btn.disabled = false; btn.textContent = label;
+    if(!data.ok) return msgShowError(data.error || 'تعذّر تجهيز القائمة.');
+
+    msgRecipients = (data.recipients || [])
+      .sort((a, b) => (a.grade + a.section).localeCompare(b.grade + b.section, 'ar', { numeric: true }) || a.name.localeCompare(b.name, 'ar'))
+      .map(r => Object.assign({}, r, { sent: false }));
+    if(!msgRecipients.length) return msgShowError('لا يوجد طلاب في هذا الاختيار.');
+    msgBody = text;
+
+    document.getElementById('msgComposeCard').classList.add('hidden');
+    document.getElementById('msgSendCard').classList.remove('hidden');
+    document.getElementById('msgPreview').textContent = msgFill(msgBody, msgRecipients[0]);
+    renderMsgList();
+    window.scrollTo(0, 0);
+  }
+
+  function renderMsgList(){
+    const valid = msgRecipients.filter(r => r.wa);
+    const sent = msgRecipients.filter(r => r.sent).length;
+    const invalid = msgRecipients.length - valid.length;
+    document.getElementById('msgSentCount').textContent = sent;
+    document.getElementById('msgTotalCount').textContent = valid.length;
+    document.getElementById('msgInvalidNote').textContent = invalid ? `${invalid} بدون رقم صالح` : '';
+    document.getElementById('msgProgressBar').style.width = valid.length ? (sent / valid.length * 100) + '%' : '0';
+    const next = document.getElementById('msgNextBtn');
+    const left = valid.length - sent;
+    next.disabled = left === 0;
+    next.textContent = left === 0 ? 'تم إرسال الكل ✓' : `إرسال التالي ↗ (متبقٍ ${left})`;
+
+    document.getElementById('msgList').innerHTML = msgRecipients.map((r, i) => {
+      const cls = 'msg-row' + (r.sent ? ' sent' : '') + (r.wa ? '' : ' invalid');
+      const btn = !r.wa
+        ? `<button class="msg-send" disabled>لا يوجد رقم</button>`
+        : `<button class="msg-send${r.sent ? ' done' : ''}" onclick="msgSendOne(${i})">${r.sent ? 'أُرسلت ✓' : 'إرسال ↗'}</button>`;
+      return `<div class="${cls}">
+        <div class="msg-row-main">
+          <div class="msg-row-name">${escapeHtml(r.name)}</div>
+          <div class="msg-row-sub">${escapeHtml(r.grade)} / ${escapeHtml(r.section)} · <span dir="ltr">${escapeHtml(r.phone || '—')}</span></div>
+        </div>${btn}</div>`;
+    }).join('');
+  }
+
+  function msgSendOne(i){
+    const r = msgRecipients[i];
+    if(!r || !r.wa) return;
+    if(r.sent && !confirm('سبق فتح رسالة لهذا الطالب. فتحها مرة أخرى؟')) return;
+    const text = msgFill(msgBody, r);
+    window.open('https://wa.me/' + r.wa + '?text=' + encodeURIComponent(text), '_blank');
+    if(!r.sent){
+      r.sent = true;
+      renderMsgList();
+      // تسجيل في «سجل الرسائل» — محاولة واحدة، ولا نوقف الإرسال لو فشل التسجيل
+      callApi({ action: 'msgLogSent', civilId: teacherCivilId, password: teacherPassword,
+        entry: { schoolId: r.schoolId, name: r.name, grade: r.grade, section: r.section, phone: r.phone, text } }, 1).catch(() => {});
+    }
+  }
+
+  function msgSendNext(){
+    const i = msgRecipients.findIndex(r => r.wa && !r.sent);
+    if(i !== -1) msgSendOne(i);
+  }
+
+  function msgEdit(){
+    const sent = msgRecipients.filter(r => r.sent).length;
+    if(sent && !confirm(`أُرسلت ${sent} رسالة من هذه القائمة. الرجوع سيُنشئ قائمة جديدة عند التجهيز مرة أخرى. متابعة؟`)) return;
+    document.getElementById('msgSendCard').classList.add('hidden');
+    document.getElementById('msgComposeCard').classList.remove('hidden');
+    window.scrollTo(0, 0);
   }
 
 

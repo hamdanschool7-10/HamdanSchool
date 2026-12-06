@@ -332,6 +332,9 @@
   .rp-item{ margin-bottom:10px; }
   .rp-item .sv-branch-btn.open{ background:var(--gold-soft); color:var(--gold-deep); }
   .rp-item > div:not(:empty){ margin-top:10px; }
+  .rp-parts{ border-inline-start:3px solid var(--gold-soft); padding-inline-start:10px; margin-inline-start:6px; }
+  .rp-part .sv-branch-btn{ font-size:14px; padding:12px 14px; }
+  .rp-note{ font-size:12px; font-weight:600; opacity:.75; white-space:nowrap; }
   .rp-lock{ background:var(--gold-soft); color:var(--gold-deep); border-radius:var(--radius); padding:14px; text-align:center; font-weight:600; line-height:1.9; }
   .sv-closed{ background:var(--danger-bg); color:var(--danger); border-radius:var(--radius); padding:14px; text-align:center; font-weight:600; }
   @media (max-width:380px){ .sv-opts span{ font-size:10.5px; min-height:44px; } }
@@ -2398,12 +2401,16 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
   /* ---------- تقارير النتائج: زر ← الفصل الأول / الفصل الثاني / نهاية العام ← تقارير كل فترة ----------
      التقرير يظهر فقط بعد اعتماده وصدوره: لإصدار تقرير جديد ضع released:true له هنا (ويجب أن يرسله الخادم في getReport). */
+  const DESC_PARTS = (t, midReleased) => [
+    { id:t + '-desc-1',   name:'التقرير الأول',  note:'للصفوف ١ – ٤',  released:false },
+    { id:t + '-desc-2',   name:'التقرير الثاني', note:'للصفوف ١ – ٤',  released:false },
+    { id:t + '-desc-mid', name:'تقرير المنتصف',  note:'للصفوف ٥ – ١٢', released:midReleased } ];
   const REPORT_TERMS = [
     { id:'t1', icon:'📘', name:'الفصل الدراسي الأول', reports:[
-      { id:'t1-desc',   name:'تقرير العبارات الوصفية', released:true },
+      { id:'t1-desc',   name:'تقرير العبارات الوصفية', parts:DESC_PARTS('t1', true) },
       { id:'t1-result', name:'تقرير نتيجة الفصل',      released:false } ] },
     { id:'t2', icon:'📗', name:'الفصل الدراسي الثاني', reports:[
-      { id:'t2-desc',   name:'تقرير العبارات الوصفية', released:false },
+      { id:'t2-desc',   name:'تقرير العبارات الوصفية', parts:DESC_PARTS('t2', false) },
       { id:'t2-result', name:'تقرير نتيجة الفصل',      released:false } ] },
     { id:'year', icon:'🎓', name:'نهاية العام الدراسي', reports:[
       { id:'year-result', name:'تقرير نتيجة العام الدراسي', released:false } ] }
@@ -2427,30 +2434,52 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     renderReportTerms();
     document.getElementById('reportShowBtn').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  /** زر تقرير واحد مع صندوقه؛ التقرير الذي له أجزاء (parts) يفتح قائمة أجزائه */
+  function reportItemHtml(r){
+    const st = r.parts ? '<span class="st ok">عرض</span>'
+      : (r.released ? '<span class="st ok">عرض التقرير</span>' : '<span class="st">🔒 لم يصدر بعد</span>');
+    return '<div class="rp-item' + (r.note ? ' rp-part' : '') + '"><button class="sv-branch-btn" id="rpBtn_' + r.id + '" onclick="toggleReportItem(\'' + r.id + '\')">' +
+      '<span>📄 ' + r.name + (r.note ? ' <small class="rp-note">(' + r.note + ')</small>' : '') + '</span>' + st +
+      '</button><div id="rpBox_' + r.id + '"></div></div>';
+  }
   function renderReportTerms(){
     document.getElementById('rpTerms').innerHTML = REPORT_TERMS.map(t =>
       '<button class="rp-term" aria-pressed="' + (t.id === reportTerm) + '" onclick="pickReportTerm(\'' + t.id + '\')">' +
       '<span class="ic">' + t.icon + '</span><span>' + t.name + '</span></button>').join('');
     const term = REPORT_TERMS.find(t => t.id === reportTerm);
-    document.getElementById('rpList').innerHTML = !term ? '' : term.reports.map(r =>
-      '<div class="rp-item"><button class="sv-branch-btn" id="rpBtn_' + r.id + '" onclick="toggleReportItem(\'' + r.id + '\')">' +
-      '<span>📄 ' + r.name + '</span>' + (r.released ? '<span class="st ok">عرض التقرير</span>' : '<span class="st">🔒 لم يصدر بعد</span>') +
-      '</button><div id="rpBox_' + r.id + '"></div></div>').join('');
+    document.getElementById('rpList').innerHTML = !term ? '' : term.reports.map(reportItemHtml).join('');
   }
   function pickReportTerm(id){
     reportTerm = (reportTerm === id) ? '' : id;
     renderReportTerms();
   }
+  function findReportDef(id){
+    for(const t of REPORT_TERMS) for(const r of t.reports){
+      if(r.id === id) return r;
+      if(r.parts) for(const p of r.parts) if(p.id === id) return p;
+    }
+    return null;
+  }
   async function toggleReportItem(id){
-    const rep = REPORT_TERMS.flatMap(t => t.reports).find(r => r.id === id);
+    const rep = findReportDef(id);
     const btn = document.getElementById('rpBtn_' + id), box = document.getElementById('rpBox_' + id);
-    if(box.innerHTML){ box.innerHTML = ''; btn.classList.remove('open'); if(rep.released) btn.querySelector('.st').textContent = 'عرض التقرير'; return; }
-    btn.classList.add('open');
-    if(!rep.released){
-      box.innerHTML = '<div class="rp-lock">🔒 يظهر ' + rep.name + ' هنا عند اعتماده وصدوره.</div>';
+    const stEl = btn.querySelector('.st');
+    if(box.innerHTML){
+      box.innerHTML = ''; btn.classList.remove('open');
+      if(rep.parts) stEl.textContent = 'عرض'; else if(rep.released) stEl.textContent = 'عرض التقرير';
       return;
     }
-    btn.querySelector('.st').textContent = 'إخفاء';
+    btn.classList.add('open');
+    if(rep.parts){
+      stEl.textContent = 'إخفاء';
+      box.innerHTML = '<div class="rp-parts">' + rep.parts.map(reportItemHtml).join('') + '</div>';
+      return;
+    }
+    if(!rep.released){
+      box.innerHTML = '<div class="rp-lock">🔒 يظهر ' + rep.name + (rep.note ? ' (' + rep.note + ')' : '') + ' هنا عند اعتماده وصدوره.</div>';
+      return;
+    }
+    stEl.textContent = 'إخفاء';
     if(reportCache[id]){ showReport(reportCache[id], box, rep.name); return; }
     box.innerHTML = '<p class="sv-intro" style="text-align:center">⏳ جارٍ تحميل التقرير…</p>';
     let data;

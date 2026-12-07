@@ -455,6 +455,7 @@
   .sms-chip{ display:inline-block; direction:ltr; font-weight:700; color:var(--ink); background:#fff; border:1.5px dashed var(--line);
     border-radius:10px; padding:1px 9px; margin:2px 2px; }
   .sms-note{ display:inline-block; font-size:12.5px; color:var(--ink-soft); margin:2px 0 4px; padding-inline-start:14px; }
+  .sys-steps{ margin:4px 0 8px; padding-inline-start:22px; font-size:13.5px; line-height:1.9; color:var(--ink); }
   .sys-acts{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
   .sys-act{ flex:1 1 auto; text-align:center; text-decoration:none; border-radius:14px; padding:12px; font-family:var(--sans);
     font-size:15px; font-weight:600; border:2px solid var(--line); background:var(--paper-raised); color:var(--ink); cursor:pointer; }
@@ -1335,10 +1336,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         </details>
         <details class="sys">
           <summary><span class="n">٤</span><b>البريد الإلكتروني للطالب</b></summary>
-          <div class="body">
-            <p class="sys-hint">لمعرفة البريد الإلكتروني يرجى الدخول لبوابة حسابات الطالب.</p>
-            <div class="sys-acts"><a class="sys-act go" href="https://edugate.moe.gov.om/portal-login" target="_blank" rel="noopener">الدخول إلى بوابة حسابات الطالب</a></div>
-          </div>
+          <div class="body" id="emailArea"></div>
         </details>
       </div>
     </div>
@@ -2612,6 +2610,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     resetBasicDataFlow();
     document.querySelectorAll('#sysList details').forEach(d => d.removeAttribute('open'));
     renderNoor();
+    renderEmail(student.email);
     renderMonzara(student.guardianCivilId);
     document.getElementById('mapBox').classList.add('hidden');
     document.getElementById('mapShowBtn').textContent = '🗺️ عرض الخريطة';
@@ -2660,6 +2659,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     portal: 'https://moe.gov.om/Portal/Services/UserLoginnew.aspx',
     monzara: 'https://eportal.moe.gov.om/egov/Login?returnurl=%2fegov',
     noor: 'https://lms.moe.gov.om/',
+    accounts: 'https://edugate.moe.gov.om/portal-login',
   };
   /** خانة بيانات مع زر «نسخ» — وكلمة المرور مخفية مع زر «إظهار» */
   function sysKv(label, val, opt){
@@ -2721,6 +2721,20 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       sysKv('كلمة المرور', currentNoorPassword, { secret: true, empty: 'لم تُضف بيانات منصة نور بعد' }) +
       '<p class="sys-hint">⚠️ إذا غيّرتم كلمة المرور من داخل المنصة، فالمعتمد هو كلمة المرور الجديدة، لا الموضحة أعلاه.</p>' +
       '<div class="sys-acts">' + sysGo('noor', 'الدخول إلى منصة نور') + '</div>';
+  }
+
+  /** ٤- البريد الإلكتروني للطالب: يظهر من عمود «البريد الإلكتروني»، وكلمة المرور من بوابة حسابات الطالب */
+  function renderEmail(email){
+    document.getElementById('emailArea').innerHTML =
+      sysKv('البريد الإلكتروني', String(email || '').trim(), { empty: 'غير مسجل لدينا — يمكن معرفته من بوابة حسابات الطالب' }) +
+      '<p class="sys-hint"><b>لمعرفة كلمة المرور:</b> ادخل إلى بوابة حسابات الطالب، واختر <b>«دخول طالب»</b>، ثم أدخل:</p>' +
+      '<ol class="sys-steps">' +
+        '<li>الرقم المدني لولي الأمر</li>' +
+        '<li>الرقم المدني للطالب</li>' +
+        '<li>تاريخ ميلاد الطالب</li>' +
+      '</ol>' +
+      '<p class="sys-hint">ثم اضغط <b>«تسجيل الدخول»</b>.</p>' +
+      '<div class="sys-acts">' + sysGo('accounts', 'الدخول إلى بوابة حسابات الطالب') + '</div>';
   }
 
   /* ---- Educational systems: guardian portal activation ---- */

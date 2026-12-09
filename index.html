@@ -431,6 +431,14 @@
   .info-row .label{ color:var(--ink-soft); font-size:14px; flex-shrink:0; padding-top:1px; }
   .info-row .value{ color:var(--ink); font-weight:700; font-size:15px; text-align:left; }
 
+  .svc{ display:flex; align-items:center; gap:12px; padding:15px 16px; background:var(--paper-raised); border-radius:20px; margin-bottom:12px;
+    box-shadow:0 4px 14px rgba(90,70,40,.06); text-decoration:none; color:var(--ink); }
+  .svc .n{ width:34px; height:34px; border-radius:11px; flex:none; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:700; background:linear-gradient(135deg,#14876e,#1a62a8); }
+  .svc b{ font-family:var(--serif); font-size:20px; flex:1; line-height:1.4; }
+  .svc small{ display:block; font-family:var(--sans); font-size:13px; font-weight:400; color:var(--ink-soft); }
+  .svc::after{ content:"↗"; font-size:20px; color:var(--ink-soft); }
+  .svc:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   /* الأنظمة التعليمية: بطاقات قابلة للفتح والإغلاق، بنفس تقسيم «بوابة المعلم» */
   .sys{ background:var(--paper-raised); border-radius:20px; margin-bottom:12px; box-shadow:0 4px 14px rgba(90,70,40,.06); overflow:hidden; }
   .sys summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:15px 16px; }
@@ -976,7 +984,7 @@ html:root[data-skin="rose"]{
 }
 
 /* ألوان كانت ثابتة في الكود: تتبع الثيم */
-html[data-skin] .btn, html[data-skin] .tile .ic, html[data-skin] .sys summary .n, html[data-skin] .act.go,
+html[data-skin] .btn, html[data-skin] .tile .ic, html[data-skin] .sys summary .n, html[data-skin] .svc .n, html[data-skin] .act.go,
 html[data-skin] .phgo, html[data-skin] .submit-btn, html[data-skin] .sys-act.go, html[data-skin] .sys .n,
 html[data-skin] .nbar span, html[data-skin] .sv-progress .bar i{
   background:linear-gradient(90deg,var(--sk-g1),var(--sk-g2)) !important;
@@ -1341,9 +1349,15 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       </div>
     </div>
 
+    <!-- 5) خدمات تعليمية -->
+    <div class="section-block">
+      <div class="section-header"><span class="section-number">5</span><h3>خدمات تعليمية</h3></div>
+      <a class="svc" href="https://lib.moe.gov.om/home/item_category/1" target="_blank" rel="noopener"><span class="n">١</span><b>المكتبة الرقمية<small>المناهج الدراسية لجميع الصفوف</small></b></a>
+    </div>
+
     <!-- استبانات تطوير الأداء (ولي الأمر + الطالب) + تقرير العبارات الوصفية — في البوابة الأساسية (قسما ٦ و٧) وفي رابط الاستبانات ?mode=istibana (قسما ٢ و٣) -->
     <div class="section-block" id="surveysSection">
-      <div class="section-header"><span class="section-number" id="svSecNum">5</span><h3>استبانات تطوير الأداء</h3></div>
+      <div class="section-header"><span class="section-number" id="svSecNum">6</span><h3>استبانات تطوير الأداء</h3></div>
       <p class="sv-intro" style="text-align:center">قم بتعبئتهما وإرسالهما.</p>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="parentSurveyShowBtn" onclick="toggleSurvey('parent')"></button>
@@ -1353,7 +1367,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         <button class="sv-branch-btn" id="studentSurveyShowBtn" onclick="toggleSurvey('student')"></button>
         <div id="studentSurveyBody" class="hidden"></div>
       </div>
-      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">6</span><h3>تقارير النتائج</h3></div>
+      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">7</span><h3>تقارير النتائج</h3></div>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="reportShowBtn" onclick="toggleReport()"></button>
         <div id="reportBody" class="hidden">
@@ -1365,7 +1379,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
     <!-- 6) Tuition fees — hidden entirely unless the student has a fee record -->
     <div class="section-block hidden" id="feesSection">
-      <div class="section-header"><span class="section-number">7</span><h3>الرسوم الدراسية</h3></div>
+      <div class="section-header"><span class="section-number">8</span><h3>الرسوم الدراسية</h3></div>
       <div class="info-card">
         <div class="info-row"><div class="label">مبلغ الرسوم المستحق</div><div class="value" id="feesAmount">—</div></div>
         <div class="info-row"><div class="label">حالة السداد</div><div class="value" id="feesStatus">—</div></div>
@@ -2505,8 +2519,8 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     surveyStatus = payload.surveys || {};
     // ترقيم القسمين: ٦ و٧ في البوابة الأساسية، و٢ و٣ في رابط الاستبانات
     const svMode = !!(PAGE_MODE && PAGE_MODE.target === 'surveysSection');
-    document.getElementById('svSecNum').textContent = svMode ? '2' : '5';
-    document.getElementById('rpSecNum').textContent = svMode ? '3' : '6';
+    document.getElementById('svSecNum').textContent = svMode ? '2' : '6';
+    document.getElementById('rpSecNum').textContent = svMode ? '3' : '7';
     ['parent', 'student'].forEach(type => {
       const box = document.getElementById(SURVEY_DEFS[type].body);
       box.classList.add('hidden');

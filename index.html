@@ -211,7 +211,7 @@
   .field{ margin-bottom:24px; }
   .field label{
     display:block;
-    font-size:13px;
+    font-size:14px;
     color:var(--ink-soft);
     margin-bottom:6px;
   }
@@ -219,7 +219,7 @@
     width:100%;
     padding:12px 13px;
     font-family:var(--sans);
-    font-size:15px;
+    font-size:16px; /* أقل من 16px يجعل iPhone يكبّر الصفحة عند الكتابة */
     border:1.5px solid var(--line);
     border-radius:14px;
     background:var(--field-bg);
@@ -227,10 +227,11 @@
     direction:ltr;
     text-align:right;
   }
+  .field input::placeholder{ color:var(--ink-soft); opacity:1; }
   .field input:focus, .field select:focus{
     outline:none;
-    border-color:#12896b;
-    box-shadow:0 0 0 3px rgba(18,137,107,.12);
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(125,45,50,.14);
   }
   :root[data-theme="dark"] .field input:focus, :root[data-theme="dark"] .field select:focus{ border-color:var(--gold); }
   .field .hint{ font-size:12px; color:var(--ink-soft); margin-top:5px; }
@@ -242,7 +243,7 @@
     width:100%;
     padding:15px;
     margin-top:6px;
-    background:linear-gradient(135deg, #12896b, #185fa5);
+    background:var(--gold);
     color:#fff;
     border:none;
     border-radius:16px;
@@ -250,9 +251,10 @@
     font-weight:600;
     font-size:16px;
     cursor:pointer;
-    box-shadow:0 6px 16px rgba(18,95,165,.28);
+    box-shadow:0 6px 16px rgba(89,31,35,.25);
   }
-  .submit-btn:hover{ filter:brightness(1.06); }
+  .submit-btn:hover{ background:var(--gold-deep); }
+  .submit-btn:focus-visible, .save-btn:focus-visible, .btn-filled:focus-visible, .btn-outline:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
   .submit-btn:disabled{ opacity:.5; cursor:default; box-shadow:none; }
 
   .error-box{
@@ -287,7 +289,7 @@
   body.res-only .mode-target.mode-only{ display:block; }
 
   /* ---------- استبانات تطوير الأداء ---------- */
-  .sv-intro{ font-size:13.5px; line-height:1.9; color:var(--ink-soft); margin:0 2px 12px; }
+  .sv-intro{ font-size:14.5px; line-height:1.9; color:var(--ink-soft); margin:0 2px 12px; }
   .sv-scale{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:0 0 14px; font-size:12px; }
   .sv-scale span{ background:var(--gold-soft); color:var(--gold-deep); border-radius:20px; padding:2px 10px; font-weight:600; }
   .sv-item{ background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:12px 12px 10px; margin-bottom:10px; transition:border-color .2s, box-shadow .2s; }
@@ -297,22 +299,22 @@
   .sv-opts{ display:grid; grid-template-columns:repeat(5,1fr); gap:5px; }
   .sv-opts label{ position:relative; cursor:pointer; }
   .sv-opts input{ position:absolute; opacity:0; pointer-events:none; }
-  .sv-opts span{ display:flex; align-items:center; justify-content:center; text-align:center; min-height:40px; padding:4px 2px; border:1.5px solid var(--line); border-radius:10px; background:#fff; font-size:11.5px; line-height:1.3; font-weight:600; color:var(--ink); transition:all .15s; }
+  .sv-opts span{ display:flex; align-items:center; justify-content:center; text-align:center; min-height:48px; padding:4px 2px; border:1.5px solid var(--line); border-radius:10px; background:#fff; font-size:12.5px; line-height:1.3; font-weight:600; color:var(--ink); transition:all .15s; }
   .sv-opts input:checked + span{ background:var(--gold); border-color:var(--gold); color:#fff; }
   .sv-opts input:focus-visible + span{ outline:2px solid var(--gold-deep); outline-offset:1px; }
   .sv-progress{ position:sticky; top:0; z-index:5; background:var(--paper); padding:8px 0 10px; margin-bottom:6px; }
   .sv-progress .bar{ height:7px; border-radius:6px; background:var(--line); overflow:hidden; }
-  .sv-progress .bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,#14876e,#1a62a8); transition:width .25s; }
-  .sv-progress p{ margin:5px 0 0; font-size:12.5px; color:var(--ink-soft); text-align:center; }
+  .sv-progress .bar i{ display:block; height:100%; width:0; background:var(--gold); transition:width .25s; }
+  .sv-progress p{ margin:5px 0 0; font-size:13.5px; color:var(--ink-soft); text-align:center; }
   .sv-text{ width:100%; min-height:110px; resize:vertical; border:1.5px solid var(--line); border-radius:var(--radius); background:#fff; padding:10px 12px; font-family:var(--sans); font-size:14px; line-height:1.7; box-sizing:border-box; }
   .sv-text.missing{ border-color:var(--danger); }
   .sv-count{ font-size:12px; color:var(--ink-soft); text-align:left; margin:4px 2px 12px; }
-  .sv-done{ background:#e8f4ef; border:1.5px solid #14876e; color:#0e5c4b; border-radius:var(--radius); padding:16px; text-align:center; font-weight:700; line-height:1.9; }
+  .sv-done{ background:#e8f2ea; border:1.5px solid #2f6b45; color:#1f4d30; border-radius:var(--radius); padding:16px; text-align:center; font-weight:700; line-height:1.9; }
   .sv-branch{ margin-bottom:12px; }
   .sv-branch-btn{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-radius:var(--radius);
     border:1.5px solid var(--gold); background:#fff; color:var(--gold-deep); font-family:var(--sans); font-weight:700; font-size:15px; cursor:pointer; text-align:right; }
-  .sv-branch-btn .st{ font-size:12px; font-weight:700; border-radius:20px; padding:2px 10px; background:var(--gold-soft); color:var(--gold-deep); white-space:nowrap; }
-  .sv-branch-btn .st.ok{ background:#e8f4ef; color:#0e5c4b; }
+  .sv-branch-btn .st{ font-size:13px; font-weight:700; border-radius:20px; padding:2px 10px; background:var(--gold-soft); color:var(--gold-deep); white-space:nowrap; }
+  .sv-branch-btn .st.ok{ background:#e8f2ea; color:#1f4d30; }
   .sv-branch-btn.open{ background:var(--gold); color:#fff; }
   .sv-branch > div:not(.hidden){ margin-top:12px; }
   .section-number.sv-num{ display:none; }
@@ -337,7 +339,7 @@
   .rp-note{ font-size:12px; font-weight:600; opacity:.75; white-space:nowrap; }
   .rp-lock{ background:var(--gold-soft); color:var(--gold-deep); border-radius:var(--radius); padding:14px; text-align:center; font-weight:600; line-height:1.9; }
   .sv-closed{ background:var(--danger-bg); color:var(--danger); border-radius:var(--radius); padding:14px; text-align:center; font-weight:600; }
-  @media (max-width:380px){ .sv-opts span{ font-size:10.5px; min-height:44px; } }
+  @media (max-width:380px){ .sv-opts span{ font-size:11.5px; min-height:52px; } }
   body.res-only .res-only-hide{ display:none !important; }
   .res-only-show{ display:none; }
   body.res-only .res-only-show{ display:block; }
@@ -361,7 +363,7 @@
   .sample-ids b{ color:var(--ink); }
 
   /* ---------- Dashboard ---------- */
-  .hidden{ display:none; }
+  .hidden{ display:none !important; }
 
   .top-row{
     display:flex;
@@ -434,9 +436,9 @@
   .svc{ display:flex; align-items:center; gap:12px; padding:15px 16px; background:var(--paper-raised); border-radius:20px; margin-bottom:12px;
     box-shadow:0 4px 14px rgba(90,70,40,.06); text-decoration:none; color:var(--ink); }
   .svc .n{ width:34px; height:34px; border-radius:11px; flex:none; display:flex; align-items:center; justify-content:center;
-    color:#fff; font-weight:700; background:linear-gradient(135deg,#14876e,#1a62a8); }
+    color:#fff; font-weight:700; background:var(--gold); }
   .svc b{ font-family:var(--serif); font-size:20px; flex:1; line-height:1.4; }
-  .svc small{ display:block; font-family:var(--sans); font-size:13px; font-weight:400; color:var(--ink-soft); }
+  .svc small{ display:block; font-family:var(--sans); font-size:14px; font-weight:400; color:var(--ink-soft); }
   .svc::after{ content:"↗"; font-size:20px; color:var(--ink-soft); }
   .svc:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   /* الأنظمة التعليمية: بطاقات قابلة للفتح والإغلاق، بنفس تقسيم «بوابة المعلم» */
@@ -445,7 +447,7 @@
   .sys summary::-webkit-details-marker{ display:none; }
   .sys summary:focus-visible{ outline:2px solid var(--gold); outline-offset:-2px; border-radius:20px; }
   .sys summary .n{ width:34px; height:34px; border-radius:11px; flex:none; display:flex; align-items:center; justify-content:center;
-    color:#fff; font-weight:700; background:linear-gradient(135deg,#14876e,#1a62a8); }
+    color:#fff; font-weight:700; background:var(--gold); }
   .sys summary b{ font-family:var(--serif); font-size:20px; flex:1; line-height:1.4; }
   .sys summary::after{ content:"‹"; font-size:24px; color:var(--ink-soft); transition:transform .2s; }
   .sys[open] summary::after{ transform:rotate(-90deg); }
@@ -456,6 +458,10 @@
   .kv label{ display:block; font-size:13px; color:var(--ink-soft); }
   .kv .v span{ display:block; font-weight:700; direction:ltr; text-align:right; word-break:break-all; font-size:16px; color:var(--ink); }
   .kv .v span.ar{ direction:rtl; font-weight:500; font-size:14.5px; }
+  /* خانة بلا بيانات: نص هادئ وليس شكل حقل فارغ */
+  .kv.kv-empty{ background:none !important; border:0; padding:4px 2px; }
+  .kv.kv-empty .v span.ar{ color:var(--ink-soft); }
+  .kv-btn{ min-height:44px; }
   .kv-btn{ flex:none; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:10px;
     padding:7px 11px; font-family:var(--sans); font-size:13px; font-weight:600; cursor:pointer; }
   .kv-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
@@ -467,7 +473,7 @@
   .sys-acts{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
   .sys-act{ flex:1 1 auto; text-align:center; text-decoration:none; border-radius:14px; padding:12px; font-family:var(--sans);
     font-size:15px; font-weight:600; border:2px solid var(--line); background:var(--paper-raised); color:var(--ink); cursor:pointer; }
-  .sys-act.go{ border:0; color:#fff; background:linear-gradient(90deg,#14876e,#1a62a8); }
+  .sys-act.go{ border:0; color:#fff; background:var(--gold); }
   .sys-act.req{ border-color:var(--gold); color:var(--gold); }
   .sys-act:disabled{ opacity:.6; cursor:default; }
   .sys-act:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
@@ -534,11 +540,11 @@
   .teacher-menu-label{ font-family:var(--sans); font-weight:700; font-size:15.5px; color:var(--ink); }
 
   .remember-me-row{
-    display:flex; align-items:center; gap:8px; margin:2px 0 14px;
-    font-family:var(--sans); font-size:13.5px; color:var(--ink-soft); cursor:pointer;
+    display:flex; align-items:center; gap:10px; margin:0 0 10px; min-height:44px;
+    font-family:var(--sans); font-size:14.5px; color:var(--ink-soft); cursor:pointer;
   }
   .remember-me-row input[type="checkbox"]{
-    width:18px; height:18px; accent-color:var(--gold); cursor:pointer; flex-shrink:0;
+    width:22px; height:22px; accent-color:var(--gold); cursor:pointer; flex-shrink:0;
   }
   .remember-me-warn{
     margin:14px 0 0; font-size:12px; color:var(--danger); line-height:1.6; text-align:center;
@@ -562,7 +568,8 @@
   .install-banner-sub{ font-size:12.5px; color:var(--ink-soft); line-height:1.5; margin:0; }
   .install-banner-close{
     background:none; border:none; color:var(--ink-soft); font-size:18px; line-height:1;
-    cursor:pointer; padding:2px 4px; flex-shrink:0;
+    cursor:pointer; flex-shrink:0; width:44px; height:44px; margin:-10px -10px 0 -8px;
+    display:inline-flex; align-items:center; justify-content:center; border-radius:50%;
   }
   .install-banner-btn{
     width:100%; margin-top:12px; padding:11px; border:none; border-radius:12px;
@@ -577,10 +584,10 @@
   }
   .install-step-num{
     width:19px; height:19px; border-radius:50%; background:var(--gold-soft); color:var(--gold-deep);
-    font-weight:700; font-size:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    font-weight:700; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
   }
   .add-home-link{
-    display:block; text-align:center; margin-top:10px; font-size:12.5px; color:var(--ink-soft);
+    display:block; text-align:center; margin-top:10px; font-size:14px; color:var(--ink-soft);
     text-decoration:none; cursor:pointer;
   }
   .add-home-link:hover{ color:var(--gold); }
@@ -597,7 +604,7 @@
   }
 
   .footer-rights{
-    text-align:center; font-size:12px; color:var(--ink-soft);
+    text-align:center; font-size:13px; color:var(--ink-soft);
     margin:28px 0 6px; padding-top:16px; border-top:1px solid var(--line);
   }
 
@@ -640,8 +647,8 @@
     margin-bottom:22px;
   }
   .save-btn{
-    padding:10px 22px;
-    background:var(--green);
+    padding:10px 22px; min-height:48px;
+    background:var(--gold);
     color:#fff;
     border:none;
     border-radius:var(--radius);
@@ -650,7 +657,7 @@
     font-size:14px;
     cursor:pointer;
   }
-  .save-btn:hover{ background:var(--green-deep); }
+  .save-btn:hover{ background:var(--gold-deep); }
   :root[data-theme="dark"] .save-btn{ background:var(--gold); color:var(--green-deep); }
   :root[data-theme="dark"] .save-btn:hover{ background:var(--gold-deep); }
 
@@ -677,17 +684,70 @@
     margin-top:14px;
   }
   .contact-box .contact-number{
+    text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px;
     font-weight:700;
     font-size:17px;
     color:var(--gold);
     direction:ltr;
     display:inline-block;
   }
+  .inline-error{
+    margin:12px 0 0; padding:10px 14px; border-radius:var(--radius);
+    background:var(--danger-bg); color:var(--danger); font-size:14px; line-height:1.7;
+  }
+  .res-change{
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px;
+    margin:10px 0 12px; font-size:16px;
+  }
+  .res-change .res-from{ color:var(--ink-soft); text-decoration:line-through; text-decoration-thickness:1px; }
+  .res-change .res-arrow{ color:var(--ink-soft); }
+  .res-change .res-to{ color:var(--gold); font-size:18px; }
+  .inline-note{
+    margin:10px 0 0; padding:10px 14px; border-radius:var(--radius);
+    background:var(--gold-soft); color:var(--ink); font-size:14px; line-height:1.7;
+  }
+  .info-sub{
+    font-family:var(--serif); font-weight:700; font-size:17px; color:var(--gold);
+    padding:6px 0 2px; margin-top:6px;
+  }
+  .info-sub:first-child{ margin-top:0; }
+  .todo-card{
+    background:var(--paper-raised); border:1.5px solid var(--line); border-radius:20px;
+    padding:16px 16px 8px; margin:0 0 26px;
+  }
+  .todo-title{ font-family:var(--serif); font-size:20px; margin:0 0 6px; color:var(--ink); }
+  .todo-list{ list-style:none; margin:0; padding:0; }
+  .todo-list li + li{ border-top:1px solid var(--line); }
+  .todo-list button{
+    width:100%; min-height:48px; display:flex; align-items:center; gap:10px; padding:8px 2px;
+    background:none; border:0; cursor:pointer; text-align:right; color:var(--ink);
+    font-family:var(--sans); font-size:15px; font-weight:600;
+  }
+  .todo-list button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:10px; }
+  .todo-list .dot{
+    width:24px; height:24px; border-radius:50%; flex:none; display:inline-flex; align-items:center; justify-content:center;
+    border:2px solid var(--gold); color:transparent; font-size:13px; font-weight:700;
+  }
+  .todo-list .done .dot{ background:var(--gold); color:#fff; }
+  .todo-list .done .lbl{ color:var(--ink-soft); font-weight:500; }
+  .todo-list .lbl{ flex:1; }
+  .todo-list .go{ font-size:13px; color:var(--gold); font-weight:600; white-space:nowrap; }
+  .todo-list .done .go{ color:var(--ink-soft); }
+  .pending-badge{
+    display:inline-block; margin-inline-start:6px; padding:2px 10px; border-radius:999px;
+    background:var(--gold-soft); color:var(--gold-deep); font-size:13px; font-weight:600; white-space:nowrap;
+  }
+  .text-btn{
+    display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+    margin-top:8px; padding:0 12px; background:none; border:none; cursor:pointer;
+    font-family:var(--sans); font-size:14px; font-weight:600; color:var(--gold);
+  }
+  .text-btn:hover{ text-decoration:underline; text-underline-offset:4px; }
   .contact-box .contact-subnote{
     margin:10px 0 0;
     padding-top:10px;
     border-top:1px solid var(--line);
-    font-size:12.5px;
+    font-size:13.5px;
     color:var(--ink-soft);
     line-height:1.7;
   }
@@ -872,8 +932,15 @@
 
   .teacher-entry-link{
     display:block; text-align:center; margin-top:18px;
-    color:var(--ink-soft); font-size:13px; cursor:pointer; text-decoration:underline;
+    color:var(--ink-soft); font-size:14px; cursor:pointer; text-decoration:underline; text-underline-offset:4px;
   }
+  /* أزرار بشكل رابط: حجم لمس مريح ولا مظهر زر افتراضي */
+  button.back-link, button.add-home-link, button.teacher-entry-link{
+    width:100%; min-height:44px; background:none; border:none; padding:8px 12px;
+    font-family:var(--sans); -webkit-tap-highlight-color:transparent;
+  }
+  button.back-link:focus-visible, button.add-home-link:focus-visible, button.teacher-entry-link:focus-visible,
+  .text-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:10px; }
   .teacher-entry-link:hover{ color:var(--ink); }
 
   .teacher-banner{
@@ -944,6 +1011,26 @@
   .attendance-save-bar{
     position:sticky; bottom:0; background:var(--paper); padding:12px 0; margin-top:8px;
   }
+  /* على الجوال: رأس أصغر حتى يظهر نموذج الدخول في أول شاشة */
+  @media (max-width:520px){
+    .wrap{ padding-top:16px; }
+    .logo-row{ gap:20px; margin-bottom:14px; }
+    .crest{ height:72px; max-width:90px; }
+    .title-block{ margin-bottom:14px; }
+    .school-name{ font-size:22px; line-height:1.45; margin-bottom:2px; }
+    .school-sub{ font-size:18px; }
+    .title-divider{ margin-bottom:16px; }
+    .form-intro{ margin-bottom:16px; }
+    .form-intro h2, .form-intro-title{ font-size:23px; margin-bottom:6px; }
+    .form-intro-title{ margin-bottom:18px; }
+    .card{ padding:24px 20px; border-radius:22px; }
+    .field{ margin-bottom:18px; }
+  }
+  @media (max-width:360px){
+    .crest{ height:64px; }
+    .school-name{ font-size:19px; }
+    .school-sub{ font-size:16px; }
+  }
 </style>
 <style id="portalSkins">
 /* ===== مظاهر البوابة (الثيمات) — يختارها المستخدم من زر 🎨 وتُحفظ في جهازه (localStorage.portalSkin) ===== */
@@ -960,9 +1047,9 @@ html:root[data-skin="night"]{
 }
 /* ٣) البني — بني القهوة والكراميل، والشعاران على الخلفية مباشرة */
 html:root[data-skin="brown"]{
-  --bg:#e6d3bf; --card:#fbf5ee; --field:#f1e4d5; --border:#cdae8e; --ink:#2e1d10; --muted:#77604c;
+  --bg:#e6d3bf; --card:#fbf5ee; --field:#f1e4d5; --border:#cdae8e; --ink:#2e1d10; --muted:#654f3c;
   --maroon:#6b4123; --maroon-soft:#ecdcc9; --g1:#93603a; --g2:#5b3a20;
-  --paper:#e6d3bf; --paper-raised:#fbf5ee; --field-bg:#f1e4d5; --line:#cdae8e; --ink-soft:#77604c;
+  --paper:#e6d3bf; --paper-raised:#fbf5ee; --field-bg:#f1e4d5; --line:#cdae8e; --ink-soft:#654f3c;
   --green:#3a2414; --gold:#6b4123; --gold-deep:#4e2f18; --gold-soft:#ecdcc9;
   --sk-g1:#93603a; --sk-g2:#5b3a20; --sk-info:#f2e6d8; --sk-white:#ffffff; --sk-ok:#e6f0e2;
 }
@@ -972,13 +1059,13 @@ html:root[data-skin="oasis"]{
   --maroon:#3d6b27; --maroon-soft:#e2ecd3; --g1:#4f8f31; --g2:#a5792a;
   --paper:#edf2e3; --paper-raised:#fbfcf6; --field-bg:#e5edd6; --line:#c3d4a6; --ink-soft:#5d6b48;
   --green:#24361a; --gold:#3d6b27; --gold-deep:#2b4f1b; --gold-soft:#e2ecd3;
-  --sk-g1:#4f8f31; --sk-g2:#a5792a; --sk-info:#e4ecd5; --sk-white:#ffffff; --sk-ok:#e2efd6;
+  --sk-g1:#3f7a26; --sk-g2:#87601f; --sk-info:#e4ecd5; --sk-white:#ffffff; --sk-ok:#e2efd6;
 }
 /* ٥) الورد — وردي الجبل الأخضر وبنفسجي */
 html:root[data-skin="rose"]{
-  --bg:#f8ecf2; --card:#fffafc; --field:#f4e0ea; --border:#e6bfd2; --ink:#3b1d2b; --muted:#8a6274;
+  --bg:#f8ecf2; --card:#fffafc; --field:#f4e0ea; --border:#e6bfd2; --ink:#3b1d2b; --muted:#74495d;
   --maroon:#b0386c; --maroon-soft:#f7dbe8; --g1:#c93f7e; --g2:#7a3fa6;
-  --paper:#f8ecf2; --paper-raised:#fffafc; --field-bg:#f4e0ea; --line:#e6bfd2; --ink-soft:#8a6274;
+  --paper:#f8ecf2; --paper-raised:#fffafc; --field-bg:#f4e0ea; --line:#e6bfd2; --ink-soft:#74495d;
   --green:#4a1f35; --gold:#b0386c; --gold-deep:#8a2853; --gold-soft:#f7dbe8;
   --sk-g1:#c93f7e; --sk-g2:#7a3fa6; --sk-info:#f6e2ec; --sk-white:#ffffff; --sk-ok:#f0e3f4;
 }
@@ -1000,16 +1087,17 @@ html[data-skin="night"] .logos img, html[data-skin="night"] .crest{
   background:#f8f2e6; border-radius:22px; padding:8px; box-shadow:0 6px 18px rgba(0,0,0,.35);
 }
 html[data-skin="night"] .btn, html[data-skin="night"] .submit-btn, html[data-skin="night"] .act.go,
-html[data-skin="night"] .sys-act.go, html[data-skin="night"] .phgo{ color:#1a1406 !important; }
+html[data-skin="night"] .sys-act.go, html[data-skin="night"] .phgo, html[data-skin="night"] .sys summary .n,
+html[data-skin="night"] .svc .n, html[data-skin="night"] .save-btn{ color:#1a1406 !important; }
 html[data-skin="night"] .tile .ic svg{ stroke:#1a1406; }
 html[data-skin="night"] select.ctl{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='22' viewBox='0 0 14 22'%3E%3Cpath d='M2 8l5-5 5 5M2 14l5 5 5-5' fill='none' stroke='%23eef2f9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* ===== زر الثيمات ولوحة الاختيار ===== */
 .sk-fab{ position:absolute; z-index:40; top:calc(14px + env(safe-area-inset-top)); left:14px; width:46px; height:46px; border-radius:50%;
-  border:0; cursor:pointer; display:flex; align-items:center; justify-content:center;
-  background:conic-gradient(#7a2630 0 20%,#d6a640 0 40%,#93603a 0 60%,#4f8f31 0 80%,#c93f7e 0);
-  box-shadow:0 8px 22px rgba(0,0,0,.25); }
-.sk-fab i{ width:34px; height:34px; font-size:18px; border-radius:50%; background:var(--card,var(--paper-raised)); display:flex; align-items:center; justify-content:center; font-style:normal; font-size:21px; }
+  border:1.5px solid var(--line); cursor:pointer; display:flex; align-items:center; justify-content:center;
+  background:var(--paper-raised); width:44px; height:44px;
+  box-shadow:0 2px 8px rgba(0,0,0,.10); }
+.sk-fab i{ width:34px; height:34px; font-size:18px; border-radius:50%; background:var(--card,var(--paper-raised)); display:flex; align-items:center; justify-content:center; font-style:normal; font-size:19px; background:none; }
 .sk-bg{ position:fixed; inset:0; z-index:41; background:rgba(0,0,0,.45); display:flex; align-items:flex-end; justify-content:center; }
 .sk-sheet{ width:100%; max-width:560px; background:var(--card,var(--paper-raised)); color:var(--ink); border-radius:28px 28px 0 0;
   padding:12px 18px calc(22px + env(safe-area-inset-bottom)); font-family:inherit; box-shadow:0 -10px 30px rgba(0,0,0,.2); }
@@ -1067,7 +1155,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
       <div class="notice-box" id="addStudentPrompt">
         <p>إذا كان الطالب غير مسجل، تواصل على الرقم <a class="notice-link" href="https://wa.me/96877464282" target="_blank" rel="noopener" dir="ltr" style="display:inline">77464282</a> (واتساب فقط)</p>
-        <p style="margin-top:8px;font-size:.9em;opacity:.85">ملاحظة: التطبيق يشمل فقط طلبة مدرسة الشيخ حمدان بن خميس اليوسفي (٧-١٠) صباحي.</p>
+        <p style="margin-top:8px;font-size:14px;color:var(--ink-soft)">ملاحظة: التطبيق يشمل فقط طلبة مدرسة الشيخ حمدان بن خميس اليوسفي (٧-١٠) صباحي.</p>
       </div>
 
       <div class="notice-box" id="addStudentSuccessBox">تم إرسال طلبك للتحقق وسيتم إضافة بيانات الطالب قريبًا.</div>
@@ -1098,13 +1186,13 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         <span>تذكّرني على هذا الجهاز</span>
       </label>
 
-      <a class="add-home-link" style="margin-top:-6px; margin-bottom:14px;" onclick="openInstallGuide()">📲 أضف الموقع لشاشتك الرئيسية</a>
 
       <button class="submit-btn" id="submitBtn" onclick="attemptLogin()">دخول</button>
       <button class="submit-btn" id="submitAddStudentBtn" style="display:none;" onclick="submitAddStudentRequest()">تقديم الطلب</button>
-      <a class="back-link" id="cancelAddStudentLink" style="display:none;" onclick="cancelAddStudentRequest()">‹ رجوع لتسجيل الدخول</a>
+      <button type="button" class="add-home-link" onclick="openInstallGuide()">📲 أضف الموقع لشاشتك الرئيسية</button>
+      <button type="button" class="back-link" id="cancelAddStudentLink" style="display:none;" onclick="cancelAddStudentRequest()">‹ رجوع لتسجيل الدخول</button>
     </div>
-    <a class="teacher-entry-link res-only-hide" onclick="showTeacherLoginView()">دخول المشرفين</a>
+    <button type="button" class="teacher-entry-link res-only-hide" onclick="showTeacherLoginView()">دخول المشرفين</button>
     <p class="footer-rights">تصميم أ.عبدالله الشكيلي . أخصائي أنظمة مدرسية</p>
   </div>
 
@@ -1130,7 +1218,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       </div>
       <button class="submit-btn" id="teacherLoginBtn" onclick="teacherLogin()">دخول</button>
     </div>
-    <a class="back-link" onclick="cancelTeacherLogin()">‹ رجوع</a>
+    <button type="button" class="back-link" onclick="cancelTeacherLogin()">‹ رجوع</button>
   </div>
 
   <!-- TEACHER CLASS PICKER VIEW -->
@@ -1150,7 +1238,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       </button>
     </div>
 
-    <a class="back-link" onclick="teacherLogout()">‹ تسجيل الخروج</a>
+    <button type="button" class="back-link" onclick="teacherLogout()">‹ تسجيل الخروج</button>
   </div>
   <!-- ADMIN PICKER VIEW -->
   <div id="adminPickerView" class="hidden">
@@ -1185,7 +1273,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       <button class="submit-btn" id="adminViewBtn" onclick="adminViewStudent()">عرض</button>
     </div>
 
-    <a class="back-link" onclick="adminLogout()">‹ رجوع للخلف</a>
+    <button type="button" class="back-link" onclick="adminLogout()">‹ رجوع للخلف</button>
   </div>
 
   <!-- DASHBOARD VIEW -->
@@ -1203,10 +1291,17 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     <p class="form-intro-title res-only-hide">بوابة أولياء الأمور</p>
     <p class="form-intro-title res-only-show" id="modeDashTitle">تعديل الحي السكني</p>
 
+    <!-- المطلوب من ولي الأمر: ملخص المهام مع روابط لأقسامها -->
+    <nav class="todo-card res-only-hide" id="todoCard" aria-label="المطلوب منك">
+      <h3 class="todo-title">المطلوب منك</h3>
+      <ul class="todo-list" id="todoList"></ul>
+    </nav>
+
     <!-- 1) Basic data -->
-    <div class="section-block">
-      <div class="section-header"><span class="section-number">1</span><h3>البيانات الأساسية المسجلة</h3></div>
+    <div class="section-block" id="basicSection">
+      <div class="section-header"><span class="section-number">١</span><h3>البيانات الأساسية المسجلة</h3></div>
       <div class="info-card">
+        <div class="info-sub">الطالب</div>
         <div class="info-row"><div class="label">اسم الطالب</div><div class="value" id="dName">—</div></div>
         <div class="info-row"><div class="label">الرقم المدني</div><div class="value" id="dCivil">—</div></div>
         <div class="info-row"><div class="label">الرقم المدرسي</div><div class="value" id="dSchoolId">—</div></div>
@@ -1214,6 +1309,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         <div class="info-row"><div class="label">حالة القيد</div><div class="value" id="dEnrollment">—</div></div>
         <div class="info-row"><div class="label">الصف</div><div class="value" id="dGrade">—</div></div>
         <div class="info-row"><div class="label">الشعبة</div><div class="value" id="dSection">—</div></div>
+        <div class="info-sub">ولي الأمر</div>
         <div class="info-row"><div class="label">اسم ولي الأمر</div><div class="value" id="dGuardianName">—</div></div>
         <div class="info-row"><div class="label">الرقم المدني لولي الأمر</div><div class="value" id="dGuardianCivilId">—</div></div>
         <div class="info-row"><div class="label">جنسية ولي الأمر</div><div class="value" id="dGuardianNationality">—</div></div>
@@ -1225,17 +1321,18 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         <button class="btn-filled" onclick="confirmBasicData()">نعم، صحيح</button>
         <button class="btn-outline" onclick="showContactMessageBasic()">لا، غير صحيح</button>
       </div>
-      <div class="success-box" id="confirmSuccessBasic">تم تأكيد البيانات، شكرًا لك.</div>
+      <div class="success-box" id="confirmSuccessBasic">شكرًا لك، البيانات صحيحة ولا يلزم أي إجراء.</div>
       <div class="contact-box hidden" id="contactMessageBasic">
         يرجى التواصل مع إدارة المدرسة للتحقق:<br>
-        <span class="contact-number">77464282</span> (واتساب فقط)
+        <a class="contact-number" href="https://wa.me/96877464282" target="_blank" rel="noopener">77464282</a> (واتساب فقط)
         <p class="contact-subnote">في حال الرغبة في تغيير ولي الأمر، يرجى مراجعة إدارة التعليم بالسيب.</p>
+        <button class="text-btn" type="button" onclick="resetBasicDataFlow()">‹ تغيير إجابتي</button>
       </div>
     </div>
 
     <!-- بيانات الطالب المختصرة: تظهر فقط في الروابط الخاصة (?mode=...) -->
     <div class="section-block res-only-show" id="modeStudentCard">
-      <div class="section-header"><span class="section-number sv-num">1</span><h3>بيانات الطالب</h3></div>
+      <div class="section-header"><span class="section-number sv-num">١</span><h3>بيانات الطالب</h3></div>
       <div class="info-card">
         <div class="info-row"><div class="label">اسم الطالب</div><div class="value" id="rName">—</div></div>
         <div class="info-row"><div class="label">الصف</div><div class="value" id="rGrade">—</div></div>
@@ -1245,9 +1342,10 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
     <!-- 2) Residential data -->
     <div class="section-block" id="resSection">
-      <div class="section-header"><span class="section-number">2</span><h3>البيانات السكنية المسجلة</h3></div>
+      <div class="section-header"><span class="section-number">٢</span><h3>البيانات السكنية المسجلة</h3></div>
       <div class="info-card">
         <div class="info-row"><div class="label">الحي السكني</div><div class="value"><span id="dNeighborhoodDisplay">—</span><span class="done-badge hidden" id="residentialDoneBadge">(تم التعديل)</span></div></div>
+        <div class="info-row hidden" id="resRequestedRow"><div class="label">الحي المطلوب</div><div class="value"><span id="resRequestedValue">—</span> <span class="pending-badge">قيد المراجعة</span></div></div>
       </div>
 
       <button class="btn-outline schedule-btn" id="mapShowBtn" onclick="toggleMapView()">🗺️ عرض الخريطة</button>
@@ -1261,12 +1359,13 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         <button class="btn-filled" onclick="confirmNeighborhood()">نعم، صحيح</button>
         <button class="btn-outline" onclick="showCorrectionPanel()">لا، غير صحيح</button>
       </div>
-      <div class="success-box" id="confirmSuccess">تم تأكيد البيانات، شكرًا لك.</div>
+      <div class="success-box" id="confirmSuccess">شكرًا لك، الحي المسجل صحيح ولا يلزم أي إجراء.</div>
 
       <div class="edit-card hidden" id="correctionPanel">
         <div class="field">
           <label>اختر الحي السكني الصحيح</label>
           <select id="dNeighborhood" onchange="handleNeighborhoodChange()">
+            <option value="" disabled selected>اختر الحي…</option>
             <option value="العاشرة">العاشرة</option>
             <option value="حلة الفتح">حلة الفتح</option>
             <option value="حلة النصر">حلة النصر</option>
@@ -1299,14 +1398,18 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
           <label>اكتب اسم الحي الصحيح</label>
           <input type="text" id="dNeighborhoodOther" placeholder="مثال: حي الخوير">
         </div>
-        <button class="save-btn" onclick="confirmBeforeSend()">حفظ وإرسال البيانات</button>
+        <p class="inline-error hidden" id="resFormError" role="alert"></p>
+        <div class="confirm-buttons">
+          <button class="save-btn" onclick="confirmBeforeSend()">متابعة</button>
+          <button class="btn-outline" type="button" onclick="cancelCorrection()">إلغاء</button>
+        </div>
 
         <div class="contact-box hidden" id="sendConfirmNotice" style="border-color:var(--green); margin-top:16px;">
-          تنبيه: يمكن إرسال تعديل البيانات السكنية <b>مرة واحدة فقط</b>، ولا يمكن التراجع عنه أو تعديله مرة أخرى من هنا.
-          <br><br>
-          هل أنت متأكد من إرسال البيانات؟
+          سيُرسل طلب تعديل الحي السكني:
+          <div class="res-change"><span class="res-from" id="resFromLabel">—</span><span class="res-arrow" aria-hidden="true">←</span><b class="res-to" id="resToLabel">—</b></div>
+          يمكن إرسال هذا الطلب <b>مرة واحدة فقط</b>، ولا يمكن تعديله بعد الإرسال.
           <div class="confirm-buttons" style="margin-top:14px;">
-            <button class="btn-filled" onclick="saveResidential()">نعم، إرسال البيانات</button>
+            <button class="btn-filled" id="resSendBtn" onclick="saveResidential()">نعم، أرسل الطلب</button>
             <button class="btn-outline" onclick="cancelSend()">إلغاء</button>
           </div>
         </div>
@@ -1321,13 +1424,13 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
     <!-- 3) Class schedule -->
     <div class="section-block">
-      <div class="section-header"><span class="section-number">3</span><h3>الجدول المدرسي</h3></div>
+      <div class="section-header"><span class="section-number">٣</span><h3>الجدول المدرسي</h3></div>
       <button class="btn-outline schedule-btn" onclick="showSchedule()">📅 عرض الجدول</button>
     </div>
 
     <!-- 4) Educational systems -->
     <div class="section-block">
-      <div class="section-header"><span class="section-number">4</span><h3>الأنظمة التعليمية</h3></div>
+      <div class="section-header"><span class="section-number">٤</span><h3>الأنظمة التعليمية</h3></div>
 
       <div class="sys-list" id="sysList">
         <details class="sys">
@@ -1351,14 +1454,14 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
     <!-- 5) خدمات تعليمية -->
     <div class="section-block">
-      <div class="section-header"><span class="section-number">5</span><h3>خدمات تعليمية</h3></div>
+      <div class="section-header"><span class="section-number">٥</span><h3>خدمات تعليمية</h3></div>
       <a class="svc" href="https://home.moe.gov.om/ar/manaheg" target="_blank" rel="noopener"><span class="n">١</span><b>المكتبة الرقمية<small>المناهج الدراسية لجميع الصفوف</small></b></a>
       <a class="svc" href="https://home.moe.gov.om/ar/zawity" target="_blank" rel="noopener"><span class="n">٢</span><b>مكتبة زاويتي<small>امتحانات سابقة ونماذج إجاباتها</small></b></a>
     </div>
 
     <!-- استبانات تطوير الأداء (ولي الأمر + الطالب) + تقرير العبارات الوصفية — في البوابة الأساسية (قسما ٦ و٧) وفي رابط الاستبانات ?mode=istibana (قسما ٢ و٣) -->
     <div class="section-block" id="surveysSection">
-      <div class="section-header"><span class="section-number" id="svSecNum">6</span><h3>استبانات تطوير الأداء</h3></div>
+      <div class="section-header"><span class="section-number" id="svSecNum">٦</span><h3>استبانات تطوير الأداء</h3></div>
       <p class="sv-intro" style="text-align:center">قم بتعبئتهما وإرسالهما.</p>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="parentSurveyShowBtn" onclick="toggleSurvey('parent')"></button>
@@ -1368,7 +1471,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         <button class="sv-branch-btn" id="studentSurveyShowBtn" onclick="toggleSurvey('student')"></button>
         <div id="studentSurveyBody" class="hidden"></div>
       </div>
-      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">7</span><h3>تقارير النتائج</h3></div>
+      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">٧</span><h3>تقارير النتائج</h3></div>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="reportShowBtn" onclick="toggleReport()"></button>
         <div id="reportBody" class="hidden">
@@ -1380,7 +1483,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
     <!-- 6) Tuition fees — hidden entirely unless the student has a fee record -->
     <div class="section-block hidden" id="feesSection">
-      <div class="section-header"><span class="section-number">8</span><h3>الرسوم الدراسية</h3></div>
+      <div class="section-header"><span class="section-number">٨</span><h3>الرسوم الدراسية</h3></div>
       <div class="info-card">
         <div class="info-row"><div class="label">مبلغ الرسوم المستحق</div><div class="value" id="feesAmount">—</div></div>
         <div class="info-row"><div class="label">حالة السداد</div><div class="value" id="feesStatus">—</div></div>
@@ -1401,9 +1504,9 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
     <p class="remember-me-warn hidden" id="rememberMeWarn">تعذّر تفعيل "تذكّرني" على هذا الجهاز — تأكد أنك لست بوضع التصفح الخاص، وأن إعدادات المتصفح لا تمنع حفظ بيانات الموقع.</p>
 
-    <a class="back-link" onclick="logout()">🚪 تسجيل الخروج</a>
+    <button type="button" class="back-link" onclick="logout()">🚪 تسجيل الخروج</button>
 
-    <a class="add-home-link" onclick="openInstallGuide()">📲 أضف الموقع لشاشتك الرئيسية</a>
+    <button type="button" class="add-home-link" onclick="openInstallGuide()">📲 أضف الموقع لشاشتك الرئيسية</button>
 
     <p class="footer-rights">جميع الحقوق محفوظة لدى مدرسة الشيخ حمدان بن خميس اليوسفي (٧-١٠) صباحي<br>تصميم: أ.عبدالله الشكيلي / أخصائي أنظمة مدرسية</p>
   </div>
@@ -1561,8 +1664,9 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       : 'افتحها بضغطة واحدة في أي وقت، بدون البحث عن الرابط كل مرة.';
     document.getElementById('installBannerBody').innerHTML = installStepsHtml();
 
-    // تأخير بسيط حتى تستقر لوحة الطالب على الشاشة أول، بدل ما يظهر البانر فجأة وسط التحميل
-    setTimeout(() => banner.classList.add('show'), 1200);
+    // يُعرض بعد إنهاء مهمة (تأكيد، طلب، استبانة) وليس عند فتح اللوحة، حتى لا يغطي البيانات وولي الأمر يراجعها
+    if(isAdminSession) return;
+    setTimeout(() => banner.classList.add('show'), 2500);
   }
 
   async function triggerInstall(){
@@ -1684,6 +1788,35 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     return { schoolId: currentSchoolId };
   }
   let currentPhone = null;
+  let currentNeighborhood = '';
+  let todoState = { basic: false, res: false };
+
+  function renderTodo(){
+    const list = document.getElementById('todoList');
+    if(!list) return;
+    const sv = (typeof surveyStatus !== 'undefined' && surveyStatus) || {};
+    const anyReport = (typeof REPORT_TERMS !== 'undefined') && REPORT_TERMS.some(t => t.reports.some(r => r.released));
+    const items = [
+      { done: todoState.basic, label: 'مراجعة البيانات الأساسية', go: todoState.basic ? 'تم' : 'راجِع', target: 'basicSection' },
+      { done: todoState.res, label: 'التأكد من الحي السكني', go: todoState.res ? 'تم' : 'راجِع', target: 'resSection' },
+    ];
+    if(sv.open !== false || sv.parent || sv.student){
+      items.push({ done: !!sv.parent, label: 'استبانة ولي الأمر', go: sv.parent ? 'أُرسلت' : 'عبّئها', target: 'parentSurveyShowBtn' });
+      items.push({ done: !!sv.student, label: 'استبانة الطالب', go: sv.student ? 'أُرسلت' : 'عبّئها', target: 'studentSurveyShowBtn' });
+    }
+    if(anyReport) items.push({ done: false, info: true, label: 'تقرير جديد متاح', go: 'اعرضه', target: 'reportShowBtn' });
+    list.innerHTML = items.map(it =>
+      '<li class="' + (it.done ? 'done' : '') + '"><button type="button" onclick="goToTodo(\'' + it.target + '\')">' +
+      '<span class="dot" aria-hidden="true">✓</span><span class="lbl">' + it.label + '</span>' +
+      '<span class="go">' + it.go + '</span></button></li>').join('');
+  }
+  function goToTodo(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if(id === 'reportShowBtn' && document.getElementById('reportBody').classList.contains('hidden')) toggleReport();
+  }
+  function setTodo(key, val){ todoState[key] = val; renderTodo(); }
   let currentSchoolId = null;
   let currentScheduleUrl = ''; // رابط جدول الحصص للصف/الشعبة الحالية — يصل ضمن رد الدخول
   let currentNoorUsername = '';
@@ -1859,6 +1992,15 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         errorBox.textContent = 'الرجاء إدخال الرقم المدني وتاريخ الميلاد كاملًا.';
         errorBox.style.display = 'block';
         document.getElementById('addStudentPrompt').style.display = 'none';
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      // تحقق محلي قبل الإرسال حتى لا تُحسب محاولة خاطئة على رقم ناقص أو فيه حروف
+      if(!/^\d{6,12}$/.test(civilId)){
+        errorBox.textContent = 'الرقم المدني يتكون من أرقام فقط (من ٦ إلى ١٢ رقمًا). تأكد منه ثم اضغط «دخول».';
+        errorBox.style.display = 'block';
+        document.getElementById('addStudentPrompt').style.display = 'none';
+        document.getElementById('civilId').focus();
         return;
       }
       dob = `${year}-${month}-${day}`;
@@ -1907,9 +2049,17 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       if(data.locked){
         startLock();
       } else {
-        errorBox.textContent = data.error || 'لم يتم العثور على بيانات مطابقة.';
+        failedAttempts++;
+        // نص الخادم يُعرض فقط إن كان عربيًا مفهومًا، وإلا نعرض رسالة واضحة
+        const serverMsg = data.error && /[\u0600-\u06FF]/.test(data.error) ? data.error : 'لم نجد طالبًا بهذا الرقم المدني وتاريخ الميلاد.';
+        const left = typeof data.attemptsLeft === 'number' ? data.attemptsLeft : Math.max(0, 3 - failedAttempts);
+        let msg = serverMsg + ' تأكد من الرقم وتاريخ الميلاد.';
+        if(left === 1) msg += ' تبقّت محاولة واحدة قبل إيقاف الدخول ١٥ دقيقة.';
+        else if(left === 2) msg += ' تبقّت محاولتان قبل إيقاف الدخول ١٥ دقيقة.';
+        errorBox.textContent = msg;
         errorBox.style.display = 'block';
         document.getElementById('addStudentPrompt').style.display = 'block';
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       return;
     }
@@ -2357,15 +2507,17 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     const draft = loadSurveyDraft(type) || {};
     const ans = draft.answers || [];
     let html = '<p class="sv-intro">' + escapeHtml(def.intro) + '</p>';
-    html += '<div class="sv-progress"><div class="bar"><i id="svBar_' + type + '"></i></div><p id="svProg_' + type + '"></p></div>';
+    // شريط التقدم يلتصق أعلى الشاشة داخل قائمة العبارات فقط، فلا يغطي خانة المقترحات بعدها
+    html += '<div class="sv-items"><div class="sv-progress"><div class="bar"><i id="svBar_' + type + '"></i></div><p id="svProg_' + type + '"></p></div>';
     def.items.forEach((q, i) => {
-      html += '<div class="sv-item" id="svItem_' + type + '_' + i + '"><p class="sv-q"><span class="sv-n">' + (i + 1) + '</span><span>' + escapeHtml(q) + '</span></p><div class="sv-opts">';
+      html += '<div class="sv-item" id="svItem_' + type + '_' + i + '"><p class="sv-q"><span class="sv-n">' + (i + 1).toLocaleString('ar-EG') + '</span><span>' + escapeHtml(q) + '</span></p><div class="sv-opts">';
       SURVEY_SCALE.forEach((label, k) => {
         const v = k + 1;
         html += '<label><input type="radio" name="sv_' + type + '_' + i + '" value="' + v + '"' + (ans[i] === v ? ' checked' : '') + '><span>' + label + '</span></label>';
       });
       html += '</div></div>';
     });
+    html += '</div>';
     html += '<div class="section-header" style="margin-top:14px"><h3>' + escapeHtml(def.suggestLabel) + ' <span style="color:var(--danger)">*</span></h3></div>';
     html += '<textarea class="sv-text" maxlength="1000" placeholder="اكتب مقترحاتك هنا (أو اكتب: لا يوجد)"></textarea>';
     html += '<p class="sv-count"><span class="sv-len">0</span> / 1000</p>';
@@ -2384,11 +2536,19 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     box.addEventListener('change', e => {
       if(e.target && e.target.type === 'radio'){
         const item = e.target.closest('.sv-item');
-        if(item) item.classList.remove('missing');
+        const firstAnswer = item && !item.dataset.answered;
+        if(item){ item.classList.remove('missing'); item.dataset.answered = '1'; }
         updateSurveyProgress(type);
         saveSurveyDraft(type);
+        // بعد أول إجابة على العبارة: ننتقل للعبارة التالية غير المجابة (لا نتحرك عند تغيير إجابة سابقة)
+        if(firstAnswer){
+          const next = Array.from(box.querySelectorAll('.sv-item')).find(el => !el.querySelector('input:checked'));
+          const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if(next) setTimeout(() => next.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }), 220);
+        }
       }
     });
+    box.querySelectorAll('.sv-item').forEach(el => { if(el.querySelector('input:checked')) el.dataset.answered = '1'; });
     updateSurveyProgress(type);
   }
 
@@ -2414,17 +2574,14 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
   /* ---------- تقارير النتائج: زر ← الفصل الأول / الفصل الثاني / نهاية العام ← تقارير كل فترة ----------
      التقرير يظهر فقط بعد اعتماده وصدوره: لإصدار تقرير جديد ضع released:true له هنا (ويجب أن يرسله الخادم في getReport). */
-  const DESC_PARTS = (t, midReleased) => [
-    { id:t + '-desc-1',   name:'التقرير الأول',  note:'للصفوف ١ – ٤',  released:false },
-    { id:t + '-desc-2',   name:'التقرير الثاني', note:'للصفوف ١ – ٤',  released:false },
-    { id:t + '-desc-mid', name:'تقرير المنتصف',  note:'للصفوف ٥ – ١٢', released:midReleased } ];
+  // المدرسة للصفوف ٧–١٠، فتقرير العبارات الوصفية لها هو «تقرير المنتصف» فقط (أجزاء الصفوف ١–٤ لا تخصها)
   const REPORT_TERMS = [
     { id:'t1', icon:'📘', name:'الفصل الدراسي الأول', reports:[
-      { id:'t1-desc',   name:'تقرير العبارات الوصفية', parts:DESC_PARTS('t1', true) },
-      { id:'t1-result', name:'تقرير نتيجة الفصل',      released:false } ] },
+      { id:'t1-desc-mid', name:'تقرير العبارات الوصفية (المنتصف)', released:true },
+      { id:'t1-result',   name:'تقرير نتيجة الفصل',               released:false } ] },
     { id:'t2', icon:'📗', name:'الفصل الدراسي الثاني', reports:[
-      { id:'t2-desc',   name:'تقرير العبارات الوصفية', parts:DESC_PARTS('t2', false) },
-      { id:'t2-result', name:'تقرير نتيجة الفصل',      released:false } ] },
+      { id:'t2-desc-mid', name:'تقرير العبارات الوصفية (المنتصف)', released:false },
+      { id:'t2-result',   name:'تقرير نتيجة الفصل',               released:false } ] },
     { id:'year', icon:'🎓', name:'نهاية العام الدراسي', reports:[
       { id:'year-result', name:'تقرير نتيجة العام الدراسي', released:false } ] }
   ];
@@ -2444,6 +2601,11 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     box.classList.toggle('hidden', !willShow);
     updateReportBtn();
     if(!willShow) return;
+    // يفتح مباشرة على آخر فصل صدر له تقرير، بدل أن يختار ولي الأمر الفصل أولًا
+    if(!reportTerm){
+      const withReleased = REPORT_TERMS.filter(t => t.reports.some(r => r.released));
+      reportTerm = (withReleased.length ? withReleased[withReleased.length - 1] : REPORT_TERMS[0]).id;
+    }
     renderReportTerms();
     document.getElementById('reportShowBtn').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -2460,7 +2622,8 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       '<button class="rp-term" aria-pressed="' + (t.id === reportTerm) + '" onclick="pickReportTerm(\'' + t.id + '\')">' +
       '<span class="ic">' + t.icon + '</span><span>' + t.name + '</span></button>').join('');
     const term = REPORT_TERMS.find(t => t.id === reportTerm);
-    document.getElementById('rpList').innerHTML = !term ? '' : term.reports.map(reportItemHtml).join('');
+    document.getElementById('rpList').innerHTML = !term ? '' :
+      term.reports.slice().sort((a, b) => (b.released ? 1 : 0) - (a.released ? 1 : 0)).map(reportItemHtml).join('');
   }
   function pickReportTerm(id){
     reportTerm = (reportTerm === id) ? '' : id;
@@ -2520,8 +2683,8 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     surveyStatus = payload.surveys || {};
     // ترقيم القسمين: ٦ و٧ في البوابة الأساسية، و٢ و٣ في رابط الاستبانات
     const svMode = !!(PAGE_MODE && PAGE_MODE.target === 'surveysSection');
-    document.getElementById('svSecNum').textContent = svMode ? '2' : '6';
-    document.getElementById('rpSecNum').textContent = svMode ? '3' : '7';
+    document.getElementById('svSecNum').textContent = svMode ? '٢' : '٦';
+    document.getElementById('rpSecNum').textContent = svMode ? '٣' : '٧';
     ['parent', 'student'].forEach(type => {
       const box = document.getElementById(SURVEY_DEFS[type].body);
       box.classList.add('hidden');
@@ -2529,14 +2692,32 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       updateSurveyBtn(type);
     });
     reportCache = {}; reportTerm = '';
+    renderTodo();
     const rb = document.getElementById('reportBody'); rb.classList.add('hidden');
     document.getElementById('rpTerms').innerHTML = ''; document.getElementById('rpList').innerHTML = '';
     updateReportBtn();
   }
 
+  // رسالة تحت زر إرسال الاستبانة بدل نافذة alert المفاجئة
+  function svMessage(type, msg){
+    const btn = document.getElementById('svSubmit_' + type);
+    if(!btn) return;
+    let el = document.getElementById('svMsg_' + type);
+    if(!el){
+      el = document.createElement('p');
+      el.id = 'svMsg_' + type;
+      el.className = 'inline-error';
+      el.setAttribute('role', 'alert');
+      btn.insertAdjacentElement('afterend', el);
+    }
+    el.textContent = msg || '';
+    el.classList.toggle('hidden', !msg);
+  }
+
   async function submitSurvey(type){
     const def = SURVEY_DEFS[type];
     const box = document.getElementById(def.body);
+    svMessage(type, '');
     const answers = [];
     let firstMissing = null;
     def.items.forEach((_, i) => {
@@ -2551,14 +2732,15 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     const ta = box.querySelector('.sv-text');
     const text = ta.value.trim();
     if(firstMissing){
+      const missingCount = answers.filter(a => !a).length;
+      svMessage(type, 'بقيت ' + missingCount + ' من العبارات دون إجابة، وهي محاطة بإطار أحمر. أجب عنها ثم اضغط «إرسال» مرة أخرى.');
       firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      alert('الرجاء الإجابة على جميع العبارات (العبارات غير المجاب عليها مظللة باللون الأحمر).');
       return;
     }
     if(!text){
       ta.classList.add('missing');
+      svMessage(type, 'اكتب مقترحاتك في الخانة أعلاه، ويمكنك كتابة «لا يوجد».');
       ta.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      alert('الرجاء كتابة المقترحات (ويمكنك كتابة: لا يوجد).');
       return;
     }
     const btn = document.getElementById('svSubmit_' + type);
@@ -2570,12 +2752,12 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       data = await callApi(Object.assign({ action: 'submitSurvey', type, answers, suggestion: text }, studentAuth()), 1);
     }catch(err){
       btn.disabled = false; btn.textContent = label;
-      alert('تعذّر الاتصال بالخادم. تأكد من اتصال الإنترنت وحاول مرة أخرى.');
+      svMessage(type, 'تعذّر الاتصال بالخادم ولم تُرسل الاستبانة. إجاباتك محفوظة؛ تأكد من الإنترنت ثم اضغط «إرسال» مرة أخرى.');
       return;
     }
     if(!data.ok && !data.alreadySent){
       btn.disabled = false; btn.textContent = label;
-      alert(data.error || 'تعذّر إرسال الاستبانة. حاول مرة أخرى.');
+      svMessage(type, data.error || 'تعذّر إرسال الاستبانة. حاول مرة أخرى.');
       return;
     }
     surveyStatus[type] = true;
@@ -2584,6 +2766,8 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     renderSurvey(type);
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     updateSurveyBtn(type);
+    renderTodo();
+    maybeShowInstallBanner();
   }
 
   function showDashboard(payload){
@@ -2591,7 +2775,6 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     const dashCrest = document.getElementById('dashCrest');
     const loginCrest = document.getElementById('loginCrest');
     if(dashCrest && loginCrest) dashCrest.src = loginCrest.src;
-    maybeShowInstallBanner();
     document.getElementById('adminViewBanner').style.display = isAdminSession ? 'block' : 'none';
 
     document.getElementById('dName').textContent = student.name;
@@ -2612,7 +2795,8 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     document.getElementById('dNeighborhoodDisplay').textContent = student.neighborhood;
     document.getElementById('residentialDoneBadge').classList.toggle('hidden', !student.residentialUpdated);
     document.getElementById('dPhoneDisplay').textContent = student.phone || 'غير مسجل';
-    document.getElementById('dNeighborhood').value = student.neighborhood;
+    currentNeighborhood = String(student.neighborhood || '').trim();
+    document.getElementById('dNeighborhood').value = '';
     currentPhone = student.phone || '';
     currentSchoolId = student.schoolId;
     currentNoorUsername = student.noorUsername || '';
@@ -2631,7 +2815,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     document.getElementById('mapShowBtn').textContent = '🗺️ عرض الخريطة';
     document.getElementById('mapImg').removeAttribute('src');
     document.getElementById('rememberMeWarn').classList.add('hidden');
-    resetResidentialFlow(payload.residentialExists);
+    resetResidentialFlow(payload.residentialExists, payload.residentialRequested);
     currentPortalUsername = student.portalUsername || '';
     renderPortalStatus(payload.portalStatus);
     setupSurveys(payload);
@@ -2679,7 +2863,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
   /** خانة بيانات مع زر «نسخ» — وكلمة المرور مخفية مع زر «إظهار» */
   function sysKv(label, val, opt){
     opt = opt || {};
-    if(!val) return '<div class="kv"><div class="v"><label>' + label + '</label><span class="ar">' + escapeHtml(opt.empty || 'غير متوفر') + '</span></div></div>';
+    if(!val) return '<div class="kv kv-empty"><div class="v"><label>' + label + '</label><span class="ar">' + escapeHtml(opt.empty || 'غير متوفر') + '</span></div></div>';
     const id = 'kv' + Math.random().toString(36).slice(2, 9);
     return '<div class="kv"><div class="v"><label>' + label + '</label><span id="' + id + '" data-v="' + escapeHtml(val) + '"' + (opt.secret ? ' data-s="1"' : '') + '>' +
       (opt.secret ? '••••••••' : escapeHtml(val)) + '</span></div>' +
@@ -2805,25 +2989,48 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     }
   }
 
+  // رسالة صغيرة تحت عنصر معيّن بدل نافذة alert
+  function inlineMsg(afterEl, id, msg, kind){
+    if(!afterEl) return;
+    let el = document.getElementById(id);
+    if(!el){
+      el = document.createElement('p');
+      el.id = id;
+      el.setAttribute('role', 'alert');
+      afterEl.insertAdjacentElement('afterend', el);
+    }
+    el.className = kind === 'note' ? 'inline-note' : 'inline-error';
+    el.textContent = msg || '';
+    el.classList.toggle('hidden', !msg);
+  }
+
   async function requestPortalActivation(){
-    if(isAdminSession){ alert('هذا عرض للاطلاع فقط. لا يمكن إرسال الطلبات من حساب المسؤول، فهي مخصّصة لولي الأمر.'); return; }
     const btn = document.getElementById('portalRequestBtn');
+    if(isAdminSession){ inlineMsg(btn, 'portalReqMsg', 'هذا عرض للاطلاع فقط. لا يمكن إرسال الطلبات من حساب المسؤول، فهي مخصّصة لولي الأمر.'); return; }
     if(btn && btn.disabled) return;                       // ضغطة ثانية أثناء الإرسال: نتجاهلها
-    const originalLabel = btn ? btn.textContent : 'طلب تفعيل';
+    // الطلب يُرسل مرة واحدة: الضغطة الأولى تطلب التأكيد، والثانية ترسل
+    if(btn && btn.dataset.armed !== '1'){
+      btn.dataset.armed = '1';
+      btn.dataset.label = btn.textContent;
+      btn.textContent = 'تأكيد إرسال الطلب';
+      inlineMsg(btn, 'portalReqMsg', 'يُرسل طلب التفعيل إلى المدرسة مرة واحدة فقط. اضغط «تأكيد إرسال الطلب» للمتابعة.', 'note');
+      return;
+    }
+    const originalLabel = btn ? (btn.dataset.label || 'طلب تفعيل') : 'طلب تفعيل';
     if(btn){ btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
 
     let data;
     try{
       data = await callApi(Object.assign({ action: 'requestPortalActivation' }, studentAuth()));
     }catch(err){
-      if(btn){ btn.disabled = false; btn.textContent = originalLabel; }
-      alert('تعذّر الاتصال بالخادم. حاول مرة أخرى.');
+      if(btn){ btn.disabled = false; btn.textContent = 'تأكيد إرسال الطلب'; }
+      inlineMsg(btn, 'portalReqMsg', 'تعذّر الاتصال بالخادم ولم يُرسل الطلب. تأكد من الإنترنت ثم حاول مرة أخرى.');
       return;
     }
 
     if(!data.ok && !data.alreadySent){
-      if(btn){ btn.disabled = false; btn.textContent = originalLabel; }
-      alert(data.error || 'تعذّر إرسال الطلب.');
+      if(btn){ btn.disabled = false; btn.textContent = originalLabel; btn.dataset.armed = ''; }
+      inlineMsg(btn, 'portalReqMsg', data.error || 'تعذّر إرسال الطلب. حاول مرة أخرى.');
       return;
     }
 
@@ -2971,6 +3178,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
   /* ---- Section 1: basic-data confirmation ---- */
   function resetBasicDataFlow(){
+    setTodo('basic', false);
     document.getElementById('confirmQuestionBasic').style.display = 'block';
     document.getElementById('confirmButtonsBasic').style.display = 'flex';
     document.getElementById('confirmSuccessBasic').style.display = 'none';
@@ -2981,12 +3189,15 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     document.getElementById('confirmQuestionBasic').style.display = 'none';
     document.getElementById('confirmButtonsBasic').style.display = 'none';
     document.getElementById('confirmSuccessBasic').style.display = 'block';
+    setTodo('basic', true);
+    maybeShowInstallBanner();
   }
 
   function showContactMessageBasic(){
     document.getElementById('confirmQuestionBasic').style.display = 'none';
     document.getElementById('confirmButtonsBasic').style.display = 'none';
     document.getElementById('contactMessageBasic').classList.remove('hidden');
+    setTodo('basic', true);
   }
 
   /* ---- Section 2: residential (neighborhood) confirmation + correction ---- */
@@ -2997,11 +3208,31 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     try{ localStorage.setItem('residentialSent_' + civilId, '1'); }catch(e){}
   }
   function clearResidentialSent(civilId){
-    try{ localStorage.removeItem('residentialSent_' + civilId); }catch(e){}
+    try{
+      localStorage.removeItem('residentialSent_' + civilId);
+      localStorage.removeItem('residentialReq_' + civilId);
+    }catch(e){}
+  }
+  function rememberResidentialRequest(civilId, neighborhood){
+    try{ localStorage.setItem('residentialReq_' + civilId, neighborhood); }catch(e){}
+  }
+  function showRequestedNeighborhood(name){
+    const row = document.getElementById('resRequestedRow');
+    if(!name){ row.classList.add('hidden'); return; }
+    document.getElementById('resRequestedValue').textContent = name;
+    row.classList.remove('hidden');
+  }
+  function showResFormError(msg){
+    const box = document.getElementById('resFormError');
+    if(!msg){ box.classList.add('hidden'); box.textContent = ''; return; }
+    box.textContent = msg;
+    box.classList.remove('hidden');
   }
 
-  async function resetResidentialFlow(prefetchedExists){
+  async function resetResidentialFlow(prefetchedExists, prefetchedRequested){
     document.getElementById('correctionPanel').classList.add('hidden');
+    showResFormError('');
+    showRequestedNeighborhood('');
     document.getElementById('sendConfirmNotice').classList.add('hidden');
     document.getElementById('saveSuccess').style.display = 'none';
     document.getElementById('confirmQuestion').style.display = 'none';
@@ -3009,7 +3240,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     document.getElementById('confirmSuccess').style.display = 'none';
     document.getElementById('alreadySentNotice').classList.add('hidden');
 
-    let exists;
+    let exists, requested = prefetchedRequested || '';
     if(prefetchedExists !== undefined){
       exists = prefetchedExists;
     }else{
@@ -3022,13 +3253,21 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         data = null;
       }
       exists = data && data.ok ? data.exists : residentialAlreadySent(currentCivilId);
+      if(data && data.ok && data.requested) requested = data.requested;
     }
 
     if(exists){
       markResidentialSent(currentCivilId);
+      // الحي المطلوب: من الخادم إن أرسله، وإلا ممّا حفظه هذا الجهاز عند الإرسال
+      if(!requested){
+        try{ requested = localStorage.getItem('residentialReq_' + currentCivilId) || ''; }catch(e){}
+      }
+      showRequestedNeighborhood(requested);
+      setTodo('res', true);
       document.getElementById('alreadySentNotice').classList.remove('hidden');
 
     } else {
+      setTodo('res', false);
       clearResidentialSent(currentCivilId);
       document.getElementById('confirmQuestion').style.display = 'block';
       document.getElementById('confirmButtons').style.display = 'flex';
@@ -3039,6 +3278,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     document.getElementById('confirmQuestion').style.display = 'none';
     document.getElementById('confirmButtons').style.display = 'none';
     document.getElementById('confirmSuccess').style.display = 'block';
+    setTodo('res', true);
   }
 
   function handleNeighborhoodChange(){
@@ -3056,19 +3296,48 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     document.getElementById('confirmButtons').style.display = 'none';
     document.getElementById('correctionPanel').classList.remove('hidden');
     document.getElementById('sendConfirmNotice').classList.add('hidden');
+    showResFormError('');
     handleNeighborhoodChange();
+  }
+
+  // «إلغاء» في لوحة التعديل: يرجع لسؤال «هل الحي صحيح؟» دون إرسال شيء
+  function cancelCorrection(){
+    document.getElementById('correctionPanel').classList.add('hidden');
+    document.getElementById('sendConfirmNotice').classList.add('hidden');
+    showResFormError('');
+    document.getElementById('confirmQuestion').style.display = 'block';
+    document.getElementById('confirmButtons').style.display = 'flex';
+  }
+
+  function chosenNeighborhood(){
+    const select = document.getElementById('dNeighborhood');
+    if(select.value === 'أخرى') return document.getElementById('dNeighborhoodOther').value.trim();
+    return select.value;
   }
 
   function confirmBeforeSend(){
     const select = document.getElementById('dNeighborhood');
-    if(select.value === 'أخرى'){
-      const other = document.getElementById('dNeighborhoodOther').value.trim();
-      if(!other){
-        alert('الرجاء كتابة اسم الحي الصحيح.');
-        return;
-      }
+    const chosen = chosenNeighborhood();
+    if(!select.value){
+      showResFormError('اختر الحي السكني الصحيح من القائمة أولًا.');
+      select.focus();
+      return;
     }
-    document.getElementById('sendConfirmNotice').classList.remove('hidden');
+    if(!chosen){
+      showResFormError('اكتب اسم الحي الصحيح في الخانة أعلاه.');
+      document.getElementById('dNeighborhoodOther').focus();
+      return;
+    }
+    if(chosen === currentNeighborhood){
+      showResFormError('هذا هو الحي المسجل حاليًا. إن كان صحيحًا فلا حاجة لإرسال طلب.');
+      return;
+    }
+    showResFormError('');
+    document.getElementById('resFromLabel').textContent = currentNeighborhood || 'غير مسجل';
+    document.getElementById('resToLabel').textContent = chosen;
+    const notice = document.getElementById('sendConfirmNotice');
+    notice.classList.remove('hidden');
+    notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   function cancelSend(){
@@ -3076,15 +3345,13 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
   }
 
   async function saveResidential(){
-    if(isAdminSession){ alert('هذا عرض للاطلاع فقط. لا يمكن إرسال الطلبات من حساب المسؤول، فهي مخصّصة لولي الأمر.'); return; }
-    const select = document.getElementById('dNeighborhood');
-    let neighborhood = select.value;
-    if(neighborhood === 'أخرى'){
-      neighborhood = document.getElementById('dNeighborhoodOther').value.trim();
-    }
+    if(isAdminSession){ showResFormError('هذا عرض للاطلاع فقط. لا يمكن إرسال الطلبات من حساب المسؤول، فهي مخصّصة لولي الأمر.'); return; }
+    const neighborhood = chosenNeighborhood();
+    if(!neighborhood) return;
 
     const notice = document.getElementById('sendConfirmNotice');
-    const confirmBtn = notice.querySelector('.btn-filled');
+    const confirmBtn = document.getElementById('resSendBtn');
+    if(confirmBtn.disabled) return; // حماية من الضغط المزدوج
     const originalLabel = confirmBtn.textContent;
     confirmBtn.disabled = true;
     confirmBtn.textContent = 'جاري الإرسال...';
@@ -3100,7 +3367,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     }catch(err){
       confirmBtn.disabled = false;
       confirmBtn.textContent = originalLabel;
-      alert('تعذّر الاتصال بالخادم. تأكد من اتصال الإنترنت وحاول مرة أخرى.');
+      showResFormError('تعذّر الاتصال بالخادم ولم يُرسل الطلب. تأكد من اتصال الإنترنت ثم اضغط «نعم، أرسل الطلب» مرة أخرى.');
       return;
     }
 
@@ -3112,17 +3379,22 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       if(data.alreadySent){
         markResidentialSent(currentCivilId);
         resetResidentialFlow();
+        return;
       }
-      alert(data.error || 'تعذّر حفظ التعديلات. حاول مرة أخرى.');
+      showResFormError(data.error || 'تعذّر إرسال الطلب. حاول مرة أخرى.');
       return;
     }
 
     markResidentialSent(currentCivilId);
+    rememberResidentialRequest(currentCivilId, neighborhood);
     document.getElementById('correctionPanel').classList.add('hidden');
     notice.classList.add('hidden');
+    showRequestedNeighborhood(neighborhood);
+    setTodo('res', true);
+    maybeShowInstallBanner();
 
     const successBox = document.getElementById('saveSuccess');
-    successBox.textContent = data.message || 'تم إرسال طلب التعديل بنجاح، وسيُراجَع من قبل إدارة المدرسة.';
+    successBox.textContent = 'تم إرسال طلب تعديل الحي إلى «' + neighborhood + '». ستراجعه إدارة المدرسة، ويظهر الحي الجديد هنا بعد اعتماده.';
     successBox.style.display = 'block';
   }
 

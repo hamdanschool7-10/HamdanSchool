@@ -1804,7 +1804,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     const list = document.getElementById('todoList');
     if(!list) return;
     const sv = (typeof surveyStatus !== 'undefined' && surveyStatus) || {};
-    const anyReport = (typeof REPORT_TERMS !== 'undefined') && REPORT_TERMS.some(t => t.reports.some(r => r.released));
+    const anyReport = (typeof REPORT_TERMS !== 'undefined') && REPORT_TERMS.some(t => t.reports.some(reportIsReleased));
     const items = [
       { done: todoState.basic, label: 'مراجعة البيانات الأساسية', go: todoState.basic ? 'تم' : 'راجِع', target: 'basicSection' },
       { done: todoState.res, label: 'التأكد من الحي السكني', go: todoState.res ? 'تم' : 'راجِع', target: 'resSection' },
@@ -2588,14 +2588,17 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
   /* ---------- تقارير النتائج: زر ← الفصل الأول / الفصل الثاني / نهاية العام ← تقارير كل فترة ----------
      التقرير يظهر فقط بعد اعتماده وصدوره: لإصدار تقرير جديد ضع released:true له هنا (ويجب أن يرسله الخادم في getReport). */
-  // المدرسة للصفوف ٧–١٠، فتقرير العبارات الوصفية لها هو «تقرير المنتصف» فقط (أجزاء الصفوف ١–٤ لا تخصها)
+  const DESC_PARTS = (t, midReleased) => [
+    { id:t + '-desc-1',   name:'التقرير الأول',  note:'للصفوف ١ – ٤',  released:false },
+    { id:t + '-desc-2',   name:'التقرير الثاني', note:'للصفوف ١ – ٤',  released:false },
+    { id:t + '-desc-mid', name:'تقرير المنتصف',  note:'للصفوف ٥ – ١٢', released:midReleased } ];
   const REPORT_TERMS = [
     { id:'t1', icon:'📘', name:'الفصل الدراسي الأول', reports:[
-      { id:'t1-desc-mid', name:'تقرير العبارات الوصفية (المنتصف)', released:true },
-      { id:'t1-result',   name:'تقرير نتيجة الفصل',               released:false } ] },
+      { id:'t1-desc',   name:'تقرير العبارات الوصفية', parts:DESC_PARTS('t1', true) },
+      { id:'t1-result', name:'تقرير نتيجة الفصل',      released:false } ] },
     { id:'t2', icon:'📗', name:'الفصل الدراسي الثاني', reports:[
-      { id:'t2-desc-mid', name:'تقرير العبارات الوصفية (المنتصف)', released:false },
-      { id:'t2-result',   name:'تقرير نتيجة الفصل',               released:false } ] },
+      { id:'t2-desc',   name:'تقرير العبارات الوصفية', parts:DESC_PARTS('t2', false) },
+      { id:'t2-result', name:'تقرير نتيجة الفصل',      released:false } ] },
     { id:'year', icon:'🎓', name:'نهاية العام الدراسي', reports:[
       { id:'year-result', name:'تقرير نتيجة العام الدراسي', released:false } ] }
   ];
@@ -2617,12 +2620,14 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     if(!willShow) return;
     // يفتح مباشرة على آخر فصل صدر له تقرير، بدل أن يختار ولي الأمر الفصل أولًا
     if(!reportTerm){
-      const withReleased = REPORT_TERMS.filter(t => t.reports.some(r => r.released));
+      const withReleased = REPORT_TERMS.filter(t => t.reports.some(reportIsReleased));
       reportTerm = (withReleased.length ? withReleased[withReleased.length - 1] : REPORT_TERMS[0]).id;
     }
     renderReportTerms();
     document.getElementById('reportShowBtn').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  /** هل صدر التقرير (أو أحد أجزائه) */
+  function reportIsReleased(r){ return r.parts ? r.parts.some(p => p.released) : !!r.released; }
   /** زر تقرير واحد مع صندوقه؛ التقرير الذي له أجزاء (parts) يفتح قائمة أجزائه */
   function reportItemHtml(r){
     const st = r.parts ? '<span class="st ok">عرض</span>'
@@ -2637,7 +2642,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       '<span class="ic">' + t.icon + '</span><span>' + t.name + '</span></button>').join('');
     const term = REPORT_TERMS.find(t => t.id === reportTerm);
     document.getElementById('rpList').innerHTML = !term ? '' :
-      term.reports.slice().sort((a, b) => (b.released ? 1 : 0) - (a.released ? 1 : 0)).map(reportItemHtml).join('');
+      term.reports.slice().sort((a, b) => (reportIsReleased(b) ? 1 : 0) - (reportIsReleased(a) ? 1 : 0)).map(reportItemHtml).join('');
   }
   function pickReportTerm(id){
     reportTerm = (reportTerm === id) ? '' : id;

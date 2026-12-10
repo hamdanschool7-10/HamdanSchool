@@ -1321,7 +1321,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         <button class="btn-filled" onclick="confirmBasicData()">نعم، صحيح</button>
         <button class="btn-outline" onclick="showContactMessageBasic()">لا، غير صحيح</button>
       </div>
-      <div class="success-box" id="confirmSuccessBasic">شكرًا لك، البيانات صحيحة ولا يلزم أي إجراء.</div>
+      <div class="success-box" id="confirmSuccessBasic"><span id="confirmSuccessBasicText">شكرًا لك، البيانات صحيحة ولا يلزم أي إجراء.</span> <button class="text-btn" type="button" onclick="resetBasicDataFlow()">تغيير إجابتي</button></div>
       <div class="contact-box hidden" id="contactMessageBasic">
         يرجى التواصل مع إدارة المدرسة للتحقق:<br>
         <a class="contact-number" href="https://wa.me/96877464282" target="_blank" rel="noopener">77464282</a> (واتساب فقط)
@@ -1790,6 +1790,15 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
   let currentPhone = null;
   let currentNeighborhood = '';
   let todoState = { basic: false, res: false };
+  let currentConfirmations = {};      // { basic: 'yes'|'no'|'', residential: 'yes'|'no'|'' } من الخادم
+  let currentResidentialDone = false; // المسؤول كتب «تم» على طلب الحي
+
+  // يسجّل إجابة «نعم، صحيح / لا» في الخادم (ورقة «تأكيد بيانات أولياء الأمور») — بالخلفية، دون انتظار
+  function recordConfirmation(type, answer){
+    if(isAdminSession) return;
+    currentConfirmations[type] = answer;
+    callApi(Object.assign({ action: 'confirmData', type, answer }, studentAuth()), 1).catch(() => {});
+  }
 
   function renderTodo(){
     const list = document.getElementById('todoList');
@@ -2049,13 +2058,18 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       if(data.locked){
         startLock();
       } else {
-        failedAttempts++;
-        // نص الخادم يُعرض فقط إن كان عربيًا مفهومًا، وإلا نعرض رسالة واضحة
-        const serverMsg = data.error && /[\u0600-\u06FF]/.test(data.error) ? data.error : 'لم نجد طالبًا بهذا الرقم المدني وتاريخ الميلاد.';
-        const left = typeof data.attemptsLeft === 'number' ? data.attemptsLeft : Math.max(0, 3 - failedAttempts);
-        let msg = serverMsg + ' تأكد من الرقم وتاريخ الميلاد.';
-        if(left === 1) msg += ' تبقّت محاولة واحدة قبل إيقاف الدخول ١٥ دقيقة.';
-        else if(left === 2) msg += ' تبقّت محاولتان قبل إيقاف الدخول ١٥ دقيقة.';
+        // عدد المحاولات المتبقية يأتي من الخادم (attemptsLeft) لأنه هو من يقفل الدخول؛
+        // الخادم القديم يكتبه داخل نص الخطأ نفسه، فنعرض نصه كما هو إن كان عربيًا
+        let msg;
+        if(typeof data.attemptsLeft === 'number'){
+          const left = data.attemptsLeft;
+          msg = 'لم نجد طالبًا بهذا الرقم المدني وتاريخ الميلاد. تأكد منهما ثم حاول مرة أخرى.';
+          if(left === 1) msg += ' تبقّت محاولة واحدة قبل إيقاف الدخول ١٥ دقيقة.';
+          else if(left === 2) msg += ' تبقّت محاولتان قبل إيقاف الدخول ١٥ دقيقة.';
+          else if(left > 2) msg += ' تبقّت ' + left + ' محاولات قبل إيقاف الدخول المؤقت.';
+        }else{
+          msg = data.error && /[\u0600-\u06FF]/.test(data.error) ? data.error : 'لم نجد طالبًا بهذا الرقم المدني وتاريخ الميلاد.';
+        }
         errorBox.textContent = msg;
         errorBox.style.display = 'block';
         document.getElementById('addStudentPrompt').style.display = 'block';
@@ -2806,7 +2820,10 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
     // لو الدخول رجّع بيانات اللوحة جاهزة (دخول ولي الأمر العادي)، نعرضها فورًا بدون طلبات
     // إضافية للخادم. مسار المسؤول ("عرض بيانات طالب") ما يرجّعها، فتُجلب كل واحدة لحالها كالمعتاد.
+    currentConfirmations = payload.confirmations || {};
+    currentResidentialDone = !!student.residentialUpdated;
     resetBasicDataFlow();
+    applyPreviousBasicAnswer();
     document.querySelectorAll('#sysList details').forEach(d => d.removeAttribute('open'));
     renderNoor();
     renderEmail(student.email);
@@ -3185,11 +3202,28 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     document.getElementById('contactMessageBasic').classList.add('hidden');
   }
 
+  // إن كان ولي الأمر أجاب سابقًا (محفوظ في الخادم) نعرض إجابته بدل إعادة السؤال
+  function applyPreviousBasicAnswer(){
+    const prev = currentConfirmations.basic;
+    if(prev !== 'yes' && prev !== 'no') return;
+    document.getElementById('confirmQuestionBasic').style.display = 'none';
+    document.getElementById('confirmButtonsBasic').style.display = 'none';
+    if(prev === 'yes'){
+      document.getElementById('confirmSuccessBasicText').textContent = 'أكّدتَ سابقًا أن هذه البيانات صحيحة. شكرًا لك.';
+      document.getElementById('confirmSuccessBasic').style.display = 'block';
+    }else{
+      document.getElementById('contactMessageBasic').classList.remove('hidden');
+    }
+    setTodo('basic', true);
+  }
+
   function confirmBasicData(){
+    document.getElementById('confirmSuccessBasicText').textContent = 'شكرًا لك، البيانات صحيحة ولا يلزم أي إجراء.';
     document.getElementById('confirmQuestionBasic').style.display = 'none';
     document.getElementById('confirmButtonsBasic').style.display = 'none';
     document.getElementById('confirmSuccessBasic').style.display = 'block';
     setTodo('basic', true);
+    recordConfirmation('basic', 'yes');
     maybeShowInstallBanner();
   }
 
@@ -3198,6 +3232,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     document.getElementById('confirmButtonsBasic').style.display = 'none';
     document.getElementById('contactMessageBasic').classList.remove('hidden');
     setTodo('basic', true);
+    recordConfirmation('basic', 'no');
   }
 
   /* ---- Section 2: residential (neighborhood) confirmation + correction ---- */
@@ -3253,24 +3288,42 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         data = null;
       }
       exists = data && data.ok ? data.exists : residentialAlreadySent(currentCivilId);
-      if(data && data.ok && data.requested) requested = data.requested;
+      if(data && data.ok){
+        if(data.requested) requested = data.requested;
+        if(data.done) currentResidentialDone = true;
+        if(data.requested !== undefined) prefetchedRequested = data.requested;
+      }
     }
 
     if(exists){
       markResidentialSent(currentCivilId);
-      // الحي المطلوب: من الخادم إن أرسله، وإلا ممّا حفظه هذا الجهاز عند الإرسال
-      if(!requested){
+      // الحي المطلوب: من الخادم إن أرسله (فارغ = لا طلب معلّق)، وإلا ممّا حفظه هذا الجهاز عند الإرسال (خادم قديم)
+      if(!requested && prefetchedRequested === undefined && !currentResidentialDone){
         try{ requested = localStorage.getItem('residentialReq_' + currentCivilId) || ''; }catch(e){}
       }
+      if(currentResidentialDone) requested = '';
       showRequestedNeighborhood(requested);
       setTodo('res', true);
       document.getElementById('alreadySentNotice').classList.remove('hidden');
 
     } else {
-      setTodo('res', false);
       clearResidentialSent(currentCivilId);
-      document.getElementById('confirmQuestion').style.display = 'block';
-      document.getElementById('confirmButtons').style.display = 'flex';
+      if(currentConfirmations.residential === 'yes'){
+        // أكّد سابقًا أن الحي صحيح: نعرض ذلك مع إمكانية تغييره
+        document.getElementById('confirmSuccess').style.display = 'block';
+        document.getElementById('confirmQuestion').style.display = 'block';
+        document.getElementById('confirmQuestion').textContent = 'أكّدتَ سابقًا أن الحي صحيح. إن تغيّر الحي فاضغط «لا، غير صحيح».';
+        document.getElementById('confirmButtons').style.display = 'flex';
+        document.querySelector('#confirmButtons .btn-filled').style.display = 'none';
+        document.getElementById('confirmSuccess').style.display = 'none';
+        setTodo('res', true);
+      }else{
+        setTodo('res', false);
+        document.getElementById('confirmQuestion').textContent = 'هل الحي السكني المسجل صحيح؟';
+        document.querySelector('#confirmButtons .btn-filled').style.display = '';
+        document.getElementById('confirmQuestion').style.display = 'block';
+        document.getElementById('confirmButtons').style.display = 'flex';
+      }
     }
   }
 
@@ -3279,6 +3332,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     document.getElementById('confirmButtons').style.display = 'none';
     document.getElementById('confirmSuccess').style.display = 'block';
     setTodo('res', true);
+    recordConfirmation('residential', 'yes');
   }
 
   function handleNeighborhoodChange(){

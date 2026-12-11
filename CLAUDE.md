@@ -20,6 +20,7 @@
 | `school-crest.png`، `ministry-logo.png` | شعار المدرسة وشعار الوزارة. |
 | `neighborhood-map.jpg` | خريطة الأحياء السكنية. تُحمَّل عند الضغط فقط (`data-src`)، وتُكبَّر بالسحب والقرص. |
 | `school-logo-preview.jpg`، `sakan-preview.jpg`، `istibana-preview.jpg` | صور المعاينة عند مشاركة الروابط. |
+| `.claude/`، `.mcp.json`، `skills-lock.json` | أدوات Claude Code للتصميم (انظر «أدوات Claude Code»). ليست جزءًا من البوابة، ولا ينشرها GitHub Pages للزوار. |
 
 ## الاتصال بالخادم
 
@@ -98,6 +99,14 @@
 - الكود في `index.html` داخل `<style id="portalSkins">` قبل `</head>`، وسكربت الزر قبل `</body>`.
 - صفحات `schedules/*.html` تستعمل الملفين المشتركين `skins.css` و`skins.js` في جذر المستودع. يكون الزر فيها أسفل الشاشة. الصفحة الجديدة تحتاج السطرين نفسيهما في `<head>`، و`<script src="../skins.js">` قبل `</body>`.
 - `istibana.html` و`sakan.html` صفحتا تحويل إلى `index.html`، فلا تحتاجان شيئًا.
+
+## أدوات Claude Code (التصميم)
+
+ملفات إعداد لجلسات Claude Code فقط، ولا علاقة لها بعمل البوابة:
+- **المهارات** في `.claude/skills/` (٢٣ مهارة): ٢٢ من `emilkowalski/skills` (منها `animate` و`apple-design` و`review-animations` و`fix-layout-shift` و`emil-design-eng`)، و`impeccable` من `pbakaus/impeccable`. مصدر كل مهارة ونسختها في `skills-lock.json`، فلا تعدّل ملفات المهارات يدويًا.
+- **الإضافات** في `.claude/settings.json`: `taste-skill` و`figma` (من `claude-plugins-official`). Figma يحتاج تسجيل الدخول أول مرة.
+- **Playwright MCP** في `.mcp.json` (`npx @playwright/mcp@latest`)، ويُشغَّل تلقائيًا لأن `enableAllProjectMcpServers: true`.
+- استعملها لمراجعة التصميم والحركة وتجربة الصفحات على الهاتف، مع الالتزام بقواعد هذا الملف (الهوية البصرية، والمظاهر الخمسة، وiPhone، والعربية من اليمين لليسار).
 
 ## عند التعديل
 

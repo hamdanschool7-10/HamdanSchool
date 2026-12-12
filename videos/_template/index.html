@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* الهوية الموحّدة: videos/BRAND.md */
+      @font-face { font-family: "Amiri"; font-weight: 400; src: url("assets/fonts/Amiri-400.ttf"); }
+      @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/Amiri-700.ttf"); }
+      @font-face { font-family: "Cairo"; font-weight: 400; src: url("assets/fonts/Cairo-400.ttf"); }
+      @font-face { font-family: "Cairo"; font-weight: 600; src: url("assets/fonts/Cairo-600.ttf"); }
+      @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/Cairo-700.ttf"); }
+      @font-face { font-family: "Cairo"; font-weight: 900; src: url("assets/fonts/Cairo-900.ttf"); }
+      :root {
+        --paper: #efe6d0; --paper-2: #eee4cf; --card: #f8f2e6; --field: #ede1c9; --line: #d9c89f;
+        --ink: #2a2118; --muted: #6f624f;
+        --maroon: #7d2d32; --maroon-deep: #591f23; --maroon-soft: #f1ded6;
+        --ok-bg: #dff1e8; --ok: #0f6b47; --mv-bg: #e1ebf7; --mv: #1a4f8c;
+        --t-g1: #178a6e; --t-g2: #1a5fae;
+        --font-head: "Amiri", serif; --font-body: "Cairo", sans-serif;
+        /* نقاط الانتقال النقطي (halftone) بلون الوردي الفاتح فوق العنابي */
+        --brand: #f1ded6;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 1080px; height: 1920px; direction: rtl; font-family: var(--font-body); color: var(--ink); }
+      #bg { position: absolute; inset: 0; background:
+          radial-gradient(ellipse 900px 700px at 50% 38%, #f6efdd 0%, transparent 70%),
+          radial-gradient(ellipse 1200px 900px at 50% 110%, #e4d6b6 0%, transparent 60%), var(--paper); }
+
+      /* ===== محتوى الفتحات (slots) للانتقالات الجاهزة: صور ثابتة مطابقة لآخر إطار قبلها وأول إطار بعدها ===== */
+      .sl { position: absolute; inset: 0; direction: rtl; font-family: var(--font-body); color: var(--ink); background:
+          radial-gradient(ellipse 900px 700px at 50% 38%, #f6efdd 0%, transparent 70%),
+          radial-gradient(ellipse 1200px 900px at 50% 110%, #e4d6b6 0%, transparent 60%), var(--paper); }
+      .sl-ctr { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .sl-hero { font-family: var(--font-head); font-weight: 700; font-size: 118px; line-height: 1.25; }
+      .sl-acc { color: var(--maroon); }
+      .sl-paper { position: absolute; left: 290px; top: 300px; width: 500px; height: 560px; background: #fffdf6; border-radius: 10px;
+        box-shadow: 0 30px 60px rgba(60,40,20,.18); padding: 56px 48px; transform: rotate(-6deg); }
+      .sl-paper .ln { height: 58px; border-bottom: 2px solid #d8e2ef; display: flex; justify-content: space-between; align-items: flex-end;
+        font-family: var(--font-head); font-size: 36px; color: #3b5fa0; padding: 0 6px 4px; }
+      .sl-paper .ln s { color: #b3262f; text-decoration: none; position: relative; }
+      .sl-paper .ln s::after { content: ""; position: absolute; left: -6px; right: -6px; top: 52%; height: 3px; background: #b3262f; transform: rotate(-8deg); }
+      .sl-paper .rm { position: absolute; top: 0; bottom: 0; left: 70px; border-left: 3px solid #f0b8b8; }
+      .sl-strike { position: absolute; left: -10px; right: -10px; top: 50%; height: 14px; border-radius: 7px; background: var(--maroon); }
+      .sl-soon { background: var(--maroon); color: #fff; }
+      .sl-soon .big { font-family: var(--font-head); font-weight: 700; font-size: 250px; line-height: 1.1; }
+      .sl-soon .sm { font-weight: 600; font-size: 52px; color: #f1ded6; margin-top: 24px; }
+      .sl-outro .logos { display: flex; gap: 56px; align-items: center; justify-content: center; }
+      .sl-outro .crest { width: 300px; height: 300px; }
+      .sl-outro .min { height: 250px; width: auto; }
+      .sl-outro .school { font-family: var(--font-head); font-weight: 700; font-size: 58px; line-height: 1.5; margin-top: 26px; }
+      .sl-outro .divider { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 40px; }
+      .sl-outro .divider i { display: block; width: 120px; height: 3px; background: var(--line); }
+      .sl-outro .divider b { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--maroon); }
+      .sl-outro .pill { display: inline-block; font-weight: 700; font-size: 44px; background: var(--maroon); color: #fff; border-radius: 999px; padding: 6px 36px; margin-top: 44px; }
+      .sl-outro .credit { font-weight: 600; font-size: 30px; color: var(--muted); margin-top: 150px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.7" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+
+      <!-- المشاهد -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="3.95" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="title" data-composition-id="title" data-composition-src="compositions/title.html"
+        data-start="3.85" data-duration="2.2" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="content" data-composition-id="content" data-composition-src="compositions/content.html"
+        data-start="5.6" data-duration="6" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 4"></div>
+      <div id="soon" data-composition-id="soon" data-composition-src="compositions/soon.html"
+        data-start="11.4" data-duration="1.6" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 6"></div>
+
+      <!-- انتقالات الموشن جرافيك الجاهزة (من مكتبة HyperFrames) -->
+      <div id="torn-paper-rip" data-composition-id="torn-paper-rip" data-composition-src="compositions/components/torn-paper-rip.html"
+        data-start="1.6" data-duration="1.05" data-track-index="3" data-track-kind="graphics"
+        data-variable-values='{"direction":"right-to-left","tone":"cream","roughness":62}'
+        style="z-index: 5"></div>
+      <div id="halftone-dissolve" data-composition-id="halftone-dissolve" data-composition-src="compositions/components/halftone-dissolve.html"
+        data-start="12.7" data-duration="3.0" data-track-index="3" data-track-kind="graphics"
+        data-variable-values='{"dot_size":"medium","direction":"center","dissolve_at":0.25,"accent":"green","exit":"none"}'
+        style="z-index: 7"></div>
+
+      <!-- المؤثرات الصوتية: كل مؤثر يبدأ بحيث تقع ضربته بعد صورته بإطار واحد
+           data-start = وقت الصورة + 0.033 − بداية الضربة في الملف (npx hyperframes audio <file> --json → onsets).
+           المكتبة كاملة في assets/sfx (انظر videos/BRAND.md). أضف مؤثرات مشهد العرض هنا على المسارين 10 و11 (و12 للمتداخل). -->
+      <audio id="sx-strike" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="0.80" data-duration="0.575" data-track-index="10" data-volume="0.45"></audio>
+      <audio id="sx-tear" class="clip" src="assets/sfx/whoosh.mp3" data-start="1.82" data-duration="0.575" data-track-index="10" data-volume="0.7"></audio>
+      <audio id="sx-crest" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="4.08" data-duration="2.116" data-track-index="10" data-volume="0.45"></audio>
+      <audio id="sx-rise" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="5.55" data-duration="0.575" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="sx-iris" class="clip" src="assets/sfx/whoosh.mp3" data-start="11.42" data-duration="0.575" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="sx-soon" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="12.02" data-duration="2.592" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sx-dots" class="clip" src="assets/sfx/sparkle.mp3" data-start="12.95" data-duration="1.802" data-track-index="10" data-volume="0.35"></audio>
+    </div>
+
+    <!-- الفتحات: صور ثابتة يقرؤها الانتقالان الجاهزان -->
+    <template data-slot="torn-paper-rip-from">
+      <!-- يطابق compositions/hook.html عند 1.6 ث: السؤال والكلمة مشطوبة -->
+      <div class="sl" data-layout-allow-occlusion data-layout-allow-overlap>
+        <div class="sl-ctr" style="top: 940px">
+          <div class="sl-hero">سطر السؤال الأول</div>
+          <div class="sl-hero">السطر الثاني <span class="sl-acc" style="position: relative; display: inline-block">الكلمة؟<i class="sl-strike"></i></span></div>
+        </div>
+      </div>
+    </template>
+    <template data-slot="torn-paper-rip-to">
+      <div class="sl" data-layout-allow-occlusion data-layout-allow-overlap>
+        <div class="sl-ctr" style="top: 820px">
+          <div class="sl-hero">جملة الوعد <span class="sl-acc">هنا</span></div>
+        </div>
+      </div>
+    </template>
+    <template data-slot="halftone-dissolve-a">
+      <div class="sl sl-soon" data-layout-allow-occlusion data-layout-allow-overlap>
+        <div class="sl-ctr" style="top: 0; bottom: 0; justify-content: center">
+          <div class="big">كلمة الختام</div>
+          <div class="sm">سطر الدعوة</div>
+        </div>
+      </div>
+    </template>
+    <template data-slot="halftone-dissolve-b">
+      <div class="sl sl-outro" data-layout-allow-occlusion data-layout-allow-overlap>
+        <div class="sl-ctr" style="top: 0; bottom: 0; justify-content: center">
+          <div class="logos"><img class="min" src="assets/img/ministry-logo.png" alt="" /><img class="crest" src="assets/img/school-crest.png" alt="" /></div>
+          <div class="school">مدرسة الشيخ حمدان بن خميس اليوسفي<br />(٧-١٠) صباحي</div>
+          <div class="divider"><i></i><b></b><i></i></div>
+          <div><span class="pill">بوابة المعلم</span></div><!-- أو: بوابة أولياء الأمور -->
+          <div class="credit">تصميم أ. عبدالله الشكيلي — أخصائي أنظمة مدرسية</div>
+        </div>
+      </div>
+    </template>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

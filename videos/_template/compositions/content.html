@@ -1,0 +1,122 @@
+<template>
+  <!-- قالب مشهد العرض: هاتف بواجهة البوابة + شريط علوي + تعليقات تتبدّل.
+       انسخ عناصر الواجهة من كود البوابة نفسها (الأصناف .p-* و.mk* مأخوذة من بوابة المعلم).
+       المدة الحالية 6 ث؛ عدّلها هنا وفي مضيف المشهد في index.html. -->
+  <style>
+    #root { position: absolute; inset: 0; direction: rtl; font-family: var(--font-body); color: var(--ink); }
+    .content-w { display: inline-block; }
+    .content-acc { color: var(--maroon); }
+
+    /* الشريط العلوي والتعليقات */
+    #content-top { position: absolute; top: 120px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 22px; }
+    #content-top img { width: 92px; height: 92px; }
+    #content-top span { font-family: var(--font-head); font-weight: 700; font-size: 58px; color: var(--maroon); }
+    #content-caps { position: absolute; top: 262px; left: 90px; right: 90px; height: 190px; }
+    .content-cap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+      font-weight: 700; font-size: 56px; line-height: 1.45; }
+
+    /* الهاتف */
+    #content-phone { position: absolute; left: 170px; top: 480px; width: 740px; height: 1480px; border-radius: 92px; background: #211a14; padding: 20px;
+      box-shadow: 0 50px 90px rgba(50,30,15,.28), inset 0 0 0 3px #3a2f25; }
+    #content-screen { position: relative; width: 100%; height: 100%; border-radius: 74px; overflow: hidden; background: var(--paper-2); }
+    #content-notch { position: absolute; top: 22px; left: 50%; margin-left: -90px; width: 180px; height: 50px; border-radius: 30px; background: #211a14; z-index: 20; }
+    .content-view { position: absolute; inset: 0; background: var(--paper-2); }
+    .content-zoom { position: absolute; left: 0; top: 0; width: 390px; height: 790px; transform: scale(1.7949); transform-origin: 0 0; padding: 52px 16px 0;
+      font-size: 17px; line-height: 1.6; }
+
+    /* نسخة من عناصر بوابة المعلم (absence-form/index.html) */
+    .p-title { font-family: var(--font-head); font-weight: 700; font-size: 28px; margin: 0 0 14px; line-height: 1.4; }
+    .p-card { background: var(--card); border-radius: 24px; padding: 16px 14px; box-shadow: 0 8px 24px rgba(90,70,40,.08); }
+    .p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .p-two label { display: block; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+    .p-ctl { background: var(--field); border: 2px solid var(--line); border-radius: 14px; padding: 9px 10px; font-size: 15px; font-weight: 600; }
+    .sumbar { position: relative; height: 24px; text-align: center; color: var(--muted); font-size: 14px; margin: 14px 0 2px; }
+    .sumbar span { position: absolute; left: 0; right: 0; }
+    .grp { margin: 12px 4px 6px; font-family: var(--font-head); font-size: 19px; font-weight: 700; }
+    .mkc { background: var(--card); border: 2px solid transparent; border-radius: 20px; padding: 11px 14px; margin-bottom: 9px; box-shadow: 0 6px 18px rgba(90,70,40,.06); }
+    .mkc b { display: block; font-size: 16.5px; font-weight: 700; line-height: 1.45; }
+    .mkc small { display: block; color: var(--muted); font-size: 13.5px; }
+    .mksw { position: relative; height: 30px; margin-top: 5px; }
+    .mks { position: absolute; right: 0; top: 0; font-style: normal; font-size: 13px; font-weight: 700; border-radius: 8px; padding: 1px 9px; white-space: nowrap; }
+    .mks.no { background: var(--maroon-soft); color: var(--maroon); }
+    .mks.ok { background: var(--ok-bg); color: var(--ok); }
+    .mks.mv { background: var(--mv-bg); color: var(--mv); }
+    .p-btn { border-radius: 20px; padding: 12px; color: #fff; font-size: 17px; font-weight: 600; text-align: center;
+      background: linear-gradient(90deg, var(--t-g1), var(--t-g2)); box-shadow: 0 10px 22px rgba(26,95,174,.22); }
+    #content-export { margin-top: 14px; }
+
+    .listhead { display: flex; justify-content: space-between; align-items: baseline; margin: 0 4px 4px; }
+    .listhead h3 { font-family: var(--font-head); font-size: 25px; margin: 0; }
+    .listhead span { color: var(--muted); font-size: 15px; }
+    .who { color: var(--muted); font-size: 13.5px; margin: 0 4px 10px; }
+    .hint { font-size: 12.5px; color: var(--muted); line-height: 1.65; margin: 0 2px 10px; }
+    #content-rowsClip { position: absolute; left: 16px; right: 16px; top: 150px; height: 520px; overflow: hidden; }
+    .mkr { display: flex; align-items: center; gap: 9px; background: var(--card); border-radius: 18px; padding: 8px 11px; margin-bottom: 8px; border: 2px solid transparent; }
+    .mkr > small { color: var(--muted); min-width: 20px; text-align: center; font-size: 14px; }
+    .mkr .nm { flex: 1; font-weight: 600; font-size: 15px; line-height: 1.4; }
+    .mkin { width: 62px; height: 44px; text-align: center; font-size: 20px; font-weight: 700; background: #fff; border: 2px solid var(--line); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; direction: ltr; }
+    .mkin.on { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(125,45,50,.15); }
+    .mkin.ab { color: var(--maroon); font-size: 13px; font-weight: 600; opacity: .8; }
+    .mkab { width: 44px; height: 44px; border: 2px solid var(--line); background: var(--field); border-radius: 14px; font-weight: 700; font-size: 17px;
+      display: flex; align-items: center; justify-content: center; }
+    .mkab.on { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+    #content-mkbar { position: absolute; left: 16px; right: 16px; top: 676px; display: flex; align-items: center; gap: 12px; background: var(--card);
+      border: 2px solid var(--line); border-radius: 22px; padding: 9px 12px; box-shadow: 0 -6px 22px rgba(90,70,40,.16); }
+    #content-mkbar .cnt { color: var(--muted); font-size: 13px; text-align: center; line-height: 1.35; min-width: 58px; }
+    #content-mkbar .cnt b { display: block; color: var(--ink); font-size: 18px; }
+    #content-save { flex: 1; }
+    #content-stamp { position: absolute; left: 0; right: 0; top: 300px; display: flex; justify-content: center; z-index: 5; }
+    #content-stamp div { background: var(--ok-bg); color: var(--ok); border: 3px solid var(--ok); border-radius: 22px; font-size: 26px; font-weight: 700; padding: 10px 26px;
+      box-shadow: 0 14px 30px rgba(15,107,71,.2); }
+
+    /* ورقة الملف المحفوظ */
+    #content-sheet { position: absolute; left: 14px; right: 14px; top: 1150px; background: #fff; border-radius: 40px; padding: 26px 28px; z-index: 6;
+      box-shadow: 0 -10px 40px rgba(42,33,24,.25); display: flex; gap: 24px; align-items: center; }
+    #content-sheet .ic { width: 100px; height: 116px; border-radius: 18px; background: #1d6f42; color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 36px; flex: none; }
+    #content-sheet .tx { flex: 1; min-width: 0; }
+    #content-sheet .tx b { display: block; font-size: 30px; line-height: 1.4; }
+    #content-sheet .tx small { display: block; color: var(--muted); font-size: 24px; direction: ltr; text-align: right; }
+    #content-sheet .ok { color: var(--ok); font-weight: 700; font-size: 26px; flex: none; }
+
+    #content-tap { opacity: 0; position: absolute; width: 74px; height: 74px; border-radius: 50%; background: rgba(42,33,24,.18); border: 3px solid rgba(255,255,255,.85); z-index: 30; }
+  </style>
+  <div id="root" data-composition-id="content" data-width="1080" data-height="1920">
+    <div id="content-all" class="clip" data-start="0" data-duration="6">
+      <div id="content-top"><img src="assets/img/school-crest.png" alt="" /><span>اسم القسم</span></div>
+      <div id="content-caps">
+        <div class="content-cap" id="content-c1"><div><span class="content-w">التعليق</span> <span class="content-w">الأول</span><br /><span class="content-w">بكلمة</span> <span class="content-w content-acc">مميزة</span></div></div>
+        <div class="content-cap" id="content-c2"><div><span class="content-w">التعليق</span> <span class="content-w content-acc">الثاني</span></div></div>
+      </div>
+      <div id="content-phone" data-layout-ignore><div id="content-screen">
+        <div id="content-notch"></div>
+        <div class="content-view" id="content-v1"><div class="content-zoom">
+          <div class="p-title">عنوان الشاشة</div>
+          <div class="p-card">محتوى الشاشة (انسخه من البوابة)</div>
+        </div></div>
+        <div id="content-tap"></div>
+      </div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const AR = "٠١٢٣٤٥٦٧٨٩", ar = (n) => String(n).replace(/\d/g, (d) => AR[d]);
+    // دخول كلمة كلمة (لا نقسم الحروف العربية)، وخروج بالتشويش أقصر من الدخول
+    const words = (sel, at, gap = 0.08) => gsap.utils.toArray(sel + " .content-w").forEach((w, i) =>
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, at + i * gap));
+    const capOut = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, at);
+    // لمسة: حلقة تظهر على العنصر ثم تختفي (ضع click.mp3 في index.html بعد هذا الوقت بإطار)
+    const tap = (left, top, at) => { tl.set("#content-tap", { left, top }, at - 0.01);
+      tl.fromTo("#content-tap", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out", immediateRender: false }, at);
+      tl.fromTo("#content-tap", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power3.in", immediateRender: false }, at + 0.3); };
+
+    // الهاتف يصعد والعنوان يصبح شريطًا علويًا (whoosh-short في index.html)
+    tl.fromTo("#content-phone", { y: 1500 }, { y: 0, duration: 0.85, ease: "expo.out" }, 0);
+    tl.fromTo("#content-top", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.15);
+    words("#content-c1", 0.5);
+    capOut("#content-c1", 2.8);
+    words("#content-c2", 2.95);
+    window.__timelines["content"] = tl;
+  </script>
+</template>

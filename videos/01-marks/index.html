@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رصد الدرجات — بوابة المعلم</title>
+<link rel="stylesheet" href="../brand/brand.css">
+<style>
+/* ===== الافتتاح (الخطاف) ===== */
+#paper{position:absolute;left:290px;top:300px;width:500px;height:560px;background:#fffdf6;border-radius:10px;
+  box-shadow:0 30px 60px rgba(60,40,20,.18);padding:56px 48px;transform-origin:50% 60%}
+#paper .ln{height:58px;border-bottom:2px solid #d8e2ef;display:flex;justify-content:space-between;align-items:flex-end;
+  font-family:var(--font-head);font-size:36px;color:#3b5fa0;padding:0 6px 4px}
+#paper .ln s{color:#b3262f;text-decoration:none;position:relative}
+#paper .ln s::after{content:"";position:absolute;left:-6px;right:-6px;top:52%;height:3px;background:#b3262f;transform:rotate(-8deg)}
+#paper .rm{position:absolute;inset:0;border-left:3px solid #f0b8b8;left:70px}
+#q{top:940px;height:auto}
+#q .h-hero{font-size:118px}
+#strike{position:absolute;height:14px;border-radius:7px;background:var(--maroon)}
+#q2{top:820px;height:auto}
+
+/* ===== العنوان ===== */
+#brandT{top:0}
+#crestT{width:250px;height:250px;margin-bottom:28px}
+#ttl .h-title{font-size:150px;line-height:1.2}
+#ttlSub{margin-top:26px}
+
+/* ===== الشريط العلوي والتعليق ===== */
+#topLabel{position:absolute;top:120px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px}
+#topLabel img{width:92px;height:92px}
+#topLabel span{font-family:var(--font-head);font-weight:700;font-size:58px;color:var(--maroon)}
+.caps{position:absolute;top:262px;left:90px;right:90px;height:190px;display:flex;align-items:center;justify-content:center;text-align:center}
+.caps .cap{position:absolute;width:100%}
+
+/* ===== الهاتف ===== */
+#phone{position:absolute;z-index:3;left:170px;top:480px;width:740px;height:1480px;border-radius:92px;background:#211a14;padding:20px;
+  box-shadow:0 50px 90px rgba(50,30,15,.28), inset 0 0 0 3px #3a2f25}
+#screen{position:relative;width:100%;height:100%;border-radius:74px;overflow:hidden;background:var(--paper-2)}
+#notch{position:absolute;top:22px;left:50%;margin-left:-90px;width:180px;height:50px;border-radius:30px;background:#211a14;z-index:20}
+.view{position:absolute;inset:0}
+.zoom{position:absolute;left:0;top:0;width:390px;transform:scale(1.7949);transform-origin:0 0;padding:52px 16px 0;
+  font-family:var(--font-body);font-size:17px;line-height:1.6;color:var(--ink)}
+/* نسخة مطابقة لعناصر بوابة المعلم */
+.p-title{font-family:var(--font-head);font-weight:700;font-size:28px;margin:0 0 14px;line-height:1.4}
+.p-card{background:var(--card);border-radius:24px;padding:16px 14px;box-shadow:0 8px 24px rgba(90,70,40,.08)}
+.p-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p-two label{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+.p-ctl{background:var(--field);border:2px solid var(--line);border-radius:14px;padding:9px 10px;font-size:15px;font-weight:600}
+.sumbar{text-align:center;color:var(--muted);font-size:14px;margin:14px 0 2px}
+.grp{margin:12px 4px 6px;font-family:var(--font-head);font-size:19px;font-weight:700}
+.mkc{background:var(--card);border:2px solid transparent;border-radius:20px;padding:11px 14px;margin-bottom:9px;box-shadow:0 6px 18px rgba(90,70,40,.06)}
+.mkc b{display:block;font-size:16.5px;font-weight:700;line-height:1.45}
+.mkc small{display:block;color:var(--muted);font-size:13.5px}
+.mksw{position:relative;height:30px;margin-top:5px}
+.mks{position:absolute;right:0;top:0;display:inline-block;font-style:normal;font-size:13px;font-weight:700;border-radius:8px;padding:1px 9px;white-space:nowrap}
+.mks.no{background:var(--maroon-soft);color:var(--maroon)}
+.mks.ok{background:var(--ok-bg);color:var(--ok)}
+.mks.mv{background:var(--mv-bg);color:var(--mv)}
+.listhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 4px}
+.listhead h3{font-family:var(--font-head);font-size:25px;margin:0}
+.listhead span{color:var(--muted);font-size:15px}
+.who{color:var(--muted);font-size:13.5px;margin:0 4px 10px}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.65;margin:0 2px 10px}
+#rowsClip{position:absolute;left:16px;right:16px;top:150px;height:520px;overflow:hidden}
+.mkr{display:flex;align-items:center;gap:9px;background:var(--card);border-radius:18px;padding:8px 11px;margin-bottom:8px;border:2px solid transparent}
+.mkr>small{color:var(--muted);min-width:20px;text-align:center;font-size:14px}
+.mkr .nm{flex:1;font-weight:600;font-size:15px;line-height:1.4}
+.mkin{width:62px;height:44px;text-align:center;font-size:20px;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;direction:ltr}
+.mkin.on{border-color:var(--maroon);box-shadow:0 0 0 3px rgba(125,45,50,.15)}
+.mkin.ab{color:var(--maroon);font-size:13px;font-weight:600;opacity:.8}
+.mkab{width:44px;height:44px;border:2px solid var(--line);background:var(--field);border-radius:14px;font-weight:700;font-size:17px;
+  display:flex;align-items:center;justify-content:center}
+.mkab.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
+#mkbar{position:absolute;left:16px;right:16px;top:676px;display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);
+  border-radius:22px;padding:9px 12px;box-shadow:0 -6px 22px rgba(90,70,40,.16)}
+#mkbar .cnt{color:var(--muted);font-size:13px;text-align:center;line-height:1.35;min-width:58px}
+#mkbar .cnt b{display:block;color:var(--ink);font-size:18px}
+#saveBtn{flex:1;border-radius:20px;padding:11px;color:#fff;font-size:18px;font-weight:600;text-align:center;
+  background:linear-gradient(90deg,var(--t-g1),var(--t-g2));box-shadow:0 10px 22px rgba(26,95,174,.22)}
+#stamp{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;z-index:5}
+#stamp div{background:var(--ok-bg);color:var(--ok);border:3px solid var(--ok);border-radius:22px;font-size:26px;font-weight:700;padding:10px 26px;
+  box-shadow:0 14px 30px rgba(15,107,71,.2)}
+#tap{position:absolute;width:74px;height:74px;border-radius:50%;background:rgba(42,33,24,.18);border:3px solid rgba(255,255,255,.8);z-index:30}
+
+/* ===== التشويق والخاتمة ===== */
+#flood{position:absolute;inset:0;background:var(--maroon);z-index:40}
+#soon{z-index:41;color:#fff}
+#soon .big{font-family:var(--font-head);font-weight:700;font-size:250px;line-height:1.1;color:#fff}
+#soon .sm{font-family:var(--font-body);font-weight:600;font-size:52px;color:#f1ded6;margin-top:24px}
+#outro{z-index:42;background:var(--paper)}
+#outro .pill{margin-top:44px;font-size:44px}
+#outro .divider{margin:40px 0 0}
+#outro .credit{margin-top:150px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ١) الخطاف: مرئي من الإطار الأول -->
+  <div id="paper">
+    <div class="rm"></div>
+    <div class="ln"><span>أحمد</span><span>٥٢</span></div>
+    <div class="ln"><span>خالد</span><span><s>٤٧</s> ٤٤</span></div>
+    <div class="ln"><span>سيف</span><span>٥٨</span></div>
+    <div class="ln"><span>عمر</span><span>؟</span></div>
+    <div class="ln"><span>مازن</span><span><s>٣٩</s></span></div>
+    <div class="ln"><span>يوسف</span><span>٦٠</span></div>
+    <div class="ln"><span>هيثم</span><span></span></div>
+    <div class="ln"><span></span><span></span></div>
+  </div>
+  <div class="layer ctr" id="q">
+    <div class="h-hero"><span class="w">ما</span> <span class="w">زلت</span> <span class="w">ترصد</span></div>
+    <div class="h-hero"><span class="w">الدرجات</span> <span class="w">على</span> <span class="w accent" id="wPaper">الورق؟</span></div>
+  </div>
+  <div id="strike"></div>
+  <div class="layer ctr" id="q2">
+    <div class="h-hero"><span class="w">هناك</span> <span class="w">طريقة</span> <span class="w accent">أسهل</span></div>
+  </div>
+
+  <!-- ٢) العنوان -->
+  <div class="layer ctr" id="brandT">
+    <img id="crestT" src="../../school-crest.png" alt="">
+    <div id="ttl"><div class="h-title">رصد الدرجات</div></div>
+    <div id="ttlSub"><span class="pill">في بوابة المعلم</span></div>
+  </div>
+
+  <!-- ٣) الشريط العلوي والتعليقات -->
+  <div id="topLabel"><img src="../../school-crest.png" alt=""><span>رصد الدرجات</span></div>
+  <div class="caps">
+    <div class="cap" id="c1"><span class="w">شعبك</span> <span class="w">وموادك</span> <span class="w">جاهزة</span><br><span class="w">من</span> <span class="w">الجدول</span> <span class="w">المدرسي</span></div>
+    <div class="cap" id="c2"><span class="w">وحالة</span> <span class="w">كل</span> <span class="w">شعبة</span> <span class="w accent">أمامك</span></div>
+    <div class="cap" id="c3"><span class="w">اكتب</span> <span class="w">الدرجة…</span><br><span class="w">أو</span> <span class="w accent">«غ»</span> <span class="w">للغائب</span></div>
+    <div class="cap" id="c4"><span class="w">لا</span> <span class="w">يُحفظ</span> <span class="w">شيء</span><br><span class="w">قبل</span> <span class="w">اكتمال</span> <span class="w accent">الشعبة</span></div>
+    <div class="cap" id="c5"><span class="w">ثم</span> <span class="w">تُنقل</span> <span class="w">إلى</span> <span class="w">البوابة</span> <span class="w">التعليمية</span><br><span class="w accent">دفعة</span> <span class="w accent">واحدة</span></div>
+  </div>
+
+  <!-- ٤) الهاتف -->
+  <div id="phone"><div id="screen">
+    <div id="notch"></div>
+
+    <div class="view" id="v1"><div class="zoom">
+      <div class="p-title">رصد الدرجات</div>
+      <div class="p-card"><div class="p-two">
+        <div><label>الفصل الدراسي</label><div class="p-ctl">الفصل الأول</div></div>
+        <div><label>الاختبار</label><div class="p-ctl">التقويم المستمر</div></div>
+      </div></div>
+      <div class="sumbar" id="sum">رُصدت ١ من ٣</div>
+      <div class="grp">الصف السابع</div>
+      <div class="mkc" id="k1"><b>الرياضيات — السابع / ٣</b><small>٣٠ طالبًا · الدرجة العظمى ٦٠</small>
+        <div class="mksw"><i class="mks no" id="k1no">لم تُرصد</i><i class="mks ok" id="k1ok">✔ محفوظة</i><i class="mks mv" id="k1mv">🔒 نُقلت إلى البوابة التعليمية</i></div></div>
+      <div class="grp">الصف الثامن</div>
+      <div class="mkc" id="k2"><b>الرياضيات — الثامن / ٥</b><small>٢٨ طالبًا · الدرجة العظمى ٦٠</small>
+        <div class="mksw"><i class="mks ok" id="k2ok">✔ محفوظة</i><i class="mks mv" id="k2mv">🔒 نُقلت إلى البوابة التعليمية</i></div></div>
+      <div class="mkc" id="k3"><b>الرياضيات — الثامن / ٦</b><small>٢٩ طالبًا · الدرجة العظمى ٦٠</small>
+        <div class="mksw"><i class="mks no" id="k3no">لم تُرصد</i><i class="mks ok" id="k3ok">✔ محفوظة</i><i class="mks mv" id="k3mv">🔒 نُقلت إلى البوابة التعليمية</i></div></div>
+    </div></div>
+
+    <div class="view" id="v2" style="background:var(--paper-2)"><div class="zoom" style="height:770px">
+      <div class="listhead"><h3>الرياضيات</h3><span>السابع / ٣</span></div>
+      <div class="who">التقويم المستمر · الفصل الأول · الدرجة العظمى ٦٠</div>
+      <div class="hint">أدخل درجة كل طالب عددًا صحيحًا من ٠ إلى ٦٠، واضغط «غ» للطالب الغائب.</div>
+      <div id="rowsClip"><div id="rows"></div></div>
+      <div id="mkbar"><div class="cnt"><b id="cntN">٠ / ٣٠</b>رُصد</div><div id="saveBtn">حفظ الدرجات</div></div>
+      <div id="stamp"><div>✔ حُفظت الدرجات</div></div>
+    </div></div>
+
+    <div id="tap"></div>
+  </div></div>
+
+  <!-- ٥) التشويق والخاتمة الثابتة -->
+  <div id="flood"></div>
+  <div class="layer ctr" id="soon"><div class="big">قريبًا</div><div class="sm">لكل معلم في بوابة المعلم</div></div>
+  <div class="layer ctr outro" id="outro">
+    <div class="logos"><img class="min" id="oMin" src="../../ministry-logo.png" alt=""><img class="crest" id="oCrest" src="../../school-crest.png" alt=""></div>
+    <div class="school" id="oSchool">مدرسة الشيخ حمدان بن خميس اليوسفي<br>(٧-١٠) صباحي</div>
+    <div class="divider" id="oDiv"><i></i><b></b><i></i></div>
+    <div id="oPill"><span class="pill">بوابة المعلم</span></div>
+    <div class="credit" id="oCredit">تصميم أ. عبدالله الشكيلي — أخصائي أنظمة مدرسية</div>
+  </div>
+</div>
+
+<script src="../brand/engine.js"></script>
+<script>
+const {to,set,call,T}=HF, $=s=>document.querySelector(s);
+const AR='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+window.DURATION=17.6;
+
+/* بناء صفوف الطلاب (أسماء افتراضية للعرض فقط) */
+const NAMES=['أحمد بن سالم البلوشي','خالد بن سعيد الهنائي','سيف بن ناصر الكندي','عمر بن خميس الحارثي','مازن بن علي الريامي',
+  'يوسف بن حمد العامري','هيثم بن راشد السيابي','فهد بن مبارك الشكيلي','بدر بن عبدالله المعمري','حمد بن سليمان الفارسي',
+  'زياد بن محمد الغافري','طلال بن حمود الراشدي'];
+const MARKS=['52','47','58','غ','39','60','55','44','57','50','49','53'];
+$('#rows').innerHTML=NAMES.map((n,i)=>`<div class="mkr"><small>${ar(i+1)}</small><span class="nm">${n}</span>
+  <div class="mkin" id="in${i}"></div><div class="mkab" id="ab${i}">غ</div></div>`).join('');
+
+/* ---------- ١) الخطاف 0 – 3.3 ---------- */
+set('#paper',{rot:-6},0);
+to('#paper',{y:[0,-8]},0,1.2,'p2InOut');                 // حركة بطيئة واحدة، لا تذبذب
+// شطب «الورق» من اليمين إلى اليسار
+to('#strike',{clip:[0,100]},1.0,0.28,'p4Out');
+to('#paper',{x:[0,-980],y:[-8,260],rot:[-6,-32],opacity:[1,1]},1.3,0.5,'p3In');
+T.blurOut('#q',1.95); to('#strike',{opacity:[1,0]},1.95,0.18,'p3In');
+T.wordsIn('#q2 .w',2.1,0.1,0.24);
+T.blurOut('#q2',3.35);
+
+/* ---------- ٢) العنوان 3.4 – 5.0 ---------- */
+to('#crestT',{scale:[0.6,1],opacity:[0,1]},3.45,0.8,'spring');
+to('#ttl',{opacity:[0,1],blur:[10,0]},3.6,0.3,'p4Out');
+T.fromRight('#ttlSub',3.85,120,0.55);
+// يتحوّل العنوان إلى الشريط العلوي: يخرج العنوان ويصعد الهاتف
+to('#brandT',{y:[0,-260],scale:[1,0.7],opacity:[1,0],blur:[0,10]},4.8,0.3,'p3In');
+to('#topLabel',{opacity:[0,1],y:[30,0]},5.15,0.45,'expoOut');
+to('#phone',{y:[1500,0]},5.0,0.85,'expoOut');
+
+/* ---------- ٣) قائمة الشعب 5.0 – 8.0 ---------- */
+T.wordsIn('#c1 .w',5.4,0.08);
+['#k1','#k2','#k3'].forEach((k,i)=>T.fromRight(k,5.55+i*0.07,90,0.55));
+set('#k1ok',{opacity:0},0); set('#k1mv',{opacity:0},0); set('#k2mv',{opacity:0},0); set('#k3ok',{opacity:0},0); set('#k3mv',{opacity:0},0);
+T.blurOut('#c1',6.85);
+T.wordsIn('#c2 .w',7.0,0.08);
+['#k1no','#k2ok','#k3no'].forEach((k,i)=>to(k,{scale:[0.5,1],opacity:[0,1]},7.05+i*0.08,0.5,'spring'));
+// لمسة على بطاقة السابع / ٣ ثم دخول عبرها إلى الشعبة
+set('#tap',{opacity:0},0);
+to('#tap',{opacity:[0,1],scale:[1.6,1]},7.75,0.2,'p4Out');
+to('#tap',{opacity:[1,0]},8.05,0.15,'p3In');
+set('#tap',{x:0,y:0},0);
+to('#k1',{scale:[1,0.96]},7.85,0.1,'p4Out');
+to('#v1',{scale:[1,2.6],opacity:[1,0],blur:[0,12]},8.0,0.38,'p3In');
+to('#v2',{scale:[1.06,1],opacity:[0,1]},8.18,0.45,'expoOut');
+T.blurOut('#c2',8.0);
+
+/* ---------- ٤) الرصد 8.3 – 12.4 ---------- */
+T.wordsIn('#c3 .w',8.4,0.08);
+const T0=8.75, STEP=0.3;            // درجة كل 0.3 ث للصفوف الظاهرة
+const SCROLL0=10.9, SCROLL1=11.5;   // تمرير سريع إلى آخر الشعبة
+call(t=>{
+  for(let i=0;i<NAMES.length;i++){
+    const at=T0+i*STEP, inp=$('#in'+i), ab=$('#ab'+i), v=MARKS[i];
+    const typed=t>=at, on=t>=at-0.12&&t<at+STEP-0.12&&i<7;
+    inp.classList.toggle('on',on);
+    if(v==='غ'){ ab.classList.toggle('on',typed); inp.classList.toggle('ab',typed); inp.textContent=typed?'غائب':''; }
+    else { const k=t<at?0:Math.min(v.length,1+Math.floor((t-at)/0.07)); inp.textContent=ar(v.slice(0,k)); }
+  }
+  let n=0; for(let i=0;i<7;i++) if(t>=T0+i*STEP) n++;
+  if(t>=SCROLL0){ const p=Math.min(1,(t-SCROLL0)/(SCROLL1-SCROLL0)); n=Math.round(7+23*HF.E.p2InOut(p)); }
+  $('#cntN').textContent=ar(n)+' / ٣٠';
+  $('#saveBtn').textContent=t>=12.0&&t<12.35?'جارٍ الحفظ…':'حفظ الدرجات';
+});
+to('#rows',{y:[0,-200]},SCROLL0,SCROLL1-SCROLL0,'p2InOut');
+T.blurOut('#c3',10.55);
+T.wordsIn('#c4 .w',10.7,0.08);
+to('#saveBtn',{scale:[1,0.94]},11.85,0.1,'p4Out'); to('#saveBtn',{scale:[0.94,1]},11.95,0.3,'spring');
+set('#stamp',{opacity:0},0);
+to('#stamp',{scale:[1.5,1],opacity:[0,1]},12.35,0.5,'spring');
+
+/* ---------- ٥) النقل 12.9 – 14.9 ---------- */
+T.blurOut('#c4',12.75);
+to('#v2',{opacity:[1,0],blur:[0,8]},12.9,0.2,'p3In');
+to('#v1',{scale:[2.6,1],opacity:[0,1],blur:[12,0]},12.95,0.45,'expoOut');
+to('#k1no',{opacity:[1,0]},13.0,0.01,'linear'); to('#k1ok',{opacity:[0,1]},13.0,0.01,'linear');
+to('#k1',{scale:[0.96,1]},13.0,0.01,'linear');
+T.wordsIn('#c5 .w',13.1,0.07);
+to('#k3no',{opacity:[1,0]},13.45,0.15,'p3In'); to('#k3ok',{scale:[0.5,1],opacity:[0,1]},13.45,0.45,'spring');
+[['#k1','#k1ok','#k1mv'],['#k2','#k2ok','#k2mv'],['#k3','#k3ok','#k3mv']].forEach(([k,a,b],i)=>{
+  const s=13.95+i*0.12;
+  to(a,{opacity:[1,0],blur:[0,6]},s,0.15,'p3In');
+  to(b,{x:[60,0],opacity:[0,1]},s+0.05,0.5,'expoOut');
+});
+call(t=>{ $('#sum').textContent=t>=13.45?'رُصدت ٣ من ٣':t>=13.0?'رُصدت ٢ من ٣':'رُصدت ١ من ٣'; });
+
+/* ---------- ٦) التشويق: فيضان عنابي من الهاتف 15.1 ---------- */
+set('#flood',{opacity:0},0);
+to('#flood',{opacity:[0,1]},15.1,0.01,'linear');
+call(t=>{ const p=t<15.1?0:HF.E.p2InOut(Math.min(1,(t-15.1)/0.45)); $('#flood').style.clipPath=`circle(${(p*1500).toFixed(1)}px at 540px 1200px)`; });
+set('#soon',{opacity:0},0);
+to('#soon',{opacity:[0,1],blur:[14,0],scale:[1.1,1]},15.35,0.35,'p4Out');
+to('#soon',{opacity:[1,0],blur:[0,10]},16.5,0.18,'p3In');
+/* ---------- ٧) الخاتمة الثابتة ---------- */
+set('#outro',{opacity:0},0);
+to('#outro',{opacity:[0,1]},16.6,0.2,'p4Out');
+to('#oCrest',{scale:[0.7,1],opacity:[0,1]},16.62,0.7,'spring');
+to('#oMin',{scale:[0.7,1],opacity:[0,1]},16.7,0.7,'spring');
+to('#oSchool',{opacity:[0,1],blur:[8,0]},16.8,0.25,'p4Out');
+to('#oDiv',{opacity:[0,1],scale:[0.6,1]},16.9,0.4,'expoOut');
+T.fromRight('#oPill',16.95,100,0.5);
+to('#oCredit',{opacity:[0,1]},17.05,0.3,'p4Out');
+
+
+</script>
+<script>
+/* موضع خط الشطب ونقطة اللمس تُحسب مرة واحدة من التخطيط (ثابتة لكل الإطارات) */
+document.fonts.ready.then(()=>{
+  const st=document.getElementById('stage').getBoundingClientRect();
+  const w=document.getElementById('wPaper').getBoundingClientRect(), s=document.getElementById('strike');
+  s.style.left=(w.left-st.left-10)+'px'; s.style.width=(w.width+20)+'px'; s.style.top=(w.top-st.top+w.height*0.5)+'px';
+  s.style.transformOrigin='100% 50%';
+  HF.seek(7.6);
+  const k=document.getElementById('k1').getBoundingClientRect(), ph=document.getElementById('phone').getBoundingClientRect();
+  const tp=document.getElementById('tap');
+  tp.style.left=(k.left-ph.left+k.width*0.35-37)+'px'; tp.style.top=(k.top-ph.top+k.height*0.5-37)+'px';
+  window.__ready=true; HF.seek(0);
+});
+</script>
+</body>
+</html>

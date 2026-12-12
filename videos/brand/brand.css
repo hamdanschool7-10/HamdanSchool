@@ -1,0 +1,74 @@
+/* الهوية البصرية الموحّدة لفيديوهات بوابتي مدرسة الشيخ حمدان بن خميس اليوسفي
+   كل فيديو يستورد هذا الملف أولًا. لا تغيّر القيم داخل فيديو بعينه؛ غيّرها هنا. */
+
+@font-face{font-family:"Amiri";font-weight:400;src:url("fonts/Amiri-400.ttf")}
+@font-face{font-family:"Amiri";font-weight:700;src:url("fonts/Amiri-700.ttf")}
+@font-face{font-family:"Cairo";font-weight:400;src:url("fonts/Cairo-400.ttf")}
+@font-face{font-family:"Cairo";font-weight:600;src:url("fonts/Cairo-600.ttf")}
+@font-face{font-family:"Cairo";font-weight:700;src:url("fonts/Cairo-700.ttf")}
+@font-face{font-family:"Cairo";font-weight:900;src:url("fonts/Cairo-900.ttf")}
+
+:root{
+  /* الأساس (من البوابتين) */
+  --paper:#efe6d0;        /* خلفية بيج — بوابة أولياء الأمور */
+  --paper-2:#eee4cf;      /* خلفية بيج — بوابة المعلم */
+  --card:#f8f2e6;
+  --field:#ede1c9;
+  --line:#d9c89f;
+  --ink:#2a2118;
+  --muted:#6f624f;
+  /* العنابي: لون الهوية والتمييز */
+  --maroon:#7d2d32;       /* var(--gold) في بوابة أولياء الأمور */
+  --maroon-deep:#591f23;
+  --maroon-soft:#f1ded6;
+  /* ألوان الحالة كما في بوابة المعلم */
+  --ok-bg:#dff1e8; --ok:#0f6b47;
+  --mv-bg:#e1ebf7; --mv:#1a4f8c;
+  --dr-bg:#fbecd0; --dr:#9a5a00;
+  /* زر بوابة المعلم (أخضر ← أزرق) — يُستعمل داخل لقطات بوابة المعلم فقط */
+  --t-g1:#178a6e; --t-g2:#1a5fae;
+
+  --font-head:"Amiri",serif;
+  --font-body:"Cairo",sans-serif;
+
+  /* الإطار: عمودي للهاتف وواتساب */
+  --W:1080px; --H:1920px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:var(--paper)}
+body{direction:rtl;font-family:var(--font-body);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+#stage{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:var(--paper)}
+/* حبيبات ورق خفيفة ثابتة (لا تتحرك) */
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+    radial-gradient(ellipse 900px 700px at 50% 38%, #f6efdd 0%, transparent 70%),
+    radial-gradient(ellipse 1200px 900px at 50% 110%, #e4d6b6 0%, transparent 60%)}
+
+.layer{position:absolute;inset:0;z-index:1}
+.ctr{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+
+/* الطباعة */
+.h-hero{font-family:var(--font-head);font-weight:700;font-size:132px;line-height:1.25;color:var(--ink)}
+.h-title{font-family:var(--font-head);font-weight:700;font-size:96px;line-height:1.3;color:var(--ink)}
+.h-sub{font-family:var(--font-body);font-weight:600;font-size:46px;line-height:1.5;color:var(--muted)}
+.cap{font-family:var(--font-body);font-weight:700;font-size:56px;line-height:1.45;color:var(--ink)}
+.accent{color:var(--maroon)}
+.w{display:inline-block} /* كل كلمة عنصر مستقل (لا نقسم الحروف العربية) */
+
+/* الفاصل الزخرفي: خط — نقطة — خط (من البوابتين) */
+.divider{display:flex;align-items:center;justify-content:center;gap:18px}
+.divider i{display:block;width:120px;height:3px;background:var(--line)}
+.divider b{display:block;width:16px;height:16px;border-radius:50%;background:var(--maroon)}
+
+/* شارة */
+.pill{display:inline-block;font-family:var(--font-body);font-weight:700;font-size:40px;
+  background:var(--maroon);color:#fff;border-radius:999px;padding:6px 36px}
+
+/* الخاتمة الثابتة */
+.outro .crest{width:300px;height:300px;object-fit:contain}
+.outro .logos{display:flex;gap:56px;align-items:center;justify-content:center}
+.outro .logos img.min{height:250px;width:auto}
+.outro .school{font-family:var(--font-head);font-weight:700;font-size:58px;line-height:1.5;margin-top:26px}
+.outro .credit{font-family:var(--font-body);font-weight:600;font-size:30px;color:var(--muted)}

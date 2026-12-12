@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; direction: rtl; font-family: var(--font-body); color: var(--ink); }
+    #hook-paper { position: absolute; left: 290px; top: 300px; width: 500px; height: 560px; background: #fffdf6; border-radius: 10px;
+      box-shadow: 0 30px 60px rgba(60,40,20,.18); padding: 56px 48px; }
+    #hook-paper .ln { height: 58px; border-bottom: 2px solid #d8e2ef; display: flex; justify-content: space-between; align-items: flex-end;
+      font-family: var(--font-head); font-size: 36px; color: #3b5fa0; padding: 0 6px 4px; }
+    #hook-paper .ln s { color: #b3262f; text-decoration: none; position: relative; }
+    #hook-paper .ln s::after { content: ""; position: absolute; left: -6px; right: -6px; top: 52%; height: 3px; background: #b3262f; transform: rotate(-8deg); }
+    #hook-paper .rm { position: absolute; top: 0; bottom: 0; left: 70px; border-left: 3px solid #f0b8b8; }
+    .hook-ctr { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .hook-hero { font-family: var(--font-head); font-weight: 700; font-size: 118px; line-height: 1.25; }
+    .hook-acc { color: var(--maroon); }
+    .hook-w { display: inline-block; }
+    #hook-word { position: relative; display: inline-block; }
+    #hook-strike { position: absolute; left: -10px; right: -10px; top: 50%; height: 14px; border-radius: 7px; background: var(--maroon); transform-origin: 100% 50%; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <!-- يظهر من الإطار الأول: السؤال والورقة -->
+    <div id="hook-q1" class="clip" data-start="0" data-duration="2.6">
+      <div id="hook-paper">
+        <div class="rm"></div>
+        <div class="ln"><span>أحمد</span><span>٥٢</span></div>
+        <div class="ln"><span>خالد</span><span><s>٤٧</s> ٤٤</span></div>
+        <div class="ln"><span>سيف</span><span>٥٨</span></div>
+        <div class="ln"><span>عمر</span><span>؟</span></div>
+        <div class="ln"><span>مازن</span><span><s>٣٩</s></span></div>
+        <div class="ln"><span>يوسف</span><span>٦٠</span></div>
+        <div class="ln"><span>هيثم</span><span></span></div>
+        <div class="ln"><span></span><span></span></div>
+      </div>
+      <div class="hook-ctr" style="top: 940px">
+        <div class="hook-hero">ما زلت ترصد</div>
+        <div class="hook-hero">الدرجات على <span id="hook-word" class="hook-acc">الورق؟<i id="hook-strike"></i></span></div>
+      </div>
+    </div>
+    <!-- بعد تمزّق الورقة: الوعد -->
+    <div id="hook-q2" class="clip hook-ctr" data-start="2.6" data-duration="1.35" style="top: 820px">
+      <div class="hook-hero" id="hook-promise"><span class="hook-w">هناك</span> <span class="hook-w">طريقة</span> <span class="hook-w hook-acc">أسهل</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // الورقة مائلة وثابتة (تطابق صورة الفتحة التي يمزّقها الانتقال عند 1.6 ث)
+    tl.set("#hook-paper", { rotation: -6 }, 0);
+    // شطب «الورق» من اليمين إلى اليسار
+    tl.fromTo("#hook-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "power4.out" }, 0.8);
+    // الوعد ثابت لحظة انتهاء التمزّق، ثم يخرج بالتشويش
+    tl.to("#hook-promise", { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 3.72);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

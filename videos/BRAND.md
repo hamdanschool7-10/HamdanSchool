@@ -65,7 +65,17 @@
 | فيضان عنابي دائري | قبل التشويق والخاتمة |
 | دخول من اليمين (`T.fromRight`) | البطاقات والشارات |
 
-## التصيير
+## الأداة: HyperFrames (المعتمدة من الفيديو الثاني)
+
+- كل فيديو جديد مشروع HyperFrames في مجلد مستقل (مثل `01-marks-hf/`)، ويُشغَّل الأمر هكذا من داخل المشروع:
+  `HYPERFRAMES_NO_TELEMETRY=1 node ../../.claude/skills/hyperframes/scripts/plugin-cli.mjs <check|snapshot|render> …`
+- `cdn.jsdelivr.net` محجوب في هذه البيئة، لذلك GSAP محفوظة محليًا في `assets/vendor/gsap.min.js`، وكل `<script>` (ومنها الانتقالات الجاهزة بعد `add`) يشير إليها.
+- الخطوط والشعاران تُنسخ إلى `assets/` في كل مشروع.
+- انتقالات الموشن جرافيك الجاهزة المعتمدة (من `hyperframes add`): **torn-paper-rip** (تمزّق الورقة، من اليمين لليسار) و**halftone-dissolve** (نقاط وردية فاتحة `--brand: #f1ded6` فوق العنابي، من المركز). محتواها يوضع في قوالب `<template data-slot>` في `index.html` مطابقًا تمامًا للإطار قبلها وبعدها.
+- **المؤثرات الصوتية** من المكتبة المرفقة بمهارة `media-use` (رخصة Pixabay، بلا نسبة إلزامية): whoosh للانتقالات، وclick للمسات، وkey-press للكتابة، وpop للشارات، وchime للحفظ، وnotification لوصول ملف، وimpact-bass للشعار و«قريبًا»، وsparkle للتلاشي النقطي. تبدأ كل ضربة بعد صورتها بإطار واحد (`data-start = وقت الصورة + 0.033 − بداية الضربة في الملف`)، وكل مؤثر له `data-duration`. الهدف حول −15 LUFS، والذروة تحت −1 dBTP.
+- قبل التصيير: `check` بلا أخطاء، ثم `snapshot` ومراجعة اللقطات.
+
+## التصيير القديم (Playwright + ffmpeg)
 
 ```bash
 # لقطات للمراجعة

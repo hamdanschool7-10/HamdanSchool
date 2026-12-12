@@ -1,0 +1,235 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; direction: rtl; font-family: var(--font-body); color: var(--ink); }
+    .demo-w { display: inline-block; }
+    .demo-acc { color: var(--maroon); }
+
+    /* الشريط العلوي والتعليقات */
+    #demo-top { position: absolute; top: 120px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 22px; }
+    #demo-top img { width: 92px; height: 92px; }
+    #demo-top span { font-family: var(--font-head); font-weight: 700; font-size: 58px; color: var(--maroon); }
+    #demo-caps { position: absolute; top: 262px; left: 90px; right: 90px; height: 190px; }
+    .demo-cap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+      font-weight: 700; font-size: 56px; line-height: 1.45; }
+
+    /* الهاتف */
+    #demo-phone { position: absolute; left: 170px; top: 480px; width: 740px; height: 1480px; border-radius: 92px; background: #211a14; padding: 20px;
+      box-shadow: 0 50px 90px rgba(50,30,15,.28), inset 0 0 0 3px #3a2f25; }
+    #demo-screen { position: relative; width: 100%; height: 100%; border-radius: 74px; overflow: hidden; background: var(--paper-2); }
+    #demo-notch { position: absolute; top: 22px; left: 50%; margin-left: -90px; width: 180px; height: 50px; border-radius: 30px; background: #211a14; z-index: 20; }
+    .demo-view { position: absolute; inset: 0; background: var(--paper-2); }
+    .demo-zoom { position: absolute; left: 0; top: 0; width: 390px; height: 790px; transform: scale(1.7949); transform-origin: 0 0; padding: 52px 16px 0;
+      font-size: 17px; line-height: 1.6; }
+
+    /* نسخة من عناصر بوابة المعلم (absence-form/index.html) */
+    .p-title { font-family: var(--font-head); font-weight: 700; font-size: 28px; margin: 0 0 14px; line-height: 1.4; }
+    .p-card { background: var(--card); border-radius: 24px; padding: 16px 14px; box-shadow: 0 8px 24px rgba(90,70,40,.08); }
+    .p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .p-two label { display: block; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+    .p-ctl { background: var(--field); border: 2px solid var(--line); border-radius: 14px; padding: 9px 10px; font-size: 15px; font-weight: 600; }
+    .sumbar { position: relative; height: 24px; text-align: center; color: var(--muted); font-size: 14px; margin: 14px 0 2px; }
+    .sumbar span { position: absolute; left: 0; right: 0; }
+    .grp { margin: 12px 4px 6px; font-family: var(--font-head); font-size: 19px; font-weight: 700; }
+    .mkc { background: var(--card); border: 2px solid transparent; border-radius: 20px; padding: 11px 14px; margin-bottom: 9px; box-shadow: 0 6px 18px rgba(90,70,40,.06); }
+    .mkc b { display: block; font-size: 16.5px; font-weight: 700; line-height: 1.45; }
+    .mkc small { display: block; color: var(--muted); font-size: 13.5px; }
+    .mksw { position: relative; height: 30px; margin-top: 5px; }
+    .mks { position: absolute; right: 0; top: 0; font-style: normal; font-size: 13px; font-weight: 700; border-radius: 8px; padding: 1px 9px; white-space: nowrap; }
+    .mks.no { background: var(--maroon-soft); color: var(--maroon); }
+    .mks.ok { background: var(--ok-bg); color: var(--ok); }
+    .mks.mv { background: var(--mv-bg); color: var(--mv); }
+    .p-btn { border-radius: 20px; padding: 12px; color: #fff; font-size: 17px; font-weight: 600; text-align: center;
+      background: linear-gradient(90deg, var(--t-g1), var(--t-g2)); box-shadow: 0 10px 22px rgba(26,95,174,.22); }
+    #demo-export { margin-top: 14px; }
+
+    .listhead { display: flex; justify-content: space-between; align-items: baseline; margin: 0 4px 4px; }
+    .listhead h3 { font-family: var(--font-head); font-size: 25px; margin: 0; }
+    .listhead span { color: var(--muted); font-size: 15px; }
+    .who { color: var(--muted); font-size: 13.5px; margin: 0 4px 10px; }
+    .hint { font-size: 12.5px; color: var(--muted); line-height: 1.65; margin: 0 2px 10px; }
+    #demo-rowsClip { position: absolute; left: 16px; right: 16px; top: 150px; height: 520px; overflow: hidden; }
+    .mkr { display: flex; align-items: center; gap: 9px; background: var(--card); border-radius: 18px; padding: 8px 11px; margin-bottom: 8px; border: 2px solid transparent; }
+    .mkr > small { color: var(--muted); min-width: 20px; text-align: center; font-size: 14px; }
+    .mkr .nm { flex: 1; font-weight: 600; font-size: 15px; line-height: 1.4; }
+    .mkin { width: 62px; height: 44px; text-align: center; font-size: 20px; font-weight: 700; background: #fff; border: 2px solid var(--line); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; direction: ltr; }
+    .mkin.on { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(125,45,50,.15); }
+    .mkin.ab { color: var(--maroon); font-size: 13px; font-weight: 600; opacity: .8; }
+    .mkab { width: 44px; height: 44px; border: 2px solid var(--line); background: var(--field); border-radius: 14px; font-weight: 700; font-size: 17px;
+      display: flex; align-items: center; justify-content: center; }
+    .mkab.on { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+    #demo-mkbar { position: absolute; left: 16px; right: 16px; top: 676px; display: flex; align-items: center; gap: 12px; background: var(--card);
+      border: 2px solid var(--line); border-radius: 22px; padding: 9px 12px; box-shadow: 0 -6px 22px rgba(90,70,40,.16); }
+    #demo-mkbar .cnt { color: var(--muted); font-size: 13px; text-align: center; line-height: 1.35; min-width: 58px; }
+    #demo-mkbar .cnt b { display: block; color: var(--ink); font-size: 18px; }
+    #demo-save { flex: 1; }
+    #demo-stamp { position: absolute; left: 0; right: 0; top: 300px; display: flex; justify-content: center; z-index: 5; }
+    #demo-stamp div { background: var(--ok-bg); color: var(--ok); border: 3px solid var(--ok); border-radius: 22px; font-size: 26px; font-weight: 700; padding: 10px 26px;
+      box-shadow: 0 14px 30px rgba(15,107,71,.2); }
+
+    /* ورقة الملف المحفوظ */
+    #demo-sheet { position: absolute; left: 14px; right: 14px; top: 1150px; background: #fff; border-radius: 40px; padding: 26px 28px; z-index: 6;
+      box-shadow: 0 -10px 40px rgba(42,33,24,.25); display: flex; gap: 24px; align-items: center; }
+    #demo-sheet .ic { width: 100px; height: 116px; border-radius: 18px; background: #1d6f42; color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 36px; flex: none; }
+    #demo-sheet .tx { flex: 1; min-width: 0; }
+    #demo-sheet .tx b { display: block; font-size: 30px; line-height: 1.4; }
+    #demo-sheet .tx small { display: block; color: var(--muted); font-size: 24px; direction: ltr; text-align: right; }
+    #demo-sheet .ok { color: var(--ok); font-weight: 700; font-size: 26px; flex: none; }
+
+    #demo-tap { position: absolute; width: 74px; height: 74px; border-radius: 50%; background: rgba(42,33,24,.18); border: 3px solid rgba(255,255,255,.85); z-index: 30; }
+  </style>
+  <div id="root" data-composition-id="demo" data-width="1080" data-height="1920">
+    <div id="demo-all" class="clip" data-start="0" data-duration="15.8">
+      <div id="demo-top"><img src="assets/img/school-crest.png" alt="" /><span>رصد الدرجات</span></div>
+      <div id="demo-caps">
+        <div class="demo-cap" id="demo-c1"><div><span class="demo-w">شعبك</span> <span class="demo-w">وموادك</span> <span class="demo-w">جاهزة</span><br /><span class="demo-w">من</span> <span class="demo-w">الجدول</span> <span class="demo-w">المدرسي</span></div></div>
+        <div class="demo-cap" id="demo-c2"><div><span class="demo-w">وحالة</span> <span class="demo-w">كل</span> <span class="demo-w">شعبة</span> <span class="demo-w demo-acc">أمامك</span></div></div>
+        <div class="demo-cap" id="demo-c3"><div><span class="demo-w">اكتب</span> <span class="demo-w">الدرجة…</span><br /><span class="demo-w">أو</span> <span class="demo-w demo-acc">«غ»</span> <span class="demo-w">للغائب</span></div></div>
+        <div class="demo-cap" id="demo-c4"><div><span class="demo-w">لا</span> <span class="demo-w">يُحفظ</span> <span class="demo-w">شيء</span><br /><span class="demo-w">قبل</span> <span class="demo-w">اكتمال</span> <span class="demo-w demo-acc">الشعبة</span></div></div>
+        <div class="demo-cap" id="demo-c5"><div><span class="demo-w">ثم</span> <span class="demo-w">تُنقل</span> <span class="demo-w">إلى</span> <span class="demo-w">البوابة</span> <span class="demo-w">التعليمية</span><br /><span class="demo-w demo-acc">دفعة</span> <span class="demo-w demo-acc">واحدة</span></div></div>
+        <div class="demo-cap" id="demo-c6"><div><span class="demo-w">انتهيت</span> <span class="demo-w">من</span> <span class="demo-w">رصد</span><br /><span class="demo-w">جميع</span> <span class="demo-w demo-acc">فصولك؟</span></div></div>
+        <div class="demo-cap" id="demo-c7"><div><span class="demo-w">استخرج</span> <span class="demo-w">سجل</span> <span class="demo-w">الدرجات</span><br /><span class="demo-w">واحفظه</span> <span class="demo-w">في</span> <span class="demo-w demo-acc">جهازك</span></div></div>
+      </div>
+
+      <div id="demo-phone" data-layout-ignore><div id="demo-screen">
+        <div id="demo-notch"></div>
+
+        <div class="demo-view" id="demo-v1"><div class="demo-zoom">
+          <div class="p-title">رصد الدرجات</div>
+          <div class="p-card"><div class="p-two">
+            <div><label>الفصل الدراسي</label><div class="p-ctl">الفصل الأول</div></div>
+            <div><label>الاختبار</label><div class="p-ctl">التقويم المستمر</div></div>
+          </div></div>
+          <div class="sumbar"><span id="demo-s1">رُصدت ١ من ٣</span><span id="demo-s2">رُصدت ٢ من ٣</span><span id="demo-s3">رُصدت ٣ من ٣</span></div>
+          <div class="grp">الصف السابع</div>
+          <div class="mkc" id="demo-k1"><b>الرياضيات — السابع / ٣</b><small>٣٠ طالبًا · الدرجة العظمى ٦٠</small>
+            <div class="mksw"><i class="mks no" id="demo-k1no">لم تُرصد</i><i class="mks ok" id="demo-k1ok">✔ محفوظة</i><i class="mks mv" id="demo-k1mv">🔒 نُقلت إلى البوابة التعليمية</i></div></div>
+          <div class="grp">الصف الثامن</div>
+          <div class="mkc" id="demo-k2"><b>الرياضيات — الثامن / ٥</b><small>٢٨ طالبًا · الدرجة العظمى ٦٠</small>
+            <div class="mksw"><i class="mks ok" id="demo-k2ok">✔ محفوظة</i><i class="mks mv" id="demo-k2mv">🔒 نُقلت إلى البوابة التعليمية</i></div></div>
+          <div class="mkc" id="demo-k3"><b>الرياضيات — الثامن / ٦</b><small>٢٩ طالبًا · الدرجة العظمى ٦٠</small>
+            <div class="mksw"><i class="mks no" id="demo-k3no">لم تُرصد</i><i class="mks ok" id="demo-k3ok">✔ محفوظة</i><i class="mks mv" id="demo-k3mv">🔒 نُقلت إلى البوابة التعليمية</i></div></div>
+          <div class="p-btn" id="demo-export">⬇ حفظ سجل الدرجات في جهازك</div>
+        </div>
+          <div id="demo-sheet" data-layout-allow-overlap data-layout-allow-occlusion><div class="ic">XLS</div><div class="tx"><b>سجل الدرجات — الفصل الأول</b><small>Marks-T1.xlsx</small></div><div class="ok">✔ حُفظ</div></div>
+        </div>
+
+        <div class="demo-view" id="demo-v2"><div class="demo-zoom">
+          <div class="listhead"><h3>الرياضيات</h3><span>السابع / ٣</span></div>
+          <div class="who">التقويم المستمر · الفصل الأول · الدرجة العظمى ٦٠</div>
+          <div class="hint">أدخل درجة كل طالب عددًا صحيحًا من ٠ إلى ٦٠، واضغط «غ» للطالب الغائب.</div>
+          <div id="demo-rowsClip" data-layout-allow-occlusion data-layout-allow-overlap><div id="demo-rows">
+            <div class="mkr"><small>١</small><span class="nm">أحمد بن سالم البلوشي</span><div class="mkin" id="demo-in0"></div><div class="mkab" id="demo-ab0">غ</div></div>
+            <div class="mkr"><small>٢</small><span class="nm">خالد بن سعيد الهنائي</span><div class="mkin" id="demo-in1"></div><div class="mkab" id="demo-ab1">غ</div></div>
+            <div class="mkr"><small>٣</small><span class="nm">سيف بن ناصر الكندي</span><div class="mkin" id="demo-in2"></div><div class="mkab" id="demo-ab2">غ</div></div>
+            <div class="mkr"><small>٤</small><span class="nm">عمر بن خميس الحارثي</span><div class="mkin" id="demo-in3"></div><div class="mkab" id="demo-ab3">غ</div></div>
+            <div class="mkr"><small>٥</small><span class="nm">مازن بن علي الريامي</span><div class="mkin" id="demo-in4"></div><div class="mkab" id="demo-ab4">غ</div></div>
+            <div class="mkr"><small>٦</small><span class="nm">يوسف بن حمد العامري</span><div class="mkin" id="demo-in5"></div><div class="mkab" id="demo-ab5">غ</div></div>
+            <div class="mkr"><small>٧</small><span class="nm">هيثم بن راشد السيابي</span><div class="mkin" id="demo-in6"></div><div class="mkab" id="demo-ab6">غ</div></div>
+            <div class="mkr"><small>٨</small><span class="nm">فهد بن مبارك الشكيلي</span><div class="mkin" id="demo-in7"></div><div class="mkab" id="demo-ab7">غ</div></div>
+            <div class="mkr"><small>٩</small><span class="nm">بدر بن عبدالله المعمري</span><div class="mkin" id="demo-in8"></div><div class="mkab" id="demo-ab8">غ</div></div>
+            <div class="mkr"><small>١٠</small><span class="nm">حمد بن سليمان الفارسي</span><div class="mkin" id="demo-in9"></div><div class="mkab" id="demo-ab9">غ</div></div>
+          </div></div>
+          <div id="demo-mkbar"><div class="cnt"><b id="demo-cnt">٠ / ٣٠</b>رُصد</div><div class="p-btn" id="demo-save">حفظ الدرجات</div></div>
+          <div id="demo-stamp" data-layout-allow-overlap data-layout-allow-occlusion><div>✔ حُفظت الدرجات</div></div>
+        </div></div>
+
+        <div id="demo-tap"></div>
+      </div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const AR = "٠١٢٣٤٥٦٧٨٩", ar = (n) => String(n).replace(/\d/g, (d) => AR[d]);
+    const words = (sel, at, gap = 0.08) => gsap.utils.toArray(sel + " .demo-w").forEach((w, i) =>
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, at + i * gap));
+    const capOut = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, at);
+    const swap = (a, b, at) => { tl.to(a, { opacity: 0, filter: "blur(6px)", duration: 0.15, ease: "power3.in" }, at);
+      tl.fromTo(b, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, at + 0.05); };
+
+    // الحالة الابتدائية
+    tl.set(["#demo-k1ok", "#demo-k1mv", "#demo-k2mv", "#demo-k3ok", "#demo-k3mv", "#demo-s2", "#demo-s3", "#demo-v2", "#demo-stamp", "#demo-tap", "#demo-export", "#demo-sheet"], { opacity: 0 }, 0);
+    tl.set(["#demo-k1no", "#demo-k2ok", "#demo-k3no"], { opacity: 0 }, 0);
+    tl.set(".mks", { transformOrigin: "100% 50%" }, 0);
+
+    // ١) الهاتف يصعد، والعنوان يصبح شريطًا علويًا
+    tl.fromTo("#demo-phone", { y: 1500 }, { y: 0, duration: 0.85, ease: "expo.out" }, 0);
+    tl.fromTo("#demo-top", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.15);
+
+    // ٢) قائمة الشعب
+    words("#demo-c1", 0.5);
+    ["#demo-k1", "#demo-k2", "#demo-k3"].forEach((k, i) =>
+      tl.fromTo(k, { x: 90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0.6 + i * 0.07));
+    capOut("#demo-c1", 2.05);
+    words("#demo-c2", 2.2);
+    ["#demo-k1no", "#demo-k2ok", "#demo-k3no"].forEach((k, i) =>
+      tl.fromTo(k, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 2.15 + i * 0.08));
+
+    // ٣) لمسة على السابع / ٣ ثم الغوص في الشعبة
+    tl.set("#demo-tap", { left: 300, top: 600 }, 0);
+    tl.fromTo("#demo-tap", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out" }, 3.3);
+    tl.fromTo("#demo-tap", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power3.in", immediateRender: false }, 3.6);
+    tl.fromTo("#demo-k1", { scale: 1 }, { scale: 0.96, duration: 0.1, ease: "power4.out" }, 3.38);
+    capOut("#demo-c2", 3.5);
+    tl.fromTo("#demo-v1", { scale: 1, opacity: 1, filter: "blur(0px)" }, { scale: 2.6, opacity: 0, filter: "blur(12px)", duration: 0.38, ease: "power3.in", transformOrigin: "50% 32%" }, 3.52);
+    tl.fromTo("#demo-v2", { scale: 1.06, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, 3.72);
+
+    // ٤) الرصد: كل درجة بعد 0.38 ث
+    words("#demo-c3", 4.0);
+    const T0 = 4.45, STEP = 0.38, MARKS = ["52", "47", "58", "غ", "39", "60", "55", "44", "57", "50"];
+    const S0 = 7.0, S1 = 7.7;
+    const clock = { t: 0 };
+    const paint = () => {
+      const t = clock.t;
+      for (let i = 0; i < MARKS.length; i++) {
+        const at = T0 + i * STEP, inp = document.getElementById("demo-in" + i), ab = document.getElementById("demo-ab" + i), v = MARKS[i];
+        const typed = t >= at;
+        inp.classList.toggle("on", i < 7 && t >= at - 0.12 && t < at + STEP - 0.12);
+        if (v === "غ") { ab.classList.toggle("on", typed); inp.classList.toggle("ab", typed); inp.textContent = typed ? "غائب" : ""; }
+        else { const k = !typed ? 0 : Math.min(v.length, 1 + Math.floor((t - at) / 0.07)); inp.textContent = ar(v.slice(0, k)); }
+      }
+      let n = 0; for (let i = 0; i < 7; i++) if (t >= T0 + i * STEP) n++;
+      if (t >= S0) { const p = Math.min(1, (t - S0) / (S1 - S0)); n = Math.round(7 + 23 * gsap.parseEase("power2.inOut")(p)); }
+      document.getElementById("demo-cnt").textContent = ar(n) + " / ٣٠";
+      document.getElementById("demo-save").textContent = t >= 8.2 && t < 8.6 ? "جارٍ الحفظ…" : "حفظ الدرجات";
+    };
+    tl.fromTo(clock, { t: 0 }, { t: 15.8, duration: 15.8, ease: "none", onUpdate: paint }, 0);
+    capOut("#demo-c3", 6.8);
+    words("#demo-c4", 6.95);
+    tl.fromTo("#demo-rows", { y: 0 }, { y: -270, duration: S1 - S0, ease: "power2.inOut" }, S0);
+    tl.fromTo("#demo-save", { scale: 1 }, { scale: 0.94, duration: 0.1, ease: "power4.out" }, 8.08);
+    tl.fromTo("#demo-save", { scale: 0.94 }, { scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 8.18);
+    tl.fromTo("#demo-stamp", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 8.6);
+
+    // ٥) العودة إلى القائمة: الشعبة محفوظة ثم تُنقل
+    capOut("#demo-c4", 9.3);
+    tl.to("#demo-v2", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 9.4);
+    tl.fromTo("#demo-v1", { scale: 2.6, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out", immediateRender: false }, 9.45);
+    tl.set("#demo-k1", { scale: 1 }, 9.45);
+    tl.set("#demo-k1no", { opacity: 0 }, 9.45); tl.set("#demo-k1ok", { opacity: 1, scale: 1 }, 9.45);
+    tl.set("#demo-s1", { opacity: 0 }, 9.45); tl.set("#demo-s2", { opacity: 1 }, 9.45);
+    words("#demo-c5", 9.6, 0.07);
+    swap("#demo-k3no", "#demo-k3ok", 9.95);
+    tl.set("#demo-s2", { opacity: 0 }, 9.95); tl.set("#demo-s3", { opacity: 1 }, 9.95);
+    [["#demo-k1ok", "#demo-k1mv"], ["#demo-k2ok", "#demo-k2mv"], ["#demo-k3ok", "#demo-k3mv"]].forEach(([a, b], i) => {
+      const s = 10.45 + i * 0.12;
+      tl.to(a, { opacity: 0, filter: "blur(6px)", duration: 0.15, ease: "power3.in" }, s);
+      tl.fromTo(b, { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, s + 0.05);
+    });
+
+    // ٦) بعد رصد جميع الفصول: حفظ سجل الدرجات في الجهاز
+    capOut("#demo-c5", 11.7);
+    words("#demo-c6", 11.85);
+    tl.fromTo("#demo-export", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 12.0);
+    tl.set("#demo-tap", { left: 330, top: 1188 }, 12.5);
+    tl.fromTo("#demo-tap", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out", immediateRender: false }, 12.82);
+    tl.fromTo("#demo-tap", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power3.in", immediateRender: false }, 13.1);
+    tl.fromTo("#demo-export", { scale: 1 }, { scale: 0.95, duration: 0.1, ease: "power4.out", immediateRender: false }, 12.88);
+    tl.fromTo("#demo-export", { scale: 0.95 }, { scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 12.98);
+    capOut("#demo-c6", 13.3);
+    tl.fromTo("#demo-sheet", { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 13.35);
+    words("#demo-c7", 13.45);
+    window.__timelines["demo"] = tl;
+  </script>
+</template>

@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; direction: rtl; font-family: var(--font-body); color: var(--ink); }
+    #title-box { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    #title-crest { width: 250px; height: 250px; margin-bottom: 28px; }
+    #title-h { font-family: var(--font-head); font-weight: 700; font-size: 150px; line-height: 1.2; }
+    #title-pill { margin-top: 26px; display: inline-block; font-weight: 700; font-size: 40px; background: var(--maroon); color: #fff; border-radius: 999px; padding: 6px 36px; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+    <div id="title-box" class="clip" data-start="0" data-duration="2.2">
+      <img id="title-crest" src="assets/img/school-crest.png" alt="" />
+      <div id="title-h">رصد الدرجات</div>
+      <div><span id="title-pill">في بوابة المعلم</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#title-crest", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.4)" }, 0.12);
+    tl.fromTo("#title-h", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.3);
+    tl.fromTo("#title-pill", { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0.5);
+    // يخرج العنوان صاعدًا بالتشويش بينما يصعد الهاتف
+    tl.to("#title-box", { y: -260, scale: 0.7, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, 1.6);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

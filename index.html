@@ -385,6 +385,32 @@
   .logout:hover{ border-color:var(--green); color:var(--green); }
 
   .section-block{ margin-bottom:32px; }
+  /* اللوحة: أيقونات الأقسام، وكل أيقونة تفتح قسمها وحده (#dashView.hub، وعند فتح قسم .sec) */
+  .tiles{ display:grid; gap:14px; margin:6px 0 28px; }
+  .tile{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:right; width:100%; border:2px solid transparent; cursor:pointer;
+    background:var(--paper-raised); border-radius:24px; padding:20px; box-shadow:0 8px 24px rgba(90,70,40,.08); font:inherit; color:var(--ink); }
+  .tile:hover{ border-color:var(--line); }
+  .tile:active{ transform:scale(.985); }
+  .tile:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .tile .ic{ width:54px; height:54px; border-radius:17px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-deep)); }
+  .tile b{ font-family:var(--serif); font-size:23px; line-height:1.3; }
+  .tile small{ color:var(--ink-soft); font-size:14.5px; }
+  .tile[hidden]{ display:none; }
+  #dashView.hub > .section-block{ display:none; }
+  #dashView.hub.sec > .section-block.sec-on{ display:block; animation:secIn .3s ease both; }
+  #dashView.hub.sec #dashTiles, #dashView.hub.sec #calBan, #dashView.hub.sec .back-link, #dashView.hub.sec .add-home-link{ display:none !important; }
+  #dashView.hub .section-header .section-number{ display:none; }
+  #dashView.hub.sec .section-header h3{ font-size:24px; }
+  #dashView.hub.sec[data-part="sv"] #rpPart, #dashView.hub.sec[data-part="rp"] #svPart{ display:none; }
+  #dashView.hub.sec[data-part="rp"] #rpPart .section-header{ margin-top:0 !important; }
+  .sec-back{ display:none; width:100%; background:none; border:0; font:inherit; font-size:17px; color:var(--ink-soft); padding:14px; cursor:pointer; margin:-10px 0 10px; }
+  #dashView.hub.sec .sec-back{ display:block; }
+  @keyframes secIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce){ #dashView.hub.sec > .section-block.sec-on{ animation:none; } }
+  button.svc{ width:100%; border:0; text-align:right; font:inherit; color:inherit; cursor:pointer; }
+  .svc.svc-in::after{ content:"▾"; transition:transform .2s; }
+  .svc.svc-in[aria-expanded="true"]::after{ transform:rotate(180deg); }
   .section-header{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
   .section-number{
     width:26px; height:26px; border-radius:50%;
@@ -1090,6 +1116,7 @@ html[data-skin="night"] .btn, html[data-skin="night"] .submit-btn, html[data-ski
 html[data-skin="night"] .sys-act.go, html[data-skin="night"] .phgo, html[data-skin="night"] .sys summary .n,
 html[data-skin="night"] .svc .n, html[data-skin="night"] .save-btn{ color:#1a1406 !important; }
 html[data-skin="night"] .tile .ic svg{ stroke:#1a1406; }
+html[data-skin="night"] .tile .ic svg{ stroke:#1a1406; }
 html[data-skin="night"] select.ctl{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='22' viewBox='0 0 14 22'%3E%3Cpath d='M2 8l5-5 5 5M2 14l5 5 5-5' fill='none' stroke='%23eef2f9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* ===== زر الثيمات ولوحة الاختيار ===== */
@@ -1291,12 +1318,19 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     <p class="form-intro-title res-only-hide">بوابة أولياء الأمور</p>
     <p class="form-intro-title res-only-show" id="modeDashTitle">تعديل الحي السكني</p>
 
-    <!-- المطلوب من ولي الأمر: ملخص المهام مع روابط لأقسامها -->
+    <!-- تنبيه التقويم السنوي، ثم أيقونات الأقسام: كل أيقونة تفتح قسمها وحده (openSec) -->
     <div class="res-only-hide" id="calBan" hidden></div>
-    <nav class="todo-card res-only-hide" id="todoCard" aria-label="المطلوب منك">
-      <h3 class="todo-title">المطلوب منك</h3>
-      <ul class="todo-list" id="todoList"></ul>
-    </nav>
+    <div class="tiles res-only-hide" id="dashTiles">
+      <button class="tile" type="button" onclick="openSec('basicSection')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><b>البيانات الأساسية</b><small>بيانات الطالب وولي الأمر</small></button>
+      <button class="tile" type="button" onclick="openSec('resSection')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><b>البيانات السكنية</b><small>الحي السكني وخريطة الأحياء</small></button>
+      <button class="tile" type="button" onclick="showSchedule()"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9 9v12M3 15h18"/></svg></span><b>الجدول المدرسي</b><small>جدول حصص الطالب الأسبوعي</small></button>
+      <button class="tile" type="button" onclick="openSec('sysSection')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.2"/><path d="M19.8 19.8L22 22"/></svg></span><b>الأنظمة التعليمية</b><small>البوابة التعليمية، منظرة، نور، البريد</small></button>
+      <button class="tile" type="button" onclick="openSec('eduSection')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg></span><b>خدمات تعليمية</b><small>المكتبة الرقمية، مكتبة زاويتي، التقويم السنوي</small></button>
+      <button class="tile" type="button" onclick="openSec('surveysSection','sv')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15.5 16.5l1.5 1.5 2.5-3"/></svg></span><b>استبانات تطوير الأداء</b><small>استبانة ولي الأمر واستبانة الطالب</small></button>
+      <button class="tile" type="button" onclick="openSec('surveysSection','rp')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><b>تقارير النتائج</b><small>تقارير الفصلين ونتيجة نهاية العام</small></button>
+      <button class="tile" type="button" id="tileFees" hidden onclick="openSec('feesSection')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><b>الرسوم الدراسية</b><small>المبلغ المستحق وحالة السداد</small></button>
+      <button class="tile" type="button" onclick="openSec('contactSection')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><b>أرقام التواصل</b><small>أرقام الإدارة والأخصائيين والحافلات</small></button>
+    </div>
 
     <!-- 1) Basic data -->
     <div class="section-block" id="basicSection">
@@ -1423,14 +1457,14 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       </div>
     </div>
 
-    <!-- 3) Class schedule -->
-    <div class="section-block">
+    <!-- 3) Class schedule (في البوابة الأساسية تفتحه أيقونته مباشرة) -->
+    <div class="section-block" id="scheduleSection">
       <div class="section-header"><span class="section-number">٣</span><h3>الجدول المدرسي</h3></div>
       <button class="btn-outline schedule-btn" onclick="showSchedule()">📅 عرض الجدول</button>
     </div>
 
     <!-- 4) Educational systems -->
-    <div class="section-block">
+    <div class="section-block" id="sysSection">
       <div class="section-header"><span class="section-number">٤</span><h3>الأنظمة التعليمية</h3></div>
 
       <div class="sys-list" id="sysList">
@@ -1454,21 +1488,19 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     </div>
 
     <!-- 5) خدمات تعليمية -->
-    <div class="section-block">
+    <div class="section-block" id="eduSection">
       <div class="section-header"><span class="section-number">٥</span><h3>خدمات تعليمية</h3></div>
       <a class="svc" href="https://home.moe.gov.om/ar/manaheg" target="_blank" rel="noopener"><span class="n">١</span><b>المكتبة الرقمية<small>المناهج الدراسية لجميع الصفوف</small></b></a>
       <a class="svc" href="https://home.moe.gov.om/ar/zawity" target="_blank" rel="noopener"><span class="n">٢</span><b>مكتبة زاويتي<small>امتحانات سابقة ونماذج إجاباتها</small></b></a>
-    </div>
-
-    <!-- 6) التقويم السنوي (school-calendar.js، ملف مشترك مع بوابة المعلم) -->
-    <div class="section-block" id="calSection">
-      <div class="section-header"><span class="section-number">٦</span><h3>التقويم السنوي</h3></div>
-      <div id="calWrap"></div>
+      <!-- التقويم السنوي (school-calendar.js، ملف مشترك مع بوابة المعلم) -->
+      <button class="svc svc-in" type="button" id="calShowBtn" onclick="toggleCal()" aria-expanded="false"><span class="n">٣</span><b>التقويم السنوي<small>العام الدراسي ٢٠٢٦/٢٠٢٧م: الإجازات والامتحانات والمناسبات</small></b></button>
+      <div id="calWrap" class="hidden"></div>
     </div>
 
     <!-- استبانات تطوير الأداء (ولي الأمر + الطالب) + تقرير العبارات الوصفية — في البوابة الأساسية (قسما ٦ و٧) وفي رابط الاستبانات ?mode=istibana (قسما ٢ و٣) -->
     <div class="section-block" id="surveysSection">
-      <div class="section-header"><span class="section-number" id="svSecNum">٧</span><h3>استبانات تطوير الأداء</h3></div>
+      <div id="svPart">
+      <div class="section-header"><span class="section-number" id="svSecNum">٦</span><h3>استبانات تطوير الأداء</h3></div>
       <p class="sv-intro" style="text-align:center">قم بتعبئتهما وإرسالهما.</p>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="parentSurveyShowBtn" onclick="toggleSurvey('parent')"></button>
@@ -1478,7 +1510,9 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         <button class="sv-branch-btn" id="studentSurveyShowBtn" onclick="toggleSurvey('student')"></button>
         <div id="studentSurveyBody" class="hidden"></div>
       </div>
-      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">٨</span><h3>تقارير النتائج</h3></div>
+      </div>
+      <div id="rpPart">
+      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">٧</span><h3>تقارير النتائج</h3></div>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="reportShowBtn" onclick="toggleReport()"></button>
         <div id="reportBody" class="hidden">
@@ -1486,11 +1520,12 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
           <div id="rpList"></div>
         </div>
       </div>
+      </div>
     </div>
 
     <!-- 6) Tuition fees — hidden entirely unless the student has a fee record -->
     <div class="section-block hidden" id="feesSection">
-      <div class="section-header"><span class="section-number">٩</span><h3>الرسوم الدراسية</h3></div>
+      <div class="section-header"><span class="section-number">٨</span><h3>الرسوم الدراسية</h3></div>
       <div class="info-card">
         <div class="info-row"><div class="label">مبلغ الرسوم المستحق</div><div class="value" id="feesAmount">—</div></div>
         <div class="info-row"><div class="label">حالة السداد</div><div class="value" id="feesStatus">—</div></div>
@@ -1499,7 +1534,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     </div>
 
     <!-- Contact numbers -->
-    <div class="section-block">
+    <div class="section-block" id="contactSection">
       <h3 class="contact-title">☎ أرقام التواصل مع المدرسة</h3>
       <div class="info-card">
         <div class="info-row"><div class="label">الإدارة</div><div class="value">97097771 / 24451544</div></div>
@@ -1508,6 +1543,8 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         <div class="info-row"><div class="label">أخصائي أنظمة مدرسية</div><div class="value">77464282</div></div>
       </div>
     </div>
+
+    <button type="button" class="sec-back" id="secBack" onclick="closeSec()">› رجوع للخلف</button>
 
     <p class="remember-me-warn hidden" id="rememberMeWarn">تعذّر تفعيل "تذكّرني" على هذا الجهاز — تأكد أنك لست بوضع التصفح الخاص، وأن إعدادات المتصفح لا تمنع حفظ بيانات الموقع.</p>
 
@@ -2710,8 +2747,8 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     surveyStatus = payload.surveys || {};
     // ترقيم القسمين: ٦ و٧ في البوابة الأساسية، و٢ و٣ في رابط الاستبانات
     const svMode = !!(PAGE_MODE && PAGE_MODE.target === 'surveysSection');
-    document.getElementById('svSecNum').textContent = svMode ? '٢' : '٧';
-    document.getElementById('rpSecNum').textContent = svMode ? '٣' : '٨';
+    document.getElementById('svSecNum').textContent = svMode ? '٢' : '٦';
+    document.getElementById('rpSecNum').textContent = svMode ? '٣' : '٧';
     ['parent', 'student'].forEach(type => {
       const box = document.getElementById(SURVEY_DEFS[type].body);
       box.classList.add('hidden');
@@ -2797,16 +2834,55 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     maybeShowInstallBanner();
   }
 
-  /* التقويم السنوي وتنبيهاته */
+  /* أيقونات الأقسام: كل أيقونة تفتح قسمها وحده، و«رجوع» (أو زر الرجوع في الهاتف) يعيد للأيقونات */
+  function openSec(id, part){
+    const dv = document.getElementById('dashView');
+    if(!dv.classList.contains('hub')) return;
+    dv.querySelectorAll('.section-block.sec-on').forEach(x => x.classList.remove('sec-on'));
+    document.getElementById(id).classList.add('sec-on');
+    dv.classList.add('sec');
+    if(part) dv.setAttribute('data-part', part); else dv.removeAttribute('data-part');
+    window.scrollTo(0, 0);
+    try{ if(!(history.state && history.state.dashSec)) history.pushState({ dashSec: 1 }, ''); }catch(e){}
+  }
+  function hideSec(){
+    const dv = document.getElementById('dashView');
+    dv.classList.remove('sec'); dv.removeAttribute('data-part');
+    dv.querySelectorAll('.section-block.sec-on').forEach(x => x.classList.remove('sec-on'));
+    window.scrollTo(0, 0);
+  }
+  function closeSec(){
+    if(history.state && history.state.dashSec) history.back(); // popstate يُخفي القسم
+    else hideSec();
+  }
+  window.addEventListener('popstate', () => {
+    if(!(history.state && history.state.dashSec) && document.getElementById('dashView').classList.contains('sec')) hideSec();
+  });
+  /* التقويم السنوي (داخل «خدمات تعليمية») وتنبيهاته */
+  let calDrawn = false;
+  function toggleCal(force){
+    const box = document.getElementById('calWrap'), btn = document.getElementById('calShowBtn');
+    const show = force === true ? true : box.classList.contains('hidden');
+    box.classList.toggle('hidden', !show);
+    btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    if(show && !calDrawn && window.HSCal){ HSCal.render(box, {aud:'parent'}); calDrawn = true; }
+  }
   function setupCalendar(){
+    calDrawn = false;
+    const box = document.getElementById('calWrap');
+    box.innerHTML = ''; box.classList.add('hidden');
+    document.getElementById('calShowBtn').setAttribute('aria-expanded', 'false');
     if(!window.HSCal || document.body.classList.contains('res-only')) return;
-    HSCal.render(document.getElementById('calWrap'), {aud:'parent'});
     HSCal.banner(document.getElementById('calBan'), {aud:'parent', onOpen:function(){
-      document.getElementById('calSection').scrollIntoView({behavior:'smooth', block:'start'});
+      openSec('eduSection'); toggleCal(true);
+      setTimeout(() => document.getElementById('calShowBtn').scrollIntoView({behavior:'smooth', block:'start'}), 60);
     }});
   }
   function showDashboard(payload){
     const student = payload.student;
+    const dv0 = document.getElementById('dashView');
+    dv0.classList.toggle('hub', !RES_ONLY_MODE);
+    hideSec();
     try{ setupCalendar(); }catch(e){}
     const dashCrest = document.getElementById('dashCrest');
     const loginCrest = document.getElementById('loginCrest');
@@ -3082,11 +3158,14 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
   /** قسم ٨: الرسوم الدراسية — يظهر فقط لو رجع الخادم بيانات رسوم لهذا الطالب (feesInfo غير فارغة) */
   function renderFees(feesInfo){
     const section = document.getElementById('feesSection');
+    const tile = document.getElementById('tileFees');
     if(!feesInfo){
       section.classList.add('hidden');
+      if(tile) tile.hidden = true;
       return;
     }
     section.classList.remove('hidden');
+    if(tile) tile.hidden = false;
     const amount = Number(feesInfo.amount) || 0;
     document.getElementById('feesAmount').textContent = amount.toLocaleString('ar-OM', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' ر.ع.';
     const statusEl = document.getElementById('feesStatus');

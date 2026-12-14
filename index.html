@@ -1292,6 +1292,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     <p class="form-intro-title res-only-show" id="modeDashTitle">تعديل الحي السكني</p>
 
     <!-- المطلوب من ولي الأمر: ملخص المهام مع روابط لأقسامها -->
+    <div class="res-only-hide" id="calBan" hidden></div>
     <nav class="todo-card res-only-hide" id="todoCard" aria-label="المطلوب منك">
       <h3 class="todo-title">المطلوب منك</h3>
       <ul class="todo-list" id="todoList"></ul>
@@ -1459,9 +1460,15 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       <a class="svc" href="https://home.moe.gov.om/ar/zawity" target="_blank" rel="noopener"><span class="n">٢</span><b>مكتبة زاويتي<small>امتحانات سابقة ونماذج إجاباتها</small></b></a>
     </div>
 
+    <!-- 6) التقويم السنوي (school-calendar.js، ملف مشترك مع بوابة المعلم) -->
+    <div class="section-block" id="calSection">
+      <div class="section-header"><span class="section-number">٦</span><h3>التقويم السنوي</h3></div>
+      <div id="calWrap"></div>
+    </div>
+
     <!-- استبانات تطوير الأداء (ولي الأمر + الطالب) + تقرير العبارات الوصفية — في البوابة الأساسية (قسما ٦ و٧) وفي رابط الاستبانات ?mode=istibana (قسما ٢ و٣) -->
     <div class="section-block" id="surveysSection">
-      <div class="section-header"><span class="section-number" id="svSecNum">٦</span><h3>استبانات تطوير الأداء</h3></div>
+      <div class="section-header"><span class="section-number" id="svSecNum">٧</span><h3>استبانات تطوير الأداء</h3></div>
       <p class="sv-intro" style="text-align:center">قم بتعبئتهما وإرسالهما.</p>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="parentSurveyShowBtn" onclick="toggleSurvey('parent')"></button>
@@ -1471,7 +1478,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         <button class="sv-branch-btn" id="studentSurveyShowBtn" onclick="toggleSurvey('student')"></button>
         <div id="studentSurveyBody" class="hidden"></div>
       </div>
-      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">٧</span><h3>تقارير النتائج</h3></div>
+      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">٨</span><h3>تقارير النتائج</h3></div>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="reportShowBtn" onclick="toggleReport()"></button>
         <div id="reportBody" class="hidden">
@@ -1483,7 +1490,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
     <!-- 6) Tuition fees — hidden entirely unless the student has a fee record -->
     <div class="section-block hidden" id="feesSection">
-      <div class="section-header"><span class="section-number">٨</span><h3>الرسوم الدراسية</h3></div>
+      <div class="section-header"><span class="section-number">٩</span><h3>الرسوم الدراسية</h3></div>
       <div class="info-card">
         <div class="info-row"><div class="label">مبلغ الرسوم المستحق</div><div class="value" id="feesAmount">—</div></div>
         <div class="info-row"><div class="label">حالة السداد</div><div class="value" id="feesStatus">—</div></div>
@@ -1546,6 +1553,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
   </div>
 </div>
 
+<script src="school-calendar.js"></script>
 <script>
   // ---------- PWA setup ----------
   (function setupPWA(){
@@ -2702,8 +2710,8 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     surveyStatus = payload.surveys || {};
     // ترقيم القسمين: ٦ و٧ في البوابة الأساسية، و٢ و٣ في رابط الاستبانات
     const svMode = !!(PAGE_MODE && PAGE_MODE.target === 'surveysSection');
-    document.getElementById('svSecNum').textContent = svMode ? '٢' : '٦';
-    document.getElementById('rpSecNum').textContent = svMode ? '٣' : '٧';
+    document.getElementById('svSecNum').textContent = svMode ? '٢' : '٧';
+    document.getElementById('rpSecNum').textContent = svMode ? '٣' : '٨';
     ['parent', 'student'].forEach(type => {
       const box = document.getElementById(SURVEY_DEFS[type].body);
       box.classList.add('hidden');
@@ -2789,8 +2797,17 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     maybeShowInstallBanner();
   }
 
+  /* التقويم السنوي وتنبيهاته */
+  function setupCalendar(){
+    if(!window.HSCal || document.body.classList.contains('res-only')) return;
+    HSCal.render(document.getElementById('calWrap'), {aud:'parent'});
+    HSCal.banner(document.getElementById('calBan'), {aud:'parent', onOpen:function(){
+      document.getElementById('calSection').scrollIntoView({behavior:'smooth', block:'start'});
+    }});
+  }
   function showDashboard(payload){
     const student = payload.student;
+    try{ setupCalendar(); }catch(e){}
     const dashCrest = document.getElementById('dashCrest');
     const loginCrest = document.getElementById('loginCrest');
     if(dashCrest && loginCrest) dashCrest.src = loginCrest.src;

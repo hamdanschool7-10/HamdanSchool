@@ -565,6 +565,30 @@
   .teacher-menu-icon{ font-size:22px; }
   .teacher-menu-label{ font-family:var(--sans); font-weight:700; font-size:15.5px; color:var(--ink); }
 
+  /* البحث باسم الطالب (عرض بيانات طالب) وإدارة الصلاحيات */
+  .adm-or{ text-align:center; color:var(--ink-soft); font-size:13px; margin:4px 0 18px; display:flex; align-items:center; gap:10px; }
+  .adm-or::before, .adm-or::after{ content:''; flex:1; height:1px; background:var(--line); }
+  .adm-results{ display:flex; flex-direction:column; gap:8px; margin:-12px 0 18px; max-height:340px; overflow:auto; }
+  .adm-res{ display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:right;
+    padding:11px 14px; border:1.5px solid var(--line); border-radius:14px; background:var(--field-bg); cursor:pointer;
+    font-family:var(--sans); color:var(--ink); }
+  .adm-res:hover{ border-color:var(--gold); }
+  .adm-res b{ font-size:15px; font-weight:700; }
+  .adm-res small{ color:var(--ink-soft); font-size:13px; white-space:nowrap; }
+  .adm-note{ color:var(--ink-soft); font-size:13px; padding:4px 2px; }
+  .perm-stat{ text-align:center; color:var(--ink-soft); font-size:14px; margin:0 0 16px; }
+  .perm-stat b{ color:var(--gold); font-size:18px; }
+  .perm-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px;
+    border:1.5px solid var(--line); border-radius:14px; background:var(--field-bg); margin-bottom:8px; }
+  .perm-row .pn{ font-family:var(--sans); font-weight:700; font-size:15px; color:var(--ink); }
+  .perm-row .pj{ font-size:12.5px; color:var(--ink-soft); }
+  .perm-tg{ flex:none; min-width:92px; padding:9px 12px; border-radius:12px; border:1.5px solid var(--gold); cursor:pointer;
+    font-family:var(--sans); font-weight:700; font-size:14px; background:transparent; color:var(--gold); }
+  .perm-tg.on{ background:var(--gold); color:#fff; }
+  .perm-tg:disabled{ opacity:.55; cursor:default; }
+  .perm-own{ font-size:13px; color:var(--gold); font-weight:700; }
+  .perm-h{ font-family:var(--sans); font-weight:700; font-size:14px; color:var(--ink-soft); margin:18px 2px 8px; }
+
   .remember-me-row{
     display:flex; align-items:center; gap:10px; margin:0 0 10px; min-height:44px;
     font-family:var(--sans); font-size:14.5px; color:var(--ink-soft); cursor:pointer;
@@ -1263,6 +1287,10 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
         <span class="teacher-menu-icon">👤</span>
         <span class="teacher-menu-label">عرض بيانات طالب</span>
       </button>
+      <button class="teacher-menu-item hidden" id="teacherMenuPerm" onclick="showPermView()">
+        <span class="teacher-menu-icon">🔑</span>
+        <span class="teacher-menu-label">إدارة الصلاحيات</span>
+      </button>
     </div>
 
     <button type="button" class="back-link" onclick="teacherLogout()">‹ تسجيل الخروج</button>
@@ -1278,6 +1306,12 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     <p class="form-intro-title">اختيار بيانات طالب — صلاحية مشرف</p>
 
     <div class="card">
+      <div class="field">
+        <label>البحث باسم الطالب</label>
+        <input type="search" id="adminSearch" placeholder="اكتب جزءًا من الاسم أو الرقم المدرسي" autocomplete="off" oninput="adminSearchInput()" style="direction:rtl">
+      </div>
+      <div class="adm-results" id="adminSearchResults"></div>
+      <div class="adm-or">أو اختر من القوائم</div>
       <div class="field">
         <label>الصف</label>
         <select id="adminGrade" onchange="adminGradeChanged()">
@@ -1301,6 +1335,28 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     </div>
 
     <button type="button" class="back-link" onclick="adminLogout()">‹ رجوع للخلف</button>
+  </div>
+
+  <!-- PERMISSIONS VIEW (صاحب الصلاحيات فقط) -->
+  <div id="permView" class="hidden">
+    <div class="logo-row" id="permLogoRow"></div>
+    <div class="title-block">
+      <p class="school-name">مدرسة الشيخ حمدان بن خميس اليوسفي</p>
+      <p class="school-sub">(٧-١٠) صباحي</p>
+    </div>
+    <div class="title-divider"><span></span></div>
+    <p class="form-intro-title">إدارة الصلاحيات</p>
+    <div class="card">
+      <p class="adm-note" style="margin:0 0 14px">المعلم الذي تمنحه صلاحية <b>مشرف</b> يدخل من «دخول المشرفين» برقمه المدني وكلمة المرور الموحدة للمشرفين، ويظهر له «عرض بيانات طالب» فقط.</p>
+      <p class="perm-stat" id="permStat"></p>
+      <div class="field" style="margin-bottom:10px">
+        <label>البحث عن معلم</label>
+        <input type="search" id="permSearch" placeholder="اكتب جزءًا من الاسم أو الرقم المدني" autocomplete="off" oninput="permRender()" style="direction:rtl">
+      </div>
+      <div class="error-box" id="permErrorBox"></div>
+      <div id="permList"></div>
+    </div>
+    <button type="button" class="back-link" onclick="permBack()">‹ رجوع للخلف</button>
   </div>
 
   <!-- DASHBOARD VIEW -->
@@ -2366,13 +2422,13 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     fillAdminStudents(adminClassStudentsCache[key]);
   }
 
-  async function adminViewStudent(){
-    const schoolId = document.getElementById('adminStudentName').value;
+  async function adminViewStudent(sid){
+    const schoolId = typeof sid === 'string' && sid ? sid : document.getElementById('adminStudentName').value;
     const errorBox = document.getElementById('adminErrorBox');
     errorBox.style.display = 'none';
 
     if(!schoolId){
-      errorBox.textContent = 'الرجاء اختيار الصف والشعبة واسم الطالب أولًا.';
+      errorBox.textContent = 'ابحث باسم الطالب، أو اختر الصف والشعبة واسم الطالب.';
       errorBox.style.display = 'block';
       return;
     }
@@ -2414,6 +2470,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
   let teacherCivilId = null;
   let teacherPassword = null;
   let teacherIsAdmin = false;   // صلاحية "مسؤول" من عمود "الصلاحية" بورقة المشرفون
+  let teacherIsOwner = false;   // صاحب الصلاحيات (PERM_OWNERS في الخادم): يظهر له «إدارة الصلاحيات»
 
   /** "تسخين" الخادم: طلب خفيف جدًا يوقظ Apps Script من السكون قبل ما يضغط المستخدم "دخول" */
   let lastWarmUp = 0;
@@ -2479,6 +2536,8 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     teacherCivilId = civilId;
     teacherPassword = password;
     teacherIsAdmin = !!data.isAdmin;
+    teacherIsOwner = !!data.isOwner;
+    document.getElementById('teacherMenuPerm').classList.toggle('hidden', !teacherIsOwner);
     adminClasses = data.classes || []; adminClassStudentsCache = {};
 
     document.getElementById('teacherNameLabel').textContent = data.teacherName || '';
@@ -2497,8 +2556,116 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     teacherCivilId = null;
     teacherPassword = null;
     teacherIsAdmin = false;
+    teacherIsOwner = false;
+    document.getElementById('teacherMenuPerm').classList.add('hidden');
+    document.getElementById('permView').classList.add('hidden');
+    PERM.list = null;
     isAdminSession = false;
     adminClasses = []; adminClassStudentsCache = {};
+  }
+
+  /* ---------- البحث باسم الطالب في «عرض بيانات طالب» ---------- */
+  let adminSearchTimer = null, adminSearchSeq = 0;
+  function adminSearchInput(){
+    clearTimeout(adminSearchTimer);
+    const q = document.getElementById('adminSearch').value.trim();
+    const box = document.getElementById('adminSearchResults');
+    if(q.replace(/\s/g, '').length < 2){ box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="adm-note">جارٍ البحث…</div>';
+    adminSearchTimer = setTimeout(() => adminSearchRun(q), 350);
+  }
+  async function adminSearchRun(q){
+    const seq = ++adminSearchSeq;
+    const box = document.getElementById('adminSearchResults');
+    let data;
+    try{
+      data = await callApi({ action: 'adminSearch', civilId: teacherCivilId, password: teacherPassword, q }, 3, 15000);
+    }catch(err){
+      if(seq === adminSearchSeq) box.innerHTML = '<div class="adm-note">تعذّر الاتصال بالخادم. حاول مرة أخرى.</div>';
+      return;
+    }
+    if(seq !== adminSearchSeq) return;
+    if(!data.ok){ box.innerHTML = '<div class="adm-note">' + escapeHtml(data.error || 'تعذّر البحث.') + '</div>'; return; }
+    const L = data.students || [];
+    if(!L.length){ box.innerHTML = '<div class="adm-note">لا يوجد طالب بهذا الاسم.</div>'; return; }
+    box.innerHTML = L.map(s => `<button type="button" class="adm-res" onclick="adminViewStudent('${escapeHtml(String(s.schoolId)).replace(/'/g, '')}')"><b>${escapeHtml(s.name)}</b><small>${escapeHtml(s.grade)} / ${escapeHtml(s.section)}</small></button>`).join('') +
+      (L.length >= 40 ? '<div class="adm-note">تظهر أول ٤٠ نتيجة فقط؛ اكتب الاسم بتفصيل أكثر.</div>' : '');
+  }
+
+  /* ---------- إدارة الصلاحيات (صاحب الصلاحيات فقط) ---------- */
+  const PERM = { list: null, busy: {} };
+  function permNorm(s){
+    return String(s || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
+  }
+  async function showPermView(){
+    if(!teacherIsOwner) return;
+    document.getElementById('teacherPickerView').classList.add('hidden');
+    document.getElementById('permView').classList.remove('hidden');
+    document.getElementById('permLogoRow').innerHTML = document.getElementById('loginView').querySelector('.logo-row').innerHTML;
+    window.scrollTo(0, 0);
+    if(PERM.list){ permRender(); return; }
+    await permLoad();
+  }
+  async function permLoad(){
+    const err = document.getElementById('permErrorBox');
+    err.style.display = 'none';
+    document.getElementById('permList').innerHTML = '<div class="adm-note">جارٍ تحميل قائمة المعلمين…</div>';
+    let data;
+    try{
+      data = await callApi({ action: 'permList', civilId: teacherCivilId, password: teacherPassword }, 3, 30000);
+    }catch(e){
+      document.getElementById('permList').innerHTML = '';
+      err.innerHTML = 'تعذّر الاتصال بالخادم. <a style="text-decoration:underline;cursor:pointer;font-weight:700;" onclick="permLoad()">إعادة المحاولة</a>';
+      err.style.display = 'block';
+      return;
+    }
+    if(!data.ok){ document.getElementById('permList').innerHTML = ''; err.textContent = data.error || 'تعذّر التحميل.'; err.style.display = 'block'; return; }
+    if(data.warn){ err.textContent = data.warn; err.style.display = 'block'; }
+    PERM.list = (data.teachers || []).sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+    permRender();
+  }
+  function permRowHtml(t){
+    const act = t.owner ? '<span class="perm-own">صاحب الصلاحيات</span>'
+      : `<button type="button" class="perm-tg${t.on ? ' on' : ''}" ${PERM.busy[t.civil] ? 'disabled' : ''} onclick="permToggle('${escapeHtml(t.civil).replace(/'/g, '')}')">${PERM.busy[t.civil] ? '…' : (t.on ? '✓ مشرف' : 'منح')}</button>`;
+    return `<div class="perm-row"><div><div class="pn">${escapeHtml(t.name)}</div><div class="pj">${escapeHtml(t.job || '')}${t.job ? ' · ' : ''}${escapeHtml(t.civil)}</div></div>${act}</div>`;
+  }
+  function permRender(){
+    if(!PERM.list) return;
+    const n = PERM.list.filter(t => t.on).length;
+    document.getElementById('permStat').innerHTML = 'معهم صلاحية مشرف: <b>' + n.toLocaleString('ar-EG') + '</b>';
+    const q = permNorm(document.getElementById('permSearch').value);
+    const box = document.getElementById('permList');
+    if(q){
+      const words = q.split(' ');
+      const L = PERM.list.filter(t => { const nm = permNorm(t.name); return words.every(w => nm.indexOf(w) !== -1) || t.civil.indexOf(q) !== -1; }).slice(0, 15);
+      box.innerHTML = L.length ? L.map(permRowHtml).join('') : '<div class="adm-note">لا يوجد معلم بهذا الاسم.</div>';
+      return;
+    }
+    const on = PERM.list.filter(t => t.on || t.owner);
+    box.innerHTML = '<div class="perm-h">المشرفون الحاليون</div>' + (on.length ? on.map(permRowHtml).join('') : '<div class="adm-note">لا يوجد.</div>') +
+      '<div class="adm-note" style="margin-top:10px">لمنح معلم آخر الصلاحية ابحث عنه باسمه أعلاه.</div>';
+  }
+  async function permToggle(civil){
+    const t = (PERM.list || []).find(x => x.civil === civil);
+    if(!t || t.owner || PERM.busy[civil]) return;
+    const on = !t.on;
+    if(!confirm((on ? 'منح ' : 'سحب ') + 'صلاحية مشرف ' + (on ? 'إلى ' : 'من ') + t.name + '؟')) return;
+    const err = document.getElementById('permErrorBox');
+    err.style.display = 'none';
+    PERM.busy[civil] = true; permRender();
+    let data;
+    try{
+      data = await callApi({ action: 'permSet', civilId: teacherCivilId, password: teacherPassword, target: civil, name: t.name, on }, 2, 30000);
+    }catch(e){ data = { ok: false, error: 'تعذّر الاتصال بالخادم. حاول مرة أخرى.' }; }
+    delete PERM.busy[civil];
+    if(data.ok) t.on = on;
+    else { err.textContent = data.error || 'تعذّر الحفظ.'; err.style.display = 'block'; }
+    permRender();
+  }
+  function permBack(){
+    document.getElementById('permView').classList.add('hidden');
+    document.getElementById('teacherPickerView').classList.remove('hidden');
+    window.scrollTo(0, 0);
   }
 
 

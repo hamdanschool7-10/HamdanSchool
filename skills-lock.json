@@ -203,6 +203,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "review-video": {
+      "commit": "54688c4be09ca81c3ec596544227a90c4bfcdd00",
+      "computedHash": "2411a00f91c29fbeed16f8ee733549e70ef06179bd4a18d48078016c0def5691",
+      "skillPath": "SKILL.md",
+      "source": "izadhesham-cpu/review-video",
+      "sourceType": "github"
+    },
     "slideshow": {
       "commit": "e3e72ab82beafad2f3e13ddec8f21c92c142d9f7",
       "computedHash": "b0c3701a36602b39c169cbcbde5918e8c0f5dcadf93535d55f0578deb445f24d",

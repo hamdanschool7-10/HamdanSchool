@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الفيديو: ملاحظات</title>
+<style>
+  :root{--bg:#0e0e10;--panel:#17171a;--panel2:#1f1f24;--line:#2c2c33;--txt:#f1f1f3;--mut:#9a9aa6;--acc:#ff5a1f;--acc2:#ff7a45;--ok:#37d67a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif}
+  button{font-family:inherit;cursor:pointer;color:var(--txt)}
+  header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header h1{margin:0;font-size:18px}
+  .opts{display:flex;gap:16px;margin-inline-start:auto;font-size:13px;color:var(--mut)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px}
+  .btn:hover{border-color:#444}
+  .btn.pri{background:var(--acc);border-color:var(--acc);font-weight:700;color:#fff}
+  .btn.pri:hover{background:var(--acc2)}
+  main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:18px;padding:18px;height:calc(100% - 62px)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:0;display:flex;flex-direction:column}
+  /* video side */
+  .stage{background:#000;border-radius:12px;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  video{max-width:100%;max-height:100%;display:block}
+  .empty{color:var(--mut);text-align:center;line-height:1.9}
+  .scrub{position:relative;height:22px;margin:14px 4px 4px;direction:ltr;cursor:pointer;touch-action:none}
+  .scrub .rail{position:absolute;top:9px;left:0;right:0;height:4px;background:#34343c;border-radius:4px}
+  .scrub .fill{position:absolute;top:9px;left:0;height:4px;background:var(--acc);border-radius:4px;width:0}
+  .scrub .knob{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;left:0}
+  .scrub .mk{position:absolute;top:3px;width:3px;height:16px;margin-left:-1.5px;background:var(--acc);border-radius:2px;opacity:.9}
+  .ctrl{display:flex;align-items:center;gap:12px;direction:ltr;margin-top:6px}
+  .play{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-size:15px}
+  .time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px}
+  .rec{margin-top:12px;width:100%;padding:16px;font-size:20px;border-radius:14px}
+  .keys{margin-top:10px;font-size:12px;color:var(--mut);line-height:2.1;text-align:center}
+  kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:12px inherit;color:var(--txt)}
+  /* notes side */
+  .notes h2{margin:0 0 4px;font-size:22px}
+  .sub{color:var(--mut);font-size:12px;margin-bottom:12px}
+  .list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
+  .editor{border:1.5px solid var(--acc);border-radius:14px;padding:12px;background:var(--panel2)}
+  .editor .row{display:flex;gap:8px;align-items:center;margin-bottom:10px;direction:ltr;flex-wrap:wrap}
+  .chip{background:var(--acc);color:#fff;border-radius:10px;padding:5px 11px;font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+  .editor textarea{width:100%;min-height:78px;resize:vertical;background:#121215;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:15px;line-height:1.6}
+  .editor .act{display:flex;gap:8px;margin-top:10px;justify-content:flex-start}
+  .note{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer}
+  .note:hover{border-color:#4a4a55}
+  .note .x{background:none;border:0;color:var(--mut);font-size:18px;line-height:1;padding:2px 6px}
+  .note .x:hover{color:#ff6b6b}
+  .note .tx{flex:1;line-height:1.65;font-size:15px;white-space:pre-wrap;word-break:break-word}
+  .note .chip{direction:ltr;flex:none}
+  .foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+  .count{color:var(--mut);font-size:14px}
+  .none{color:var(--mut);text-align:center;padding:30px 10px;font-size:14px;line-height:2}
+  /* handoff */
+  .ov{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:9}
+  .ov.on{display:flex}
+  .modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(760px,100%);max-height:88vh;overflow:auto}
+  .modal h3{margin:0 0 4px;font-size:22px}
+  .modal .ok{color:var(--ok);font-size:14px;margin-bottom:12px;min-height:20px}
+  .modal textarea{width:100%;min-height:200px;background:#101013;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:14px;line-height:1.8;resize:vertical}
+  .modal .act{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .hint{color:var(--mut);font-size:13px;margin-top:10px}
+  @media(max-width:860px){main{grid-template-columns:1fr;height:auto}.stage{min-height:260px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>مراجعة الفيديو</h1>
+  <button class="btn" id="pick">اختار الفيديو</button>
+  <input type="file" id="file" accept="video/*" hidden>
+  <div class="opts">
+    <label><input type="checkbox" id="optPause" checked> افتح ملاحظة لما أوقّف</label>
+    <label><input type="checkbox" id="optResume" checked> كمّل التشغيل بعد الحفظ</label>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="stage" id="stage">
+      <div class="empty" id="empty">اضغط «اختار الفيديو»<br>أو اسحب ملف فيديو وأفلته هون</div>
+      <video id="v" playsinline hidden></video>
+    </div>
+    <div class="scrub" id="scrub"><div class="rail"></div><div class="fill" id="fill"></div><div class="knob" id="knob"></div><div id="marks"></div></div>
+    <div class="ctrl"><button class="play" id="play" title="Space">▶</button><span class="time" id="time">0:00.0 / 0:00.0</span></div>
+    <button class="btn pri rec" id="rec">🎙 سجّل ملاحظة</button>
+    <div class="keys">
+      <kbd>Space</kbd> تشغيل/إيقاف · <kbd>←</kbd><kbd>→</kbd> ثانية · <kbd>Shift</kbd> ±5 ·
+      <kbd>Enter</kbd> سجّل ملاحظة ثم <kbd>Enter</kbd> احفظ وكمّل · <kbd>Esc</kbd> إلغاء
+    </div>
+  </section>
+
+  <section class="card notes">
+    <h2>ملاحظاتك</h2>
+    <div class="sub" id="fname">تنحفظ تلقائياً بهالمتصفح</div>
+    <div class="list" id="list"></div>
+    <div class="foot"><button class="btn pri" id="deliver">تسليم الملاحظات</button><span class="count" id="count">0 ملاحظات</span></div>
+  </section>
+</main>
+
+<div class="ov" id="ov">
+  <div class="modal">
+    <h3>جاهز للتسليم</h3>
+    <div class="ok" id="okmsg"></div>
+    <textarea id="out" readonly></textarea>
+    <div class="act">
+      <button class="btn pri" id="copy">نسخ</button>
+      <button class="btn" id="dl">تحميل ملف txt</button>
+      <button class="btn" id="back">رجوع للتعديل</button>
+    </div>
+    <div class="hint">الصق النص كما هو بالمحادثة مع كلود.</div>
+  </div>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const v=$('v'),stage=$('stage'),empty=$('empty'),list=$('list'),scrub=$('scrub');
+let notes=[],draft=null,name='video',storeKey=null,seq=1,mine=false,lastMs=0;
+
+/* ---------- helpers ---------- */
+const fmt=t=>{t=Math.max(0,t||0);const tt=Math.round(t*10),m=Math.floor(tt/600),s=(tt%600)/10;return m+':'+s.toFixed(1).padStart(4,'0')};
+const dur=()=>isFinite(v.duration)?v.duration:0;
+const clamp=(t)=>Math.min(Math.max(0,t),dur()||t);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,x){try{localStorage.setItem(k,x)}catch(e){}}};
+const persist=()=>{if(storeKey)store.set(storeKey,JSON.stringify(notes))};
+const opts={get pause(){return $('optPause').checked},get resume(){return $('optResume').checked}};
+
+/* ---------- load video ---------- */
+function loadVideo(src,label){
+  name=label||'video';
+  v.src=src;v.hidden=false;empty.hidden=true;
+  $('fname').textContent=name+' · بتنحفظ تلقائياً بالمتصفح';
+  storeKey='review-notes:'+name;
+  try{notes=JSON.parse(store.get(storeKey)||'[]')}catch(e){notes=[]}
+  seq=notes.reduce((a,n)=>Math.max(a,n.id),0)+1;
+  draft=null;render();
+}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];if(f)loadVideo(URL.createObjectURL(f),f.name)};
+['dragover','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();if(ev==='drop'){const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('video'))loadVideo(URL.createObjectURL(f),f.name)}}));
+(function fromHash(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  const src=p.get('v');if(!src)return;
+  loadVideo(src,p.get('name')||decodeURIComponent(src.split('/').pop()||'video'));
+})();
+
+/* ---------- player ---------- */
+const toggle=()=>{if(!v.src)return;v.paused?v.play():v.pause()};
+$('play').onclick=toggle;v.onclick=toggle;
+const seek=t=>{if(v.src)v.currentTime=clamp(t)};
+v.addEventListener('play',()=>$('play').textContent='❚❚');
+v.addEventListener('pause',()=>{
+  $('play').textContent='▶';
+  if(opts.pause&&!draft&&!v.ended&&!mine&&Date.now()-lastMs>400)openNote();
+  mine=false;
+});
+v.addEventListener('timeupdate',paint);v.addEventListener('loadedmetadata',()=>{paint();paintMarks()});
+function paint(){
+  const d=dur(),p=d?v.currentTime/d*100:0;
+  $('fill').style.width=p+'%';$('knob').style.left=p+'%';
+  $('time').textContent=fmt(v.currentTime)+' / '+fmt(d);
+}
+function paintMarks(){
+  const d=dur();$('marks').innerHTML='';if(!d)return;
+  notes.forEach(n=>{const m=document.createElement('div');m.className='mk';m.style.left=n.t/d*100+'%';$('marks').appendChild(m)});
+}
+let dragging=false;
+const scrubTo=e=>{const r=scrub.getBoundingClientRect();seek((e.clientX-r.left)/r.width*dur())};
+scrub.addEventListener('pointerdown',e=>{dragging=true;scrub.setPointerCapture(e.pointerId);mine=true;scrubTo(e)});
+scrub.addEventListener('pointermove',e=>{if(dragging)scrubTo(e)});
+scrub.addEventListener('pointerup',()=>dragging=false);
+
+/* ---------- notes ---------- */
+function openNote(){
+  if(!v.src)return;
+  if(!v.paused){mine=true;v.pause()}
+  draft={t:Math.round(v.currentTime*10)/10,text:'',id:null};
+  render();setTimeout(()=>{const t=$('dtext');if(t)t.focus()},0);
+}
+function saveDraft(){
+  if(!draft)return;
+  const text=$('dtext').value.trim();
+  if(!text){$('dtext').focus();return}
+  if(draft.id){const n=notes.find(x=>x.id===draft.id);if(n){n.t=draft.t;n.text=text}}
+  else notes.push({id:seq++,t:draft.t,text});
+  notes.sort((a,b)=>a.t-b.t);persist();
+  draft=null;render();
+  if(opts.resume){lastMs=Date.now();v.play()}
+}
+function cancelDraft(){draft=null;render()}
+function nudge(d){draft.t=Math.round(clamp(draft.t+d)*10)/10;seek(draft.t);$('dchip').textContent=fmt(draft.t)}
+$('rec').onclick=openNote;
+
+function render(){
+  list.innerHTML='';
+  if(draft){
+    const e=document.createElement('div');e.className='editor';
+    e.innerHTML=`<div class="row"><span class="chip" id="dchip">${fmt(draft.t)}</span>
+      <button class="btn" id="m1">0.5−</button><button class="btn" id="p1">0.5+</button>
+      <button class="btn" id="mic">تسجيل صوتي 🎙</button></div>
+      <textarea id="dtext" placeholder="شو المشكلة بهاي اللحظة؟ اكتب أو سجّل صوتك"></textarea>
+      <div class="act"><button class="btn pri" id="ds">حفظ (Enter)</button><button class="btn" id="dc">إلغاء (Esc)</button></div>`;
+    list.appendChild(e);
+    $('dtext').value=draft.text;
+    $('ds').onclick=saveDraft;$('dc').onclick=cancelDraft;
+    $('m1').onclick=()=>nudge(-.5);$('p1').onclick=()=>nudge(.5);
+    $('mic').onclick=dictate;
+    $('dtext').addEventListener('input',()=>draft.text=$('dtext').value);
+  }
+  if(!notes.length&&!draft)list.innerHTML='<div class="none">ما في ملاحظات لسا.<br>شغّل الفيديو ووقّفه عند أي لحظة، أو اضغط «سجّل ملاحظة».</div>';
+  notes.forEach(n=>{
+    if(draft&&draft.id===n.id)return;
+    const d=document.createElement('div');d.className='note';
+    d.innerHTML=`<button class="x" title="حذف">✕</button><div class="tx"></div><span class="chip">${fmt(n.t)}</span>`;
+    d.querySelector('.tx').textContent=n.text;
+    d.querySelector('.x').onclick=e=>{e.stopPropagation();notes=notes.filter(x=>x.id!==n.id);persist();render()};
+    d.onclick=()=>{mine=true;seek(n.t);v.pause();draft={t:n.t,text:n.text,id:n.id};render();setTimeout(()=>$('dtext')&&$('dtext').focus(),0)};
+    list.appendChild(d);
+  });
+  $('count').textContent=notes.length+' ملاحظات';
+  paintMarks();
+}
+
+/* ---------- voice dictation ---------- */
+let rec=null;
+function dictate(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const b=$('mic');
+  if(!SR){b.textContent='التسجيل الصوتي غير مدعوم هون';return}
+  if(rec){rec.stop();return}
+  rec=new SR();rec.lang='ar-JO';rec.interimResults=false;rec.continuous=true;
+  b.textContent='⏹ إيقاف التسجيل';
+  rec.onresult=e=>{let s='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)s+=e.results[i][0].transcript+' ';
+    if(s&&$('dtext')){const t=$('dtext');t.value=(t.value+' '+s).trim();draft.text=t.value}};
+  rec.onerror=()=>{if($('mic'))$('mic').textContent='تعذّر التسجيل — اكتب الملاحظة'};
+  rec.onend=()=>{rec=null;if($('mic')&&!$('mic').textContent.includes('تعذّر'))$('mic').textContent='تسجيل صوتي 🎙'};
+  try{rec.start()}catch(e){rec=null}
+}
+
+/* ---------- handoff ---------- */
+function buildText(){
+  const lines=notes.map((n,i)=>(i+1)+') ['+fmt(n.t)+'] '+n.text.replace(/\n+/g,' '));
+  return 'ملاحظات المونتاج على "'+name+'" (المدة '+fmt(dur())+'، '+notes.length+' ملاحظة)\n'+
+    'عدّل اللي مذكور بس، وكل ملاحظة عند وقتها بالضبط (دقيقة:ثانية.عُشر).\n\n'+lines.join('\n');
+}
+$('deliver').onclick=()=>{
+  if(!notes.length){$('count').textContent='سجّل ملاحظة وحدة على الأقل';return}
+  if(!v.paused){mine=true;v.pause()}
+  $('out').value=buildText();$('okmsg').textContent='';$('ov').classList.add('on');
+  $('copy').click();
+};
+$('copy').onclick=async()=>{
+  const t=$('out').value;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){$('out').select();try{ok=document.execCommand('copy')}catch(_){}}
+  $('okmsg').textContent=ok?'✓ اننسخ. الصقه عند كلود':'انسخ النص يدوياً (Ctrl+C) من المربع';
+};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('out').value],{type:'text/plain;charset=utf-8'}));a.download=name.replace(/\.[^.]+$/,'')+'-notes.txt';a.click()};
+$('back').onclick=()=>$('ov').classList.remove('on');
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown',e=>{
+  if($('ov').classList.contains('on')){if(e.key==='Escape')$('ov').classList.remove('on');return}
+  const typing=/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)&&document.activeElement.type!=='checkbox';
+  if(draft&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();saveDraft();return}
+  if(draft&&e.key==='Escape'){cancelDraft();return}
+  if(typing)return;
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();mine=true;seek(v.currentTime-(e.shiftKey?5:1))}
+  else if(e.key==='ArrowRight'){e.preventDefault();mine=true;seek(v.currentTime+(e.shiftKey?5:1))}
+  else if(e.key==='Enter'){e.preventDefault();openNote()}
+});
+render();
+})();
+</script>
+</body>
+</html>

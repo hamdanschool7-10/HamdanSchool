@@ -1235,6 +1235,36 @@ html[data-skin="madar"] #mdrSplash{display:flex;position:fixed;inset:0;z-index:9
 #mdrSplash .foot img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:contain}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+
+<style id="madarApp">
+/* ===== مَدار: هيكل التطبيق (ترويسة، بطاقة الطالب، شريط علوي وسفلي) ===== */
+.mdr-hero,.mdr-nav,.mdr-tb,.mdr-wel{display:none}
+html[data-skin="madar"] .mdr-mini{display:none!important}
+html[data-skin="madar"] .wrap{padding-top:10px}
+html[data-skin="madar"] body:has(#dashView.hub:not(.hidden)) .wrap{padding-bottom:100px}
+html[data-skin="madar"] #dashView.hub:not(.sec) .mdr-hero{display:block;position:relative;margin:-10px -20px 0;height:218px;background:linear-gradient(160deg,#1a2d57,#24407a);overflow:hidden;border-radius:0 0 26px 26px}
+.mdr-hbar{display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 0;position:relative;z-index:2}
+.mdr-hic{position:relative;width:42px;height:42px;border:0;background:rgba(255,255,255,.1);border-radius:12px;display:grid;place-items:center;cursor:pointer}
+.mdr-hic i{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:#e0584f}
+.mdr-hb{position:relative;z-index:2;text-align:center;color:#fff;margin-top:-26px}.mdr-hb h1{margin:0;font-size:30px;line-height:1.15;font-weight:800;color:#fff}.mdr-hb p{margin:0;color:#e0bd6a;font-weight:800;font-size:15px}
+.mdr-sky{position:absolute;bottom:0;left:0;width:100%;height:86px;opacity:.55}
+html[data-skin="madar"] #dashView.hub:not(.sec) .mdr-wel{display:flex;position:relative;z-index:3;align-items:center;gap:12px;margin:-40px 4px 12px;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 8px 22px rgba(22,51,110,.14)}
+.mdr-wel .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;background:linear-gradient(135deg,#1a2d57,#3a64b0);color:#fff;border:2.5px solid #c9a043;flex:none}
+.mdr-wel b{display:block;font-size:17px;color:#16233f}.mdr-wel small{color:#5b6785;font-size:13.5px}
+html[data-skin="madar"] #dashView.hub.sec .mdr-tb{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30;margin:-10px -20px 14px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;background:rgba(238,243,251,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.mdr-tb h3{margin:0!important;font-size:20px!important;font-weight:800;color:#16233f;text-align:center!important;flex:1;line-height:1.3}
+.mdr-tb .mdr-bk{width:40px;height:40px;border-radius:12px;border:0;background:#fff;color:#1a2d57;display:grid;place-items:center;box-shadow:0 2px 8px rgba(22,51,110,.1);flex:none;cursor:pointer}
+.mdr-tb>span{width:40px;flex:none}
+html[data-skin="madar"] #dashView.hub.sec .mdr-hidehd{display:none!important}
+html[data-skin="madar"] #dashView.hub.sec .sec-back{display:none!important}
+html[data-skin="madar"] #dashView.hub #adminViewBanner{margin-bottom:10px}
+html[data-skin="madar"] body:has(#dashView.hub:not(.hidden)) .mdr-nav{display:flex}
+.mdr-nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;justify-content:space-around;padding:8px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e6ebf4;box-shadow:0 -4px 18px rgba(22,51,110,.07)}
+.mdr-nav button{border:0;background:none;color:#8a93a8;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:80px;font:inherit;cursor:pointer}
+.mdr-nav small{font-size:12px}.mdr-nav button.on{color:#1a2d57;font-weight:800}
+html[data-skin="madar"] body:has(#dashView:not(.hidden)) .sk-fab{display:none}
+html[data-skin="madar"] #dashView .back-link{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;border:1.8px solid #1a2d57;background:#fff;color:#1a2d57;border-radius:16px;padding:12px;font-weight:800;font-size:16px;text-decoration:none}
+</style>
 </head>
 <body>
 <div id="mdrSplash" aria-hidden="true"><i class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="#e0bd6a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg></i><h1>مَدار</h1><div class="en">MADAR</div><div class="tag">منظومة مدرسية رقمية</div><hr><div class="vals">إدارة • تعليم • متابعة • إنجاز</div><div class="foot"><img src="https://hamdanschool7-10.github.io/HamdanSchool/school-crest.png" alt="">مدرسة الشيخ حمدان بن خميس اليوسفي</div></div>
@@ -1427,6 +1457,7 @@ html[data-skin="madar"] #mdrSplash{display:flex;position:fixed;inset:0;z-index:9
   <!-- DASHBOARD VIEW -->
   <div id="dashView" class="hidden">
     <p class="notice-box" id="adminViewBanner">وضع الاطلاع فقط (حساب مسؤول) — لا يمكن إرسال الطلبات من هنا، فهي مخصّصة لولي الأمر.</p>
+    <div class="mdr-hero"><div class="mdr-hbar"><button type="button" class="mdr-hic" id="mdrMenu" aria-label="مظهر المنصة"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mdr-hic" id="mdrBell" aria-label="التقويم السنوي"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><i></i></button></div><div class="mdr-hb"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0bd6a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg><h1>مَدار</h1><p>منصة أولياء الأمور</p></div><svg class="mdr-sky" viewBox="0 0 360 86" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#2f4c86" d="M0 72 L40 36 L70 48 L110 24 L150 44 L200 20 L250 46 L300 28 L360 52 V86 H0z"/><g fill="#e8dcc0" stroke="#cdbb92"><rect x="150" y="28" width="70" height="44"/><rect x="140" y="14" width="18" height="58"/><rect x="212" y="18" width="16" height="54"/><rect x="60" y="54" width="110" height="18"/><rect x="200" y="54" width="120" height="18"/></g><g fill="#9fb0cc"><rect x="68" y="59" width="7" height="9" rx="1"/><rect x="82" y="59" width="7" height="9" rx="1"/><rect x="96" y="59" width="7" height="9" rx="1"/><rect x="110" y="59" width="7" height="9" rx="1"/><rect x="124" y="59" width="7" height="9" rx="1"/><rect x="138" y="59" width="7" height="9" rx="1"/><rect x="152" y="59" width="7" height="9" rx="1"/><rect x="208" y="59" width="7" height="9" rx="1"/><rect x="222" y="59" width="7" height="9" rx="1"/><rect x="236" y="59" width="7" height="9" rx="1"/><rect x="250" y="59" width="7" height="9" rx="1"/><rect x="264" y="59" width="7" height="9" rx="1"/><rect x="278" y="59" width="7" height="9" rx="1"/><rect x="292" y="59" width="7" height="9" rx="1"/><rect x="306" y="59" width="7" height="9" rx="1"/></g><g stroke="#6b7f5a" stroke-width="3" fill="none"><path d="M30 74 q2 -22 -2 -38"/><path d="M92 74 q2 -22 -2 -38"/><path d="M290 74 q2 -22 -2 -38"/><path d="M330 74 q2 -22 -2 -38"/></g><g fill="#4f7a4a"><path d="M28 36 c-14 -2 -22 6 -24 12 c8 -6 16 -8 24 -10z M28 36 c14 -4 22 2 26 8 c-8 -4 -17 -5 -26 -6z M28 36 c-6 -10 -2 -18 4 -20 c-2 6 -2 12 -4 20z"/><path d="M90 36 c-14 -2 -22 6 -24 12 c8 -6 16 -8 24 -10z M90 36 c14 -4 22 2 26 8 c-8 -4 -17 -5 -26 -6z M90 36 c-6 -10 -2 -18 4 -20 c-2 6 -2 12 -4 20z"/><path d="M288 36 c-14 -2 -22 6 -24 12 c8 -6 16 -8 24 -10z M288 36 c14 -4 22 2 26 8 c-8 -4 -17 -5 -26 -6z M288 36 c-6 -10 -2 -18 4 -20 c-2 6 -2 12 -4 20z"/><path d="M328 36 c-14 -2 -22 6 -24 12 c8 -6 16 -8 24 -10z M328 36 c14 -4 22 2 26 8 c-8 -4 -17 -5 -26 -6z M328 36 c-6 -10 -2 -18 4 -20 c-2 6 -2 12 -4 20z"/></g><rect y="72" width="360" height="14" fill="#eef3fb"/></svg></div><div class="mdr-wel"><div class="av" id="mwAv"></div><div><b id="mwName"></b><small id="mwCls"></small></div></div><div class="mdr-tb"><button type="button" class="mdr-bk" aria-label="رجوع" onclick="closeSec()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><h3 id="mdrTbT"></h3><span></span></div>
     <div class="mdr-brand mdr-mini"><i class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="#e0bd6a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg></i><div><h1>مَدار</h1><div class="pl">منصة أولياء الأمور</div></div><img src="https://hamdanschool7-10.github.io/HamdanSchool/school-crest.png" alt=""></div>
     <div class="logo-row">
       <img class="crest" id="ministryLogoDash" src="../ministry-logo.png" alt="شعار وزارة التربية والتعليم">
@@ -4096,6 +4127,37 @@ html[data-skin="madar"] #mdrSplash{display:flex;position:fixed;inset:0;z-index:9
   function fab(){ var b=document.createElement('button'); b.className='sk-fab'; b.title='مظهر المنصة'; b.setAttribute('aria-label','مظهر المنصة');
     b.innerHTML='<i>🎨</i>'; b.onclick=window.openSkins; document.body.appendChild(b); }
   if(document.body) fab(); else document.addEventListener('DOMContentLoaded',fab);
+})();
+</script>
+<nav class="mdr-nav" id="mdrNav" aria-label="التنقل"><button type="button" data-n="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><small>الرئيسية</small></button><button type="button" data-n="basicSection"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></svg><small>الطالب</small></button><button type="button" data-n="contactSection"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><small>التواصل</small></button></nav>
+<script>
+/* ===== مَدار: هيكل التطبيق لمنصة أولياء الأمور — فوق منطق المنصة دون تغييره ===== */
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var dv=$('dashView'); if(!dv) return;
+  function sync(){
+    var on=dv.querySelector('.section-block.sec-on'), k=dv.classList.contains('sec')&&on?on.id:'home';
+    var t='',h=null; if(on&&dv.classList.contains('sec')){ var part=dv.getAttribute('data-part'); var box=part==='rp'?$('rpPart'):on; h=box&&box.querySelector('.section-header h3')||on.querySelector('h3'); t=h?h.textContent.trim():''; }
+    dv.querySelectorAll('.mdr-hidehd').forEach(function(x){ x.classList.remove('mdr-hidehd'); });
+    if(t&&h){ var hd=h.closest('.section-header')||h; hd.classList.add('mdr-hidehd'); }
+    $('mdrTbT').textContent=t.replace(/^[^؀-ۿA-Za-z0-9]+|[^؀-ۿA-Za-z0-9)]+$/g,'');
+    $('mdrNav').querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.dataset.n===k); });
+  }
+  function fillWel(){
+    var nm=($('dName')&&$('dName').textContent||'').trim(); if(nm==='—') nm='';
+    var g=($('dGrade')&&$('dGrade').textContent||'').trim(), sc=($('dSection')&&$('dSection').textContent||'').trim();
+    $('mwName').textContent=nm; $('mwAv').textContent=(nm.split(/\s+/)[0]||'').charAt(0);
+    $('mwCls').textContent=(g&&g!=='—')?('الصف '+g+((sc&&sc!=='—')?' ('+sc+')':'')):'';
+  }
+  ['dName','dGrade','dSection'].forEach(function(id){ var e=$(id); if(e) new MutationObserver(fillWel).observe(e,{childList:true,characterData:true,subtree:true}); });
+  new MutationObserver(sync).observe(dv,{attributes:true,attributeFilter:['class','data-part']});
+  dv.querySelectorAll('.section-block').forEach(function(b){ new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['class']}); });
+  $('mdrNav').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.n==='home'){ if(dv.classList.contains('sec')) closeSec(); }
+    else openSec(b.dataset.n); });
+  $('mdrMenu').onclick=function(){ if(window.openSkins) window.openSkins(); };
+  $('mdrBell').onclick=function(){ try{ openSec('eduSection'); toggleCal(true); setTimeout(function(){ $('calShowBtn').scrollIntoView({behavior:'smooth',block:'start'}); },60); }catch(e){} };
+  fillWel(); sync();
 })();
 </script>
 </body>

@@ -8,19 +8,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="بوابة أولياء الأمور">
+<meta name="apple-mobile-web-app-title" content="منصة أولياء الأمور">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://hamdanschool7-10.github.io/HamdanSchool/">
-<meta property="og:title" content="بوابة أولياء الأمور — مدرسة الشيخ حمدان بن خميس اليوسفي">
-<meta property="og:description" content="سجّل الدخول لعرض بيانات الطالب، البيانات السكنية، الجدول المدرسي، سجل الغياب، وتقارير النتائج">
-<meta property="og:image" content="https://hamdanschool7-10.github.io/HamdanSchool/school-logo-preview.jpg">
-<meta property="og:image:width" content="600">
-<meta property="og:image:height" content="600">
+<meta property="og:url" content="https://hamdanschool7-10.github.io/HamdanSchool/hm-m8k3q/">
+<meta property="og:title" content="مَدار | منصة أولياء الأمور">
+<meta property="og:description" content="بيانات الطالب والبيانات السكنية والجدول المدرسي والتقويم السنوي — مدرسة الشيخ حمدان بن خميس اليوسفي (٧-١٠)">
+<meta property="og:image" content="https://hamdanschool7-10.github.io/HamdanSchool/hm-m8k3q/preview.jpg?v=mdr1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="بوابة أولياء الأمور — مدرسة الشيخ حمدان بن خميس اليوسفي">
-<meta name="twitter:description" content="سجّل الدخول لعرض بيانات الطالب، البيانات السكنية، الجدول المدرسي، سجل الغياب، وتقارير النتائج">
-<meta name="twitter:image" content="https://hamdanschool7-10.github.io/HamdanSchool/school-logo-preview.jpg">
-<title>بوابة أولياء الأمور — مدرسة الشيخ حمدان بن خميس اليوسفي</title>
+<meta name="twitter:title" content="مَدار | منصة أولياء الأمور">
+<meta name="twitter:description" content="بيانات الطالب والبيانات السكنية والجدول المدرسي والتقويم السنوي — مدرسة الشيخ حمدان بن خميس اليوسفي (٧-١٠)">
+<meta name="twitter:image" content="https://hamdanschool7-10.github.io/HamdanSchool/hm-m8k3q/preview.jpg?v=mdr1">
+<title>مَدار | منصة أولياء الأمور</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -468,7 +468,7 @@
   .svc small{ display:block; font-family:var(--sans); font-size:14px; font-weight:400; color:var(--ink-soft); }
   .svc::after{ content:"↗"; font-size:20px; color:var(--ink-soft); }
   .svc:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
-  /* الأنظمة التعليمية: بطاقات قابلة للفتح والإغلاق، بنفس تقسيم «بوابة المعلم» */
+  /* الأنظمة التعليمية: بطاقات قابلة للفتح والإغلاق، بنفس تقسيم «منصة المعلم» */
   .sys{ background:var(--paper-raised); border-radius:20px; margin-bottom:12px; box-shadow:0 4px 14px rgba(90,70,40,.06); overflow:hidden; }
   .sys summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:15px 16px; }
   .sys summary::-webkit-details-marker{ display:none; }
@@ -1174,14 +1174,77 @@ html[data-skin="night"] .sv-branch > .sv-branch-btn.open{ color:#1a1406; }
 html[data-skin="night"] .rp-wrap .rp-title{ color:#6b4a10; }
 html[data-skin="night"] .modal button{ background:var(--gold) !important; color:#1a1406 !important; }
 </style>
-<script>try{var _sk=localStorage.getItem("portalSkin");if(_sk)document.documentElement.setAttribute("data-skin",_sk);}catch(e){}</script>
+<script>try{var _sk=localStorage.getItem("mdrSkin")||"madar";if(_sk!=="classic")document.documentElement.setAttribute("data-skin",_sk);}catch(e){document.documentElement.setAttribute("data-skin","madar");}</script>
+
+<style id="madarSkin">
+/* ===== مظهر «مَدار» — كحلي وذهبي (المظهر الافتراضي) ===== */
+html:root[data-skin="madar"]{
+  --bg:#eef3fb; --card:#ffffff; --field:#f4f7fc; --border:#d9e2f1; --ink:#16233f; --muted:#5b6785;
+  --maroon:#9a6a12; --maroon-soft:#fbf3e1; --g1:#1a2d57; --g2:#2a4f96;
+  --paper:#eef3fb; --paper-raised:#ffffff; --field-bg:#f4f7fc; --line:#d9e2f1; --ink-soft:#5b6785;
+  --green:#1a2d57; --green-deep:#12224a; --gold:#b8862b; --gold-deep:#8f6416; --gold-soft:#fbf3e1;
+  --sk-g1:#1a2d57; --sk-g2:#2a4f96; --sk-info:#eaf0fa; --sk-white:#ffffff; --sk-ok:#e6f4ea;
+  --serif:'Tajawal','Segoe UI',sans-serif; --sans:'Tajawal','Segoe UI',sans-serif;
+}
+html[data-skin="madar"],html[data-skin="madar"] body{font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;background:#eef3fb}
+html[data-skin="madar"] .sk-fab{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));position:fixed;opacity:.92}
+.mdr-lt{display:none}html[data-skin="madar"] .mdr-lt{display:block;font-size:26px;margin:4px 0 4px;text-align:center;color:#16233f}
+html[data-skin="madar"] #loginView .who{text-align:center;margin:0 0 16px}
+html[data-skin="madar"] .form-intro.res-only-hide h2:not(.mdr-lt){display:none}
+html[data-skin="madar"] h1,html[data-skin="madar"] h2,html[data-skin="madar"] h3,html[data-skin="madar"] h2.title,html[data-skin="madar"] .tile b,
+html[data-skin="madar"] .listhead h3,html[data-skin="madar"] .school{font-family:'Tajawal','Segoe UI',sans-serif!important;font-weight:800}
+/* إخفاء الترويسة القديمة (الشعاران واسم المدرسة) */
+html[data-skin="madar"] .logos,html[data-skin="madar"] h1.school,html[data-skin="madar"] .page>.divider,
+html[data-skin="madar"] .logo-row,html[data-skin="madar"] .title-block,html[data-skin="madar"] .title-divider,
+html[data-skin="madar"] p.form-intro-title.res-only-hide,html[data-skin="madar"] .homehd h2.title,html[data-skin="madar"] #loginView>h2.title{display:none!important}
+.mdr-brand,.mdr-sch,#mdrSplash{display:none}
+html[data-skin="madar"] .mdr-brand.mdr-full{display:block;background:#1a2d57;border-radius:26px;padding:20px 16px 16px;text-align:center;color:#fff;margin:0 0 10px;box-shadow:0 12px 28px rgba(26,45,87,.25)}
+.mdr-brand .bk{display:block;font-style:normal}.mdr-brand.mdr-full .bk svg{width:52px;height:52px}
+.mdr-brand h1{margin:2px 0 0;font-size:40px;line-height:1.2;color:#fff;font-weight:800}
+.mdr-brand .en{color:#e0bd6a;font-size:18px;letter-spacing:.6px;font-family:Arial,Helvetica,sans-serif}
+.mdr-brand .tag{font-size:15px;opacity:.95;margin-top:2px}
+.mdr-brand hr{border:0;border-top:1px solid rgba(255,255,255,.3);margin:12px 8px}
+.mdr-brand .pl{font-size:19px;font-weight:800;color:#e0bd6a}
+html[data-skin="madar"] .mdr-sch.mdr-full{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#5b6785;margin:0 0 18px}
+.mdr-sch img{width:28px;height:28px;border-radius:50%;background:#fff;object-fit:contain;box-shadow:0 2px 6px rgba(26,45,87,.15)}
+html[data-skin="madar"] .mdr-brand.mdr-mini{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1a2d57,#24407a);border-radius:22px;padding:12px 16px;color:#fff;margin:0 0 16px;box-shadow:0 10px 24px rgba(26,45,87,.22)}
+.mdr-mini .bk svg{width:34px;height:34px}.mdr-mini>div{flex:1}.mdr-mini h1{font-size:24px;margin:0;line-height:1.15}.mdr-mini .pl{font-size:14px}
+.mdr-mini img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:contain;border:2px solid #e0bd6a}
+/* المعلم: البطاقة الكاملة في صفحة الدخول فقط، والمصغرة في بقية الصفحات */
+html[data-skin="madar"] .page:has(#loginView.hidden) .mdr-full{display:none!important}
+html[data-skin="madar"] .page:has(#loginView:not(.hidden)) .mdr-mini{display:none!important}
+/* البطاقات والحقول والأزرار */
+html[data-skin="madar"] .card{border-radius:22px;box-shadow:0 6px 20px rgba(22,51,110,.08);border:1px solid #e6ecf6}
+html[data-skin="madar"] .ctl,html[data-skin="madar"] input,html[data-skin="madar"] select{border-radius:14px}
+html[data-skin="madar"] .btn{border-radius:16px;box-shadow:0 8px 18px rgba(26,45,87,.28)}
+/* الأيقونات الرئيسية: شبكة ٣ أعمدة مثل التطبيق */
+html[data-skin="madar"] .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html[data-skin="madar"] .tile{align-items:center;text-align:center;justify-content:flex-start;padding:14px 6px 12px;background:#fff!important;border:1px solid #e3e9f4;border-radius:18px;box-shadow:0 4px 12px rgba(22,51,110,.07);gap:2px;min-height:112px}
+html[data-skin="madar"] .tile:hover{border-color:#c9a043}
+html[data-skin="madar"] .tile .ic{width:52px;height:52px;border-radius:16px;margin:0 0 6px;background:#edf2fb!important}
+html[data-skin="madar"] .tile .ic svg{stroke:#1a2d57}
+html[data-skin="madar"] .tile b{font-size:14.5px;line-height:1.35;color:#16233f}
+html[data-skin="madar"] .tile small{display:none}
+@media (max-width:340px){html[data-skin="madar"] .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* شاشة البداية */
+html[data-skin="madar"] #mdrSplash{display:flex;position:fixed;inset:0;z-index:99999;background:#1a2d57;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .45s}
+#mdrSplash.out{opacity:0}#mdrSplash .bk{font-style:normal}#mdrSplash .bk svg{width:74px;height:74px}
+#mdrSplash h1{font-size:64px;margin:4px 0 0;font-weight:800;line-height:1.2}#mdrSplash .en{color:#e0bd6a;font-size:24px;font-family:Arial,Helvetica,sans-serif;letter-spacing:.6px}
+#mdrSplash .tag{font-size:18px;margin-top:6px}#mdrSplash hr{width:min(78%,340px);border:0;border-top:1px solid rgba(255,255,255,.35);margin:22px 0}
+#mdrSplash .vals{font-size:19px}#mdrSplash .foot{position:absolute;bottom:34px;left:0;right:0;font-size:13px;color:#c9d3e6;display:flex;justify-content:center;align-items:center;gap:8px}
+#mdrSplash .foot img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:contain}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 </head>
 <body>
+<div id="mdrSplash" aria-hidden="true"><i class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="#e0bd6a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg></i><h1>مَدار</h1><div class="en">MADAR</div><div class="tag">منظومة مدرسية رقمية</div><hr><div class="vals">إدارة • تعليم • متابعة • إنجاز</div><div class="foot"><img src="https://hamdanschool7-10.github.io/HamdanSchool/school-crest.png" alt="">مدرسة الشيخ حمدان بن خميس اليوسفي</div></div>
+<script>(function(){var s=document.getElementById('mdrSplash');var on=document.documentElement.getAttribute('data-skin')==='madar';var seen=false;try{seen=sessionStorage.getItem('mdrSpl')==='1';sessionStorage.setItem('mdrSpl','1');}catch(e){}if(!on||seen){s.remove();return;}setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},450);},1300);})();</script>
 
 <div class="wrap">
 
   <!-- LOGIN VIEW -->
   <div id="loginView">
+    <div class="mdr-brand mdr-full"><i class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="#e0bd6a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg></i><h1>مَدار</h1><div class="en">MADAR</div><div class="tag">منظومة مدرسية رقمية</div><hr><div class="pl">منصة أولياء الأمور</div></div><div class="mdr-sch mdr-full"><img src="https://hamdanschool7-10.github.io/HamdanSchool/school-crest.png" alt="">مدرسة الشيخ حمدان بن خميس اليوسفي (٧-١٠)</div>
     <div class="logo-row">
       <img class="crest" id="ministryLogoLogin" src="../ministry-logo.png" alt="شعار وزارة التربية والتعليم">
       <img class="crest" id="loginCrest" src="../school-crest.png" alt="شعار المدرسة">
@@ -1193,7 +1256,8 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     <div class="title-divider"><span></span></div>
 
     <div class="form-intro res-only-hide">
-      <h2>بوابة أولياء الأمور</h2>
+      <h2 class="mdr-lt">تسجيل الدخول</h2>
+      <h2>منصة أولياء الأمور</h2>
       <p>أدخل الرقم المدني وتاريخ ميلاد الطالب لعرض بياناته</p>
     </div>
     <div class="form-intro res-only-show">
@@ -1363,6 +1427,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
   <!-- DASHBOARD VIEW -->
   <div id="dashView" class="hidden">
     <p class="notice-box" id="adminViewBanner">وضع الاطلاع فقط (حساب مسؤول) — لا يمكن إرسال الطلبات من هنا، فهي مخصّصة لولي الأمر.</p>
+    <div class="mdr-brand mdr-mini"><i class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="#e0bd6a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg></i><div><h1>مَدار</h1><div class="pl">منصة أولياء الأمور</div></div><img src="https://hamdanschool7-10.github.io/HamdanSchool/school-crest.png" alt=""></div>
     <div class="logo-row">
       <img class="crest" id="ministryLogoDash" src="../ministry-logo.png" alt="شعار وزارة التربية والتعليم">
       <img class="crest" id="dashCrest" alt="شعار المدرسة">
@@ -1372,7 +1437,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       <p class="school-sub">(٧-١٠) صباحي</p>
     </div>
     <div class="title-divider"><span></span></div>
-    <p class="form-intro-title res-only-hide">بوابة أولياء الأمور</p>
+    <p class="form-intro-title res-only-hide">منصة أولياء الأمور</p>
     <p class="form-intro-title res-only-show" id="modeDashTitle">تعديل الحي السكني</p>
 
     <!-- تنبيه التقويم السنوي، ثم أيقونات الأقسام: كل أيقونة تفتح قسمها وحده (openSec) -->
@@ -1550,7 +1615,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       <div class="section-header"><span class="section-number">٤</span><h3>خدمات تعليمية</h3></div>
       <a class="svc" href="https://home.moe.gov.om/ar/manaheg" target="_blank" rel="noopener"><span class="n">١</span><b>المكتبة الرقمية<small>المناهج الدراسية لجميع الصفوف</small></b></a>
       <a class="svc" href="https://home.moe.gov.om/ar/zawity" target="_blank" rel="noopener"><span class="n">٢</span><b>مكتبة زاويتي<small>امتحانات سابقة ونماذج إجاباتها</small></b></a>
-      <!-- التقويم السنوي (school-calendar.js، ملف مشترك مع بوابة المعلم) -->
+      <!-- التقويم السنوي (school-calendar.js، ملف مشترك مع منصة المعلم) -->
       <button class="svc svc-in" type="button" id="calShowBtn" onclick="toggleCal()" aria-expanded="false"><span class="n">٣</span><b>التقويم السنوي<small>العام الدراسي ٢٠٢٦/٢٠٢٧م: الإجازات والامتحانات والمناسبات</small></b></button>
       <div id="calWrap" class="hidden"></div>
     </div>
@@ -1620,7 +1685,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
   <div class="install-banner-top">
     <img class="install-banner-icon" id="installBannerIcon" alt="">
     <div class="install-banner-text">
-      <p class="install-banner-title">أضف البوابة لشاشتك الرئيسية</p>
+      <p class="install-banner-title">أضف المنصة لشاشتك الرئيسية</p>
       <p class="install-banner-sub" id="installBannerSub">افتحها بضغطة واحدة في أي وقت، بدون البحث عن الرابط كل مرة.</p>
     </div>
     <button class="install-banner-close" onclick="dismissInstallBanner()" aria-label="إغلاق">✕</button>
@@ -1665,7 +1730,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
       // 3) Web app manifest (Android / Chrome "Add to Home Screen")
       const manifest = {
-        name: "بوابة أولياء الأمور — مدرسة الشيخ حمدان بن خميس اليوسفي",
+        name: "منصة أولياء الأمور — مدرسة الشيخ حمدان بن خميس اليوسفي",
         short_name: "بوابة الأمور",
         start_url: ".",
         scope: ".",
@@ -3995,30 +4060,31 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 </script>
 
 <script>
-/* زر مظهر البوابة 🎨: يحفظ اختيار المستخدم في جهازه ويطبّقه فورًا */
+/* زر مظهر المنصة 🎨: يحفظ اختيار المستخدم في جهازه ويطبّقه فورًا */
 (function(){
   var SKINS=[
-    {id:'',      name:'الكلاسيكي', bg:'#eee4cf', card:'#f8f2e6', a:'#7a2630', g:['#178a6e','#1a5fae']},
+    {id:'madar', name:'مَدار', bg:'#eef3fb', card:'#ffffff', a:'#c9a043', g:['#1a2d57','#2a4f96']},
+    {id:'classic', name:'الكلاسيكي', bg:'#eee4cf', card:'#f8f2e6', a:'#7a2630', g:['#178a6e','#1a5fae']},
     {id:'night', name:'الليل',     bg:'#0f1726', card:'#1a2438', a:'#e3b55b', g:['#d6a640','#b27a22']},
     {id:'brown', name:'البني', bg:'#e6d3bf', card:'#fbf5ee', a:'#6b4123', g:['#93603a','#5b3a20']},
     {id:'oasis', name:'الواحة',    bg:'#edf2e3', card:'#fbfcf6', a:'#3d6b27', g:['#4f8f31','#a5792a']},
     {id:'rose',  name:'الورد',     bg:'#f8ecf2', card:'#fffafc', a:'#b0386c', g:['#c93f7e','#7a3fa6']}
   ];
-  var KEY='portalSkin';
-  function get(){ try{ return localStorage.getItem(KEY)||''; }catch(e){ return ''; } }
+  var KEY='mdrSkin';
+  function get(){ try{ return localStorage.getItem(KEY)||'madar'; }catch(e){ return 'madar'; } }
   function apply(id){
-    if(id) document.documentElement.setAttribute('data-skin',id); else document.documentElement.removeAttribute('data-skin');
+    if(id&&id!=='classic') document.documentElement.setAttribute('data-skin',id); else document.documentElement.removeAttribute('data-skin');
     var m=document.querySelector('meta[name="theme-color"]'), s=SKINS.filter(function(x){return x.id===id;})[0]||SKINS[0];
     if(m) m.setAttribute('content',s.bg);
   }
-  function set(id){ try{ id?localStorage.setItem(KEY,id):localStorage.removeItem(KEY); }catch(e){} apply(id); }
+  function set(id){ try{ localStorage.setItem(KEY,id||'classic'); }catch(e){} apply(id); }
   apply(get());
   /* عند الطباعة يعود المظهر الكلاسيكي حتى تخرج الورقة واضحة */
   window.addEventListener('beforeprint',function(){ document.documentElement.removeAttribute('data-skin'); });
   window.addEventListener('afterprint',function(){ apply(get()); });
   window.openSkins=function(){
     var cur=get(), bg=document.createElement('div'); bg.className='sk-bg';
-    bg.innerHTML='<div class="sk-sheet" role="dialog" aria-label="مظهر البوابة"><div class="grab"></div><h4>مظهر البوابة</h4><p>اختر المظهر الذي يعجبك، ويمكنك تغييره متى شئت.</p><div class="sk-grid">'+
+    bg.innerHTML='<div class="sk-sheet" role="dialog" aria-label="مظهر المنصة"><div class="grab"></div><h4>مظهر المنصة</h4><p>اختر المظهر الذي يعجبك، ويمكنك تغييره متى شئت.</p><div class="sk-grid">'+
       SKINS.map(function(s){ return '<button class="sk-opt" role="radio" aria-checked="'+(s.id===cur)+'" data-id="'+s.id+'"><div class="sk-sw" style="background:'+s.bg+'">'+
         '<s style="background:'+s.a+'"></s><u style="background:'+s.a+'"></u><b style="background:linear-gradient(90deg,'+s.g[0]+','+s.g[1]+')"></b></div><span>'+s.name+'</span></button>'; }).join('')+
       '</div></div>';
@@ -4027,7 +4093,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       bg.querySelectorAll('.sk-opt').forEach(function(x){ x.setAttribute('aria-checked',x===b); }); }; });
     document.body.appendChild(bg);
   };
-  function fab(){ var b=document.createElement('button'); b.className='sk-fab'; b.title='مظهر البوابة'; b.setAttribute('aria-label','مظهر البوابة');
+  function fab(){ var b=document.createElement('button'); b.className='sk-fab'; b.title='مظهر المنصة'; b.setAttribute('aria-label','مظهر المنصة');
     b.innerHTML='<i>🎨</i>'; b.onclick=window.openSkins; document.body.appendChild(b); }
   if(document.body) fab(); else document.addEventListener('DOMContentLoaded',fab);
 })();

@@ -1381,7 +1381,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       <button class="tile" type="button" onclick="openSec('basicSection')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><b>البيانات الأساسية</b><small>بيانات الطالب وولي الأمر</small></button>
       <button class="tile" type="button" onclick="openSec('resSection')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><b>البيانات السكنية</b><small>الحي السكني وخريطة الأحياء</small></button>
       <button class="tile" type="button" onclick="showSchedule()"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9 9v12M3 15h18"/></svg></span><b>الجدول المدرسي</b><small>جدول حصص الطالب الأسبوعي</small></button>
-      <button class="tile" type="button" style="display:none" onclick="openSec('sysSection')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.2"/><path d="M19.8 19.8L22 22"/></svg></span><b>الأنظمة التعليمية</b><small>البوابة التعليمية، منظرة، نور، البريد</small></button>
+      <button class="tile" type="button" onclick="openSec('sysSection')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.2"/><path d="M19.8 19.8L22 22"/></svg></span><b>الأنظمة التعليمية</b><small>البوابة التعليمية، منظرة، نور، البريد</small></button>
       <button class="tile" type="button" onclick="openSec('eduSection')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg></span><b>خدمات تعليمية</b><small>المكتبة الرقمية، مكتبة زاويتي، التقويم السنوي</small></button>
       <button class="tile" type="button" onclick="openSec('surveysSection','sv')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15.5 16.5l1.5 1.5 2.5-3"/></svg></span><b>استبانات تطوير الأداء</b><small>استبانة ولي الأمر واستبانة الطالب</small></button>
       <button class="tile" type="button" style="display:none" onclick="openSec('surveysSection','rp')"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><b>تقارير النتائج</b><small>تقارير الفصلين ونتيجة نهاية العام</small></button>
@@ -1521,8 +1521,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     </div>
 
     <!-- 4) Educational systems -->
-    <!-- قسم «الأنظمة التعليمية» أُزيل في ٢٢/١٢/٢٠٢٦ بطلب المستخدم (مخفي دائمًا) -->
-    <div class="section-block" id="sysSection" style="display:none !important">
+    <div class="section-block" id="sysSection">
       <div class="section-header"><span class="section-number">٤</span><h3>الأنظمة التعليمية</h3></div>
 
       <div class="sys-list" id="sysList">
@@ -1547,7 +1546,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
     <!-- 5) خدمات تعليمية -->
     <div class="section-block" id="eduSection">
-      <div class="section-header"><span class="section-number">٤</span><h3>خدمات تعليمية</h3></div>
+      <div class="section-header"><span class="section-number">٥</span><h3>خدمات تعليمية</h3></div>
       <a class="svc" href="https://home.moe.gov.om/ar/manaheg" target="_blank" rel="noopener"><span class="n">١</span><b>المكتبة الرقمية<small>المناهج الدراسية لجميع الصفوف</small></b></a>
       <a class="svc" href="https://home.moe.gov.om/ar/zawity" target="_blank" rel="noopener"><span class="n">٢</span><b>مكتبة زاويتي<small>امتحانات سابقة ونماذج إجاباتها</small></b></a>
       <!-- التقويم السنوي (school-calendar.js، ملف مشترك مع بوابة المعلم) -->
@@ -1558,7 +1557,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     <!-- استبانات تطوير الأداء (ولي الأمر + الطالب) + تقرير العبارات الوصفية — في البوابة الأساسية (قسما ٦ و٧) وفي رابط الاستبانات ?mode=istibana (قسما ٢ و٣) -->
     <div class="section-block" id="surveysSection">
       <div id="svPart">
-      <div class="section-header"><span class="section-number" id="svSecNum">٥</span><h3>استبانات تطوير الأداء</h3></div>
+      <div class="section-header"><span class="section-number" id="svSecNum">٦</span><h3>استبانات تطوير الأداء</h3></div>
       <p class="sv-intro" style="text-align:center">قم بتعبئتهما وإرسالهما.</p>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="parentSurveyShowBtn" onclick="toggleSurvey('parent')"></button>
@@ -1571,7 +1570,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
       </div>
       <!-- «تقارير النتائج / العبارات الوصفية» أُزيلت في ٢٢/١٢/٢٠٢٦ بطلب المستخدم -->
       <div id="rpPart" style="display:none !important">
-      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">٦</span><h3>تقارير النتائج</h3></div>
+      <div class="section-header" style="margin-top:28px"><span class="section-number" id="rpSecNum">٧</span><h3>تقارير النتائج</h3></div>
       <div class="sv-branch">
         <button class="sv-branch-btn" id="reportShowBtn" onclick="toggleReport()"></button>
         <div id="reportBody" class="hidden">
@@ -1584,7 +1583,7 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
 
     <!-- 6) Tuition fees — hidden entirely unless the student has a fee record -->
     <div class="section-block hidden" id="feesSection">
-      <div class="section-header"><span class="section-number">٧</span><h3>الرسوم الدراسية</h3></div>
+      <div class="section-header"><span class="section-number">٨</span><h3>الرسوم الدراسية</h3></div>
       <div class="info-card">
         <div class="info-row"><div class="label">مبلغ الرسوم المستحق</div><div class="value" id="feesAmount">—</div></div>
         <div class="info-row"><div class="label">حالة السداد</div><div class="value" id="feesStatus">—</div></div>
@@ -2917,8 +2916,8 @@ html[data-skin="night"] .modal button{ background:var(--gold) !important; color:
     surveyStatus = payload.surveys || {};
     // ترقيم القسمين: ٦ و٧ في البوابة الأساسية، و٢ و٣ في رابط الاستبانات
     const svMode = !!(PAGE_MODE && PAGE_MODE.target === 'surveysSection');
-    document.getElementById('svSecNum').textContent = svMode ? '٢' : '٥';
-    document.getElementById('rpSecNum').textContent = svMode ? '٣' : '٦';
+    document.getElementById('svSecNum').textContent = svMode ? '٢' : '٦';
+    document.getElementById('rpSecNum').textContent = svMode ? '٣' : '٧';
     ['parent', 'student'].forEach(type => {
       const box = document.getElementById(SURVEY_DEFS[type].body);
       box.classList.add('hidden');
